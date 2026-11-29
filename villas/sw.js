@@ -1,7 +1,7 @@
 // Trabajador de la app de PortalHoz (solo esta carpeta).
 // Guarda la portada y los íconos para que, sin internet, la app abra y muestre «Sin conexión» en lugar del error del navegador.
 // El portal en sí (Apps Script) nunca se guarda aquí: siempre se pide en vivo.
-const VERSION = 'villas-3bed08e2';
+const VERSION = 'villas-3896e68f';
 // Notificaciones push (Firebase Cloud Messaging): llegan solo con datos y este trabajador las muestra SIEMPRE,
 // con la app abierta o cerrada (la librería de Firebase no las muestra si la app está a la vista).
 // Al tocarla abre la app (o la trae al frente si ya está abierta).
@@ -10,7 +10,7 @@ self.addEventListener('push', e => {
   try { j = e.data ? e.data.json() : {}; } catch (x) { j = {}; }
   // FCM entrega lo que mandó el servicio dentro de «data» (por si acaso, también se mira afuera y en «notification»)
   const d = (j && typeof j.data === 'object' && j.data) || j || {}, n = (j && j.notification) || {};
-  const titulo = d.titulo || n.title || 'Villas del Portal 3';
+  const titulo = d.titulo || n.title || 'Pruebas Villas';
   e.waitUntil(self.registration.showNotification(titulo, {
     body: d.texto || n.body || 'Tienes un aviso nuevo en el portal.', icon: '../assets/portalhoz-icono-192.png', badge: '../assets/portalhoz-icono-192.png',
     tag: (d.tipo || 'aviso') + '-' + Date.now(), data: { enlace: d.enlace || '', tipo: d.tipo || '' }
