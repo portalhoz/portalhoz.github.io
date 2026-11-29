@@ -1,6 +1,6 @@
 {
-  "version": "1.16.0",
+  "version": "1.17.0",
   "fecha": "2026-11-29",
-  "notas": "Arranque del libro de cartera por año, con la cuota actual o saldo único; intereses aparte y cobros aparte (retroactivos, extraordinarias).",
-  "url": "https://portalhoz.github.io/novedades.html#v1-16-0"
+  "notas": "Pagos en el libro de cartera: registrar uno o subir el archivo del banco, sin duplicados, con reparto y anulación con motivo.",
+  "url": "https://portalhoz.github.io/novedades.html#v1-17-0"
 }
