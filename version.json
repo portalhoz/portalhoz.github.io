@@ -1,6 +1,6 @@
 {
-  "version": "1.14.0",
+  "version": "1.15.0",
   "fecha": "2026-11-28",
-  "notas": "Módulo Cartera con pestaña propia, cartera por edades, rol Contador y Mi cuenta del propietario con su referencia de pago.",
-  "url": "https://portalhoz.github.io/novedades.html#v1-14-0"
+  "notas": "Conexión segura con el libro de cartera (proyecto aparte) y advertencia al bloquear servicios por deudas.",
+  "url": "https://portalhoz.github.io/novedades.html#v1-15-0"
 }
