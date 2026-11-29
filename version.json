@@ -1,6 +1,6 @@
 {
-  "version": "1.17.0",
+  "version": "1.18.0",
   "fecha": "2026-11-29",
-  "notas": "Pagos en el libro de cartera: registrar uno o subir el archivo del banco, sin duplicados, con reparto y anulación con motivo.",
-  "url": "https://portalhoz.github.io/novedades.html#v1-17-0"
+  "notas": "Una persona o empresa con varios inmuebles (ej. la constructora), traspasos con fecha de escritura y resumen de la cuenta en Inicio.",
+  "url": "https://portalhoz.github.io/novedades.html#v1-18-0"
 }
