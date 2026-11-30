@@ -1,6 +1,6 @@
 {
-  "version": "1.19.0",
-  "fecha": "2026-11-29",
-  "notas": "Cartera con tu programa contable (World Office u otro) subiendo el resumen del mes, o con el libro de PortalHoz; aviso cuando la cartera lleva días sin actualizarse.",
-  "url": "https://portalhoz.github.io/novedades.html#v1-19-0"
+  "version": "1.20.0",
+  "fecha": "2026-11-30",
+  "notas": "Cartera diaria desde tu programa contable con estados de cobro y acuerdos con cuotas; detalle de la deuda; vehículos registrados en portería; constancia de traspaso.",
+  "url": "https://portalhoz.github.io/novedades.html#v1-20-0"
 }
