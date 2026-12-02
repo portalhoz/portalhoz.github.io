@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PortalHoz · Tu propiedad horizontal, en un solo portal</title>
-<meta name="description" content="Portal y app para conjuntos residenciales: portería, reservas, PQR, cartera y administración, sobre Google. Hecho en Barranquilla.">
+<meta name="description" content="Portal y app para conjuntos residenciales en Colombia: portería, reservas, PQR, cartera y asambleas, en la cuenta de Google del propio conjunto. Plan Básico gratis.">
 <meta name="theme-color" content="#0f172a">
 <meta property="og:title" content="PortalHoz · Tu propiedad horizontal, en un solo portal">
-<meta property="og:description" content="Portería, reservas, PQR, cartera y administración para tu conjunto, con app en el celular. Plan Básico gratis.">
+<meta property="og:description" content="Portería, reservas, PQR, cartera y asambleas para tu conjunto, con app en el celular de cada vecino. Plan Básico gratis.">
 <meta property="og:image" content="https://portalhoz.github.io/assets/portalhoz-logo-frase.png">
 <meta property="og:url" content="https://portalhoz.github.io/">
 <meta property="og:type" content="website">
@@ -17,107 +17,167 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 <style>
   :root {
-    --verde: #047857; --verde-oscuro: #065f46; --verde-claro: #34d399; --verde-fondo: #ecfdf5;
+    --verde: #047857; --verde-oscuro: #065f46; --verde-claro: #34d399; --verde-fondo: #ecfdf5; --menta: #d1fae5;
     --tinta: #0f172a; --texto: #334155; --suave: #475569; --linea: #e2e8f0; --fondo: #ffffff; --gris: #f8fafc;
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; min-width: 0; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6; overflow-x: clip; }
   a { color: var(--verde); } a:hover { color: var(--verde-oscuro); }
-  a:focus-visible, .boton:focus-visible { outline: 3px solid var(--verde-claro); outline-offset: 2px; }
-  .contenedor { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-  h1, h2, h3 { color: var(--tinta); line-height: 1.15; margin: 0 0 .5em; }
-  h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.02em; }
-  h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 800; letter-spacing: -0.01em; }
-  h3 { font-size: 1.15rem; font-weight: 800; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--verde-claro); outline-offset: 2px; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+  .contenedor { max-width: 1180px; margin: 0 auto; padding: 0 max(20px, 4vw); }
+  h1, h2, h3 { color: var(--tinta); line-height: 1.1; margin: 0 0 .5em; letter-spacing: -0.02em; }
+  h1 { font-size: clamp(2.3rem, 5.2vw, 3.7rem); font-weight: 800; }
+  h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; }
+  h3 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
   p { margin: 0 0 1em; }
-  .saltar { position: absolute; left: -999px; top: 8px; background: var(--tinta); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 10; }
+  .saltar { position: absolute; left: -999px; top: 8px; background: var(--tinta); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 30; }
   .saltar:focus { left: 8px; }
+  section { padding: clamp(56px, 8vw, 96px) 0; }
+  .intro { max-width: 44em; color: var(--suave); font-size: 1.1rem; }
+  .gris { background: var(--gris); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+
+  /* Botones */
+  .boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 12px 24px; border-radius: 12px; font-weight: 800; text-decoration: none; border: 2px solid transparent; font-size: 1rem; }
+  .boton.principal { background: var(--verde); color: #fff; } .boton.principal:hover { background: var(--verde-oscuro); color: #fff; }
+  .boton.claro { background: #fff; color: var(--tinta); } .boton.claro:hover { background: var(--menta); color: var(--tinta); }
+  .boton.borde { border-color: rgba(255,255,255,.4); color: #fff; } .boton.borde:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .boton.chico { min-height: 42px; padding: 8px 16px; font-size: .95rem; }
 
   /* Encabezado */
-  header.barra { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); }
-  .barra .contenedor { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; flex-wrap: wrap; }
-  .barra img { height: 38px; width: auto; display: block; }
-  .barra nav { display: flex; gap: 4px; flex-wrap: wrap; }
-  .barra nav a { color: var(--texto); text-decoration: none; font-weight: 600; font-size: .95rem; padding: 10px 12px; border-radius: 8px; }
+  header.barra { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); }
+  .barra .contenedor { display: flex; align-items: center; gap: 16px; min-height: 68px; }
+  .barra img { height: 36px; width: auto; display: block; }
+  .barra nav { display: flex; gap: 2px; margin-left: auto; }
+  .barra nav a { color: var(--texto); text-decoration: none; font-weight: 600; font-size: .95rem; padding: 10px 12px; border-radius: 8px; white-space: nowrap; }
   .barra nav a:hover { background: var(--gris); color: var(--tinta); }
 
-  .boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px; border-radius: 12px; font-weight: 800; text-decoration: none; border: 2px solid transparent; }
-  .boton.principal { background: var(--verde); color: #fff; } .boton.principal:hover { background: var(--verde-oscuro); color: #fff; }
-  .boton.borde { border-color: var(--verde); color: var(--verde); background: #fff; } .boton.borde:hover { background: var(--verde-fondo); }
-
   /* Portada */
-  .portada { padding: 72px 0 56px; background: linear-gradient(180deg, var(--verde-fondo), #fff); }
-  .portada .contenedor { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: center; }
-  .portada .bajada { font-size: 1.15rem; color: var(--texto); max-width: 34em; }
-  .acciones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-  .sello { display: inline-block; font-size: .85rem; font-weight: 700; color: var(--verde-oscuro); background: #d1fae5; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; }
-  .tarjeta-roles { background: var(--tinta); color: #e2e8f0; border-radius: 20px; padding: 28px; display: grid; gap: 14px; }
-  .tarjeta-roles p { margin: 0; display: flex; gap: 12px; align-items: flex-start; }
-  .tarjeta-roles strong { color: #fff; }
-  .punto { flex: 0 0 10px; height: 10px; margin-top: 9px; border-radius: 50%; background: var(--verde-claro); }
+  .portada { background: var(--tinta); color: #cbd5e1; padding: clamp(48px, 7vw, 88px) 0 0; overflow: hidden; }
+  .portada .contenedor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 56px); align-items: end; }
+  .portada h1 { color: #fff; }
+  .portada h1 span { color: var(--verde-claro); }
+  .sello { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 700; color: var(--menta); background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.3); padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
+  .sello::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--verde-claro); }
+  .bajada { font-size: clamp(1.08rem, 1.4vw, 1.22rem); max-width: 32em; color: #cbd5e1; }
+  .acciones { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 32px; }
+  .confianza { list-style: none; padding: 0; margin: 0 0 clamp(40px, 6vw, 80px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; font-size: .95rem; }
+  .confianza li { display: flex; gap: 10px; align-items: flex-start; color: #e2e8f0; }
+  .confianza svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--verde-claro); }
+  .escena { position: relative; align-self: end; }
+  .pc { background: #fff; border-radius: 14px 14px 0 0; padding: 10px 10px 0; box-shadow: 0 -10px 60px rgba(4,120,87,.35); }
+  .pc .puntos { display: flex; gap: 6px; padding: 2px 4px 9px; }
+  .pc .puntos i { width: 10px; height: 10px; border-radius: 50%; background: #e2e8f0; display: block; }
+  .pc img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 0.92; object-fit: cover; object-position: left top; border-radius: 6px 6px 0 0; }
+  .tel { position: absolute; left: -8%; bottom: 0; width: 38%; max-width: 250px; background: #0b1220; border-radius: 30px 30px 0 0; padding: 9px 9px 0; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+  .tel img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1.75; object-fit: cover; object-position: top; border-radius: 22px 22px 0 0; }
 
-  section { padding: 64px 0; }
-  .gris { background: var(--gris); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
-  .introduccion { max-width: 46em; color: var(--suave); }
+  /* Antes y ahora */
+  .cambios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
+  .cambio { border: 1px solid var(--linea); border-radius: 18px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+  .cambio .antes { padding: 18px 20px 14px; color: var(--suave); font-size: .97rem; background: var(--gris); border-bottom: 1px dashed #cbd5e1; }
+  .cambio .antes b { display: block; font-size: .8rem; color: #64748b; margin-bottom: 2px; }
+  .cambio .ahora { padding: 16px 20px 20px; }
+  .cambio .ahora b { display: block; font-size: .8rem; color: var(--verde); margin-bottom: 2px; }
+  .cambio h3 { margin: 0 0 4px; }
+  .cambio .ahora p { margin: 0; font-size: .97rem; color: var(--suave); }
+
+  /* Roles con pestañas */
+  .pestanas { display: flex; gap: 6px; flex-wrap: wrap; margin: 32px 0 28px; }
+  .pestanas button { font: inherit; font-weight: 700; font-size: .98rem; border: 1px solid var(--linea); background: #fff; color: var(--texto); border-radius: 999px; padding: 10px 18px; cursor: pointer; min-height: 46px; }
+  .pestanas button:hover { border-color: var(--verde); color: var(--verde); }
+  .pestanas button[aria-selected="true"] { background: var(--verde); border-color: var(--verde); color: #fff; }
+  .rol { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-top: 48px; }
+  .js .rol { margin-top: 0; }
+  .rol h3 { font-size: 1.6rem; margin-bottom: 8px; }
+  .rol > div > p { color: var(--suave); }
+  .lista { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+  .lista li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; }
+  .lista li::before { content: ""; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; background: var(--menta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23047857' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center / 14px no-repeat; }
+  .lista strong { color: var(--tinta); }
+  .vista { margin: 0; }
+  .vista img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--linea); box-shadow: 0 18px 40px -18px rgba(15,23,42,.35); background: #fff; }
+  .vista.dos { display: flex; gap: 16px; justify-content: center; align-items: flex-start; }
+  .vista.dos img { width: min(46%, 260px); height: auto; aspect-ratio: 1 / 1.75; object-fit: cover; object-position: top; border-radius: 26px; border: 8px solid var(--tinta); }
+  .vista.dos img + img { margin-top: 40px; }
+
+  /* Colombia y datos */
+  .dos-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 36px; }
+  .bloque { border-radius: 20px; padding: clamp(24px, 3vw, 36px); }
+  .bloque.verde { background: var(--verde-fondo); }
+  .bloque.oscuro { background: var(--tinta); color: #cbd5e1; }
+  .bloque.oscuro h3 { color: #fff; }
+  .bloque h3 { font-size: 1.4rem; }
+  .bloque.verde .lista li::before { background-color: #fff; }
+  .bloque.oscuro .lista li::before { background-color: rgba(52,211,153,.18); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E"); }
+  .bloque.oscuro .lista strong { color: #fff; }
+
+  /* Pasos */
+  ol.pasos { counter-reset: paso; list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  ol.pasos li { counter-increment: paso; background: #fff; border: 1px solid var(--linea); border-radius: 18px; padding: 22px; }
+  ol.pasos li::before { content: counter(paso); width: 42px; height: 42px; border-radius: 50%; background: var(--verde); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; font-size: 1.1rem; }
+  ol.pasos h3 { margin-bottom: 6px; }
+  ol.pasos p { margin: 0; color: var(--suave); font-size: .97rem; }
+
+  /* Planes */
+  .planes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 36px; align-items: stretch; }
+  .plan { background: #fff; border: 1px solid var(--linea); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; }
+  .plan.destacado { border: 2px solid var(--verde); }
+  .plan .tipo { font-weight: 800; color: var(--verde); font-size: 1rem; }
+  .plan .precio { font-size: 2rem; font-weight: 800; color: var(--tinta); margin: 2px 0 4px; letter-spacing: -0.02em; }
+  .plan .para { color: var(--suave); font-size: .95rem; margin-bottom: 14px; }
+  .plan .lista { margin-top: 4px; font-size: .97rem; }
+  .plan .nota { font-size: .9rem; color: var(--suave); margin-top: auto; padding-top: 18px; }
+  .plan .boton { margin-top: auto; }
+  .plan .lista + .boton { margin-top: 22px; }
+  .pronto { margin-top: 22px; padding: 16px 20px; border-radius: 14px; border: 1px dashed #94a3b8; color: var(--suave); }
 
   /* Historia */
-  .historia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 40px; align-items: center; }
-  .cita { font-size: 1.25rem; font-weight: 600; color: var(--tinta); border-radius: 16px; background: var(--verde-fondo); padding: 28px; margin: 0; }
-  .cita footer { font-size: .95rem; font-weight: 400; color: var(--suave); margin-top: 12px; }
+  .historia { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 40px; align-items: center; }
+  .cita { font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 600; color: var(--tinta); line-height: 1.5; border-left: 4px solid var(--verde); padding: 4px 0 4px 24px; margin: 0; }
+  .cita footer { font-size: .95rem; font-weight: 400; color: var(--suave); margin-top: 14px; }
 
-  /* Funciones y planes */
-  .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 28px; }
-  .rejilla.tres { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-  .tarjeta { background: #fff; border: 1px solid var(--linea); border-radius: 16px; padding: 24px; }
-  .tarjeta ul { margin: 0; padding-left: 1.1em; }
-  .tarjeta li { margin-bottom: 6px; }
-  .etiqueta { font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--verde); margin-bottom: 6px; display: block; }
-  .plan { display: flex; flex-direction: column; }
-  .plan.destacado { border: 2px solid var(--verde); }
-  .plan .precio { font-size: 1.6rem; font-weight: 800; color: var(--tinta); margin: 4px 0 12px; }
-  .plan .nota { font-size: .9rem; color: var(--suave); margin-top: auto; padding-top: 12px; }
-  .pronto { margin-top: 24px; padding: 18px 22px; border-radius: 14px; border: 1px dashed #94a3b8; color: var(--suave); }
+  /* Preguntas */
+  .preguntas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin-top: 32px; align-items: start; }
+  details { background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 0 20px; }
+  summary { cursor: pointer; font-weight: 700; color: var(--tinta); padding: 16px 28px 16px 0; list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 0; top: 12px; font-size: 1.4rem; color: var(--verde); font-weight: 400; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--suave); margin: 0 0 16px; }
 
-  /* Así se ve */
-  .capturas-web { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: 28px; }
-  .captura { margin: 0; }
-  .captura img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--linea); box-shadow: 0 12px 32px rgba(15, 23, 42, .12); background: #fff; }
-  .captura figcaption { margin-top: 12px; font-size: .95rem; color: var(--suave); }
-  .captura figcaption strong { color: var(--tinta); }
-  .capturas-movil { display: flex; justify-content: center; gap: clamp(12px, 4vw, 32px); margin-top: 40px; }
-  .capturas-movil .captura { flex: 0 1 260px; min-width: 0; text-align: center; }
-  .capturas-movil .captura img { border: 0; box-shadow: none; background: transparent; border-radius: 0; }
-  .aviso-demo { margin-top: 24px; font-size: .9rem; color: var(--suave); }
-
-  /* Instalación */
-  ol.pasos { counter-reset: paso; list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 16px; }
-  ol.pasos li { counter-increment: paso; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: start; background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 18px 20px; }
-  ol.pasos li::before { content: counter(paso); width: 44px; height: 44px; border-radius: 50%; background: var(--verde); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
-  ol.pasos h3 { margin-bottom: 4px; }
-  ol.pasos p { margin: 0; color: var(--suave); }
-  code { background: #e2e8f0; color: var(--tinta); padding: 1px 6px; border-radius: 6px; font-size: .92em; }
-
-  /* Contacto y pie */
-  .contacto { background: var(--tinta); color: #cbd5e1; border-radius: 20px; padding: 40px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+  /* Contacto */
+  .contacto { background: var(--verde); color: #ecfdf5; border-radius: 24px; padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 36px; align-items: center; }
   .contacto h2 { color: #fff; }
-  .contacto a.correo { color: var(--verde-claro); font-weight: 800; font-size: 1.15rem; word-break: break-all; }
+  .contacto ul { margin: 0; padding-left: 1.1em; }
+  .contacto .caja { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); border-radius: 18px; padding: 24px; }
+  .contacto .correo { display: block; color: #fff; font-weight: 800; font-size: clamp(1.05rem, 2vw, 1.25rem); overflow-wrap: anywhere; margin: 4px 0 16px; }
+  .demo { font-size: .88rem; color: var(--suave); margin-top: 22px; }
   footer.pie { padding: 32px 0 48px; color: var(--suave); font-size: .92rem; }
   footer.pie .contenedor { display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap; align-items: center; }
   footer.pie img { height: 30px; width: auto; display: block; }
 
-  @media (max-width: 480px) {
-    .barra nav { width: 100%; justify-content: space-between; gap: 0; }
-    .barra nav a { padding: 10px 6px; font-size: .9rem; }
+  @media (max-width: 980px) {
+    .cambios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    ol.pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .planes { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
   }
-  @media (max-width: 800px) {
-    .portada .contenedor, .historia, .contacto { grid-template-columns: minmax(0, 1fr); }
-    .portada { padding-top: 48px; }
-    .contacto { padding: 28px; }
+  @media (max-width: 860px) {
+    .portada .contenedor, .rol, .historia, .contacto, .dos-col, .preguntas { grid-template-columns: minmax(0, 1fr); }
+    .escena { margin-left: 8%; }
+    .barra nav a.ocultable { display: none; }
+  }
+  @media (max-width: 600px) {
+    .cambios, ol.pasos, .confianza { grid-template-columns: minmax(0, 1fr); }
+    .barra nav { display: none; }
+    .barra .boton { margin-left: auto; }
+    .tel { width: 40%; left: -9%; }
   }
 </style>
 </head>
@@ -128,11 +188,12 @@
   <div class="contenedor">
     <a href="#inicio" aria-label="PortalHoz, ir al inicio"><img src="assets/portalhoz-logo.svg" alt="PortalHoz" width="200" height="48"></a>
     <nav aria-label="Secciones">
+      <a href="#resuelve" class="ocultable">Qué resuelve</a>
       <a href="#funciones">Funciones</a>
       <a href="#planes">Planes</a>
-      <a href="#instalar">Instalar</a>
-      <a href="#contacto">Contacto</a>
+      <a href="#preguntas" class="ocultable">Preguntas</a>
     </nav>
+    <a class="boton principal chico" href="#contacto">Pide información</a>
   </div>
 </header>
 
@@ -140,210 +201,193 @@
   <section class="portada" id="inicio" aria-labelledby="titulo-portada">
     <div class="contenedor">
       <div>
-        <span class="sello">Hecho en Barranquilla</span>
-        <h1 id="titulo-portada">Tu propiedad horizontal, en un solo portal.</h1>
-        <p class="bajada">Portería, reservas, PQR, cartera, asambleas y administración de tu conjunto residencial en un mismo lugar, con app en el celular de cada residente. Funciona sobre Google, en la cuenta del propio conjunto, y el plan Básico es gratis.</p>
+        <span class="sello">En uso en Villas del Portal 3 · Barranquilla</span>
+        <h1 id="titulo-portada">Tu propiedad horizontal, <span>en un solo portal.</span></h1>
+        <p class="bajada">Portería, reservas, PQR, cartera y asambleas para conjuntos residenciales. Cada vecino lo tiene en su celular y la administración tiene todo en orden, por escrito y en un mismo lugar.</p>
         <div class="acciones">
-          <a class="boton principal" href="#instalar">Cómo instalarlo</a>
-          <a class="boton borde" href="#contacto">Escríbenos</a>
+          <a class="boton principal" href="#contacto">Pide información</a>
+          <a class="boton borde" href="#funciones">Ver lo que incluye</a>
         </div>
+        <ul class="confianza">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Plan Básico gratis, hasta 60 inmuebles</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Los datos quedan en la cuenta del conjunto</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Sin descargar apps ni pagar servidores</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Pensado para la Ley 675 y la Ley 1581</li>
+        </ul>
       </div>
-      <div class="tarjeta-roles" aria-label="Quién usa PortalHoz">
-        <p><span class="punto" aria-hidden="true"></span><span><strong>Residentes:</strong> reservan zonas comunes, mandan a sus visitas un código de pase, ven sus pedidos y su estado de cuenta, y radican PQR desde la app del conjunto.</span></p>
-        <p><span class="punto" aria-hidden="true"></span><span><strong>Portería:</strong> valida el código de pase, avisa los pedidos al celular del residente y lleva la minuta.</span></p>
-        <p><span class="punto" aria-hidden="true"></span><span><strong>Administración:</strong> responde PQR, sube la cartera desde Excel, programa el mantenimiento y saca el informe del mes en PDF.</span></p>
-        <p><span class="punto" aria-hidden="true"></span><span><strong>Asambleas y consejo:</strong> quórum en vivo, poderes y votos por coeficiente, acta firmada y peticiones con el apoyo de los propietarios.</span></p>
-        <p><span class="punto" aria-hidden="true"></span><span><strong>Sin servidores propios:</strong> los datos quedan en una hoja de cálculo del conjunto, con respaldo diario en su Drive.</span></p>
+      <div class="escena" aria-hidden="true">
+        <div class="pc"><div class="puntos"><i></i><i></i><i></i></div><img src="assets/capturas/administracion-pqr.jpg" alt="" width="1920" height="1200"></div>
+        <div class="tel"><img src="assets/capturas/residente-inicio.jpg" alt="" width="780" height="1560"></div>
       </div>
     </div>
   </section>
 
-  <section aria-labelledby="titulo-historia">
-    <div class="contenedor historia">
-      <div>
-        <span class="etiqueta">La historia</span>
-        <h2 id="titulo-historia">Nació en el conjunto donde vivo</h2>
+  <section id="resuelve" aria-labelledby="titulo-resuelve">
+    <div class="contenedor">
+      <h2 id="titulo-resuelve">Lo que deja de pasar en tu conjunto</h2>
+      <p class="intro">PortalHoz nació para resolver problemas de todos los días en un conjunto real. Estos son los que más se notan desde la primera semana.</p>
+      <div class="cambios">
+        <article class="cambio"><div class="antes"><b>Antes</b>Paquetes en portería que nadie avisaba.</div><div class="ahora"><b>Con PortalHoz</b><h3>Aviso de cada pedido</h3><p>Portería lo registra y el vecino lo ve en su celular, con la hora en que lo recibió.</p></div></article>
+        <article class="cambio"><div class="antes"><b>Antes</b>Llamar al apartamento para confirmar cada visita.</div><div class="ahora"><b>Con PortalHoz</b><h3>Código de pase</h3><p>El vecino autoriza la visita y le manda un código por WhatsApp. El guarda lo escribe y listo.</p></div></article>
+        <article class="cambio"><div class="antes"><b>Antes</b>Reservas en un cuaderno y peleas por el salón.</div><div class="ahora"><b>Con PortalHoz</b><h3>Reservas claras</h3><p>Cancha, salón y piscina con horarios libres a la vista, aprobación, comprobante de pago y cierres por mantenimiento.</p></div></article>
+        <article class="cambio"><div class="antes"><b>Antes</b>Quejas que se perdían en el grupo de WhatsApp.</div><div class="ahora"><b>Con PortalHoz</b><h3>PQR con número</h3><p>Cada solicitud queda por escrito, con su fecha, su estado y la respuesta de la administración.</p></div></article>
+        <article class="cambio"><div class="antes"><b>Antes</b>«¿Cuánto debo?» por teléfono y paz y salvo en papel.</div><div class="ahora"><b>Con PortalHoz</b><h3>Mi cuenta</h3><p>Cada vecino ve qué debe mes a mes, sus intereses, su referencia de pago y descarga su paz y salvo.</p></div></article>
+        <article class="cambio"><div class="antes"><b>Antes</b>Asambleas eternas contando votos a mano.</div><div class="ahora"><b>Con PortalHoz</b><h3>Quórum en vivo</h3><p>Asistencia con QR, poderes, votos por coeficiente y acta con código para verificarla.</p></div></article>
       </div>
-      <figure class="cita">
-        <blockquote style="margin: 0">PortalHoz empezó en Villas del Portal 3, para resolver lo que vivíamos todos los días: paquetes que nadie avisaba, visitas que había que llamar a confirmar, reservas en un cuaderno y quejas que se perdían en el chat. Hoy lo pueden usar otros conjuntos.</blockquote>
-        <footer>— Elvis Pareja De La Hoz, creador de PortalHoz</footer>
-      </figure>
     </div>
   </section>
 
   <section class="gris" id="funciones" aria-labelledby="titulo-funciones">
     <div class="contenedor">
-      <span class="etiqueta">Funciones</span>
-      <h2 id="titulo-funciones">Lo que hace el portal</h2>
-      <p class="introduccion">Cada persona entra con su documento y contraseña, sin necesitar cuenta de Google, y ve solo lo que le corresponde según su rol.</p>
-      <div class="rejilla tres">
-        <article class="tarjeta">
+      <h2 id="titulo-funciones">Un portal para cada persona del conjunto</h2>
+      <p class="intro">Cada quien entra con su documento y su contraseña, sin cuenta de Google, y ve solo lo que le corresponde.</p>
+      <div class="pestanas" role="tablist" aria-label="Funciones por rol" hidden>
+        <button role="tab" type="button" aria-selected="true" aria-controls="rol-residentes" id="pt-residentes">Residentes</button>
+        <button role="tab" type="button" aria-selected="false" aria-controls="rol-porteria" id="pt-porteria">Portería</button>
+        <button role="tab" type="button" aria-selected="false" aria-controls="rol-administracion" id="pt-administracion">Administración</button>
+        <button role="tab" type="button" aria-selected="false" aria-controls="rol-asambleas" id="pt-asambleas">Asambleas y consejo</button>
+      </div>
+
+      <div class="rol" id="rol-residentes" role="tabpanel" aria-labelledby="pt-residentes">
+        <div>
           <h3>Residentes</h3>
-          <ul>
-            <li>App del conjunto con su ícono en el celular (Android y iPhone)</li>
-            <li>Reservas de cancha, salón social y piscina</li>
-            <li>Visitas con código de pase que se envía por WhatsApp</li>
-            <li>Personas que vienen seguido (empleada, niñera) autorizadas una sola vez</li>
-            <li>Aviso de pedidos y encomiendas</li>
-            <li>Estado de cuenta mes a mes: qué debe, intereses y cómo pagar, con paz y salvo en PDF verificable</li>
-            <li>«Reportar un error en mi cuenta» con el comprobante, directo a la administración</li>
-            <li>Varios apartamentos con el mismo documento</li>
-            <li>PQR con seguimiento y respuesta</li>
-            <li>Mi hogar: quién vive, mascotas y contacto de emergencia</li>
-            <li>Documentos del conjunto, encuestas y comunicados</li>
-            <li>Llamar a portería y números de emergencia con un toque</li>
-            <li>Vehículos, inquilino, mudanzas y obras</li>
-            <li>Aviso de cierres de zonas por mantenimiento o eventos</li>
-            <li>Negocios y servicios de los vecinos, por WhatsApp (opcional)</li>
+          <p>La app del conjunto con su ícono en el celular, en Android y iPhone.</p>
+          <ul class="lista">
+            <li><span><strong>Inicio con lo de hoy:</strong> pedidos, visitas, reservas, encuestas y comunicados.</span></li>
+            <li><span><strong>Reservas</strong> de cancha, salón social y piscina, con avisos de cierres por mantenimiento.</span></li>
+            <li><span><strong>Visitas</strong> con código de pase y personas que vienen seguido autorizadas una sola vez.</span></li>
+            <li><span><strong>Mi cuenta:</strong> qué debe mes a mes, cómo pagar, paz y salvo verificable y «reportar un error» con el comprobante.</span></li>
+            <li><span><strong>PQR</strong> con seguimiento, <strong>Mi hogar</strong> (quién vive, mascotas, emergencias), vehículos, inquilino, mudanzas y obras.</span></li>
           </ul>
-        </article>
-        <article class="tarjeta">
+        </div>
+        <figure class="vista dos"><img src="assets/capturas/residente-cuenta.jpg" alt="Mi estado de cuenta en el celular: al día, descargar paz y salvo, cuota y referencia de pago" width="780" height="1560" loading="lazy"><img src="assets/capturas/residente-salon.jpg" alt="Reserva del salón social: jornadas libres del día escogido" width="780" height="1560" loading="lazy"></figure>
+      </div>
+
+      <div class="rol" id="rol-porteria" role="tabpanel" aria-labelledby="pt-porteria">
+        <div>
           <h3>Portería</h3>
-          <ul>
-            <li>Visitas con código de pase y autorizados del día</li>
-            <li>Remodelaciones con sus trabajadores y mudanzas aprobadas</li>
-            <li>Visitas sin cita: se llama al apartamento y queda quién autorizó</li>
-            <li>Apartamento: quién vive y contacto de emergencia</li>
-            <li>Rondas: con la placa sabe de qué apartamento es el vehículo</li>
-            <li>Registro de paquetes y entregas</li>
-            <li>Minuta de novedades por turno</li>
-            <li>Consulta de vehículos y restricciones</li>
-            <li>Búsqueda por apartamento corto (1103), nombre, placa o documento</li>
-            <li>Cierres de zonas de los próximos días</li>
-            <li>Modo oscuro para el turno de noche</li>
+          <p>Todo lo que el guarda necesita, en el computador o la tableta de la portería.</p>
+          <ul class="lista">
+            <li><span><strong>Código de pase:</strong> lo escribe y ve a quién visitan, sin llamar al apartamento.</span></li>
+            <li><span><strong>Visitas sin cita:</strong> se llama al apartamento y queda quién autorizó.</span></li>
+            <li><span><strong>Pedidos y entregas</strong> con aviso al vecino, y la <strong>minuta</strong> de cada turno.</span></li>
+            <li><span><strong>Búsqueda rápida</strong> por apartamento corto (1103), nombre, placa o documento.</span></li>
+            <li><span>Obras y mudanzas aprobadas, vehículos, restricciones y cierres de zonas de la semana.</span></li>
           </ul>
-        </article>
-        <article class="tarjeta">
+        </div>
+        <figure class="vista"><img src="assets/capturas/porteria-pase.png" alt="Portería: el guarda escribe el código del pase y aparecen el apartamento, la visitante, la placa y el botón Ingresó" width="1280" height="800" loading="lazy"></figure>
+      </div>
+
+      <div class="rol" id="rol-administracion" role="tabpanel" aria-labelledby="pt-administracion">
+        <div>
           <h3>Administración</h3>
-          <ul>
-            <li>Bandeja de PQR ordenada por importancia</li>
-            <li>Cartera con el reporte del programa contable tal cual: edades, intereses de mora y saldos a favor</li>
-            <li>Restricción por mora automática, acuerdos de pago y traspasos con paz y salvo</li>
-            <li>Cuota por tipo de apartamento o por coeficiente, con su historial</li>
-            <li>Mantenimiento de zonas comunes, proveedores, contratos y pólizas con avisos de vencimiento</li>
-            <li>Informe del mes en PDF para el consejo o la asamblea</li>
-            <li>Documentos, encuestas rápidas y comunicados por torres, con fotos</li>
-            <li>Usuarios desde Excel, con contraseña temporal para cada uno por WhatsApp</li>
-            <li>Restricciones según el reglamento (Ley 675)</li>
-            <li>Salón social por jornadas, con su propia cuenta de pago y comprobante</li>
-            <li>Cierres de cancha, salón o piscina por días u horas, avisando a quien tenía reserva</li>
-            <li>Coeficientes de copropiedad, censo de hogares y parqueaderos</li>
-            <li>Configuración por temas, horario de oficina y festivos de Colombia</li>
+          <p>Menos llamadas, menos papel y todo con registro.</p>
+          <ul class="lista">
+            <li><span><strong>Bandeja de PQR</strong> por importancia, con filtros y búsqueda por apartamento.</span></li>
+            <li><span><strong>Cartera con el reporte del programa contable</strong> tal cual: edades, intereses de mora, saldos a favor, acuerdos de pago y paz y salvo.</span></li>
+            <li><span><strong>Cuota</strong> por tipo de apartamento o por coeficiente, con su historial; traspasos de propietario.</span></li>
+            <li><span><strong>Zonas comunes:</strong> salón por jornadas con su cuenta de pago y cierres por mantenimiento que avisan a quien tenía reserva.</span></li>
+            <li><span><strong>Mantenimiento</strong>, proveedores y pólizas con avisos, comunicados por torre e <strong>informe del mes en PDF</strong>.</span></li>
           </ul>
-        </article>
-        <article class="tarjeta">
+        </div>
+        <figure class="vista"><img src="assets/capturas/administracion-cartera-edades.jpg" alt="Resumen de cartera: corte, apartamentos al día, total por cobrar y cartera por edades con barras" width="1920" height="1200" loading="lazy"></figure>
+      </div>
+
+      <div class="rol" id="rol-asambleas" role="tabpanel" aria-labelledby="pt-asambleas">
+        <div>
           <h3>Asambleas y consejo</h3>
-          <ul>
-            <li>Convocatoria con orden del día y segunda convocatoria según la Ley 675</li>
-            <li>Poderes desde el portal o en papel</li>
-            <li>Asistencia con código QR en la mesa y quórum en vivo por coeficientes</li>
-            <li>Votaciones por coeficiente: mayoría, 70 % o elección de planchas</li>
-            <li>Acta con firmas y código para verificarla</li>
-            <li>Consejo en el portal y peticiones con apoyos de los propietarios</li>
+          <p>Lo que exige la Ley 675, sin hojas de cálculo ni conteos a mano.</p>
+          <ul class="lista">
+            <li><span><strong>Convocatoria</strong> con orden del día y segunda convocatoria.</span></li>
+            <li><span><strong>Poderes</strong> desde el portal o en papel.</span></li>
+            <li><span><strong>Asistencia con QR</strong> en la mesa y quórum en vivo por coeficientes.</span></li>
+            <li><span><strong>Votaciones</strong> por coeficiente: mayoría, 70 % o planchas.</span></li>
+            <li><span><strong>Acta</strong> con firmas y código para verificarla; consejo y peticiones con apoyos de los propietarios.</span></li>
           </ul>
-        </article>
-        <article class="tarjeta">
-          <h3>Seguridad y privacidad</h3>
-          <ul>
-            <li>Contraseñas protegidas, temporales por persona y bloqueo por intentos</li>
-            <li>Aviso de privacidad en dos capas y autorización de avisos (Ley 1581)</li>
-            <li>Cada residente descarga sus datos y pide corregirlos o borrarlos</li>
-            <li>Letra grande y alto contraste para quien lo necesite</li>
-            <li>Bitácora de acciones de la administración</li>
-            <li>Respaldo diario automático en Drive</li>
-            <li>Lo esencial nunca se bloquea a un residente</li>
+        </div>
+        <figure class="vista"><img src="assets/capturas/asambleas-administracion.png" alt="Asamblea en curso: barra de quórum y una votación abierta con el conteo por opción" width="1280" height="800" loading="lazy"></figure>
+      </div>
+      <p class="demo">Capturas con datos de ejemplo de un conjunto ficticio.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="titulo-confianza">
+    <div class="contenedor">
+      <h2 id="titulo-confianza">Hecho para conjuntos en Colombia</h2>
+      <div class="dos-col">
+        <div class="bloque verde">
+          <h3>Pensado con la ley en mente</h3>
+          <ul class="lista">
+            <li><span><strong>Ley 675:</strong> asambleas, coeficientes y restricciones según el reglamento; lo esencial nunca se le bloquea a un residente.</span></li>
+            <li><span><strong>Ley 1581:</strong> aviso de privacidad en dos capas, autorización de avisos, y cada residente descarga, corrige o pide borrar sus datos.</span></li>
+            <li><span>Festivos de Colombia, horario de oficina y letra grande para quien la necesite.</span></li>
           </ul>
-        </article>
+        </div>
+        <div class="bloque oscuro">
+          <h3>Los datos son del conjunto</h3>
+          <ul class="lista">
+            <li><span><strong>En la cuenta de Google del conjunto,</strong> no en servidores de terceros. La información siempre es suya.</span></li>
+            <li><span><strong>Respaldo diario</strong> automático en su Drive.</span></li>
+            <li><span><strong>Contraseñas protegidas</strong>, bloqueo por intentos y bitácora de lo que hace la administración.</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="asi-se-ve" aria-labelledby="titulo-capturas">
+  <section class="gris" id="como" aria-labelledby="titulo-como">
     <div class="contenedor">
-      <span class="etiqueta">Así se ve</span>
-      <h2 id="titulo-capturas">Un portal para cada rol</h2>
-      <p class="introduccion">En el computador, en la portería o en el celular del residente: cada quien ve lo suyo.</p>
-      <div class="capturas-web">
-        <figure class="captura">
-          <img src="assets/capturas/porteria-pase.png" alt="Portería: el guarda escribe el código del pase K7M-29Q y aparecen el apartamento T2-302, la visitante, la placa y el botón Ingresó" width="1280" height="800" loading="lazy">
-          <figcaption><strong>Portería.</strong> El guarda escribe el código del pase y ve a quién visita, sin llamar al apartamento.</figcaption>
-        </figure>
-        <figure class="captura">
-          <img src="assets/capturas/administracion-cartera.png" alt="Cartera y paz y salvo de la administración: fecha de corte, apartamentos al día, total por cobrar, apartamentos en mora y acuerdos de pago" width="1280" height="800" loading="lazy">
-          <figcaption><strong>Cartera.</strong> Se sube el Excel del mes: mora automática, acuerdos de pago y paz y salvo.</figcaption>
-        </figure>
-        <figure class="captura">
-          <img src="assets/capturas/administracion-mantenimiento.png" alt="Plan de mantenimiento con lo vencido, lo de esta semana y los contratos por revisar, y la tabla de equipos con su próxima fecha" width="1280" height="800" loading="lazy">
-          <figcaption><strong>Mantenimiento.</strong> Próximas fechas, lo vencido y los contratos y pólizas por revisar.</figcaption>
-        </figure>
-        <figure class="captura">
-          <img src="assets/capturas/asambleas-administracion.png" alt="Asamblea en curso en la pantalla de la administración: barra de quórum con 60 % de los coeficientes y una votación abierta con el conteo por opción" width="1280" height="800" loading="lazy">
-          <figcaption><strong>Asambleas.</strong> Quórum en vivo por coeficientes y el conteo de cada votación mientras la gente vota.</figcaption>
-        </figure>
-      </div>
-      <div class="capturas-movil">
-        <figure class="captura">
-          <img src="assets/capturas/residente-hoy.png" alt="Inicio del residente en el celular: pedidos en portería, encuesta por responder, visita de hoy, próxima reserva y botones de portería y emergencias" width="520" height="860" loading="lazy">
-          <figcaption><strong>Residente.</strong> Lo de hoy en un vistazo: pedidos, visitas, reservas y encuestas.</figcaption>
-        </figure>
-        <figure class="captura">
-          <img src="assets/capturas/residente-pase.png" alt="Visita autorizada en el celular con el código de ingreso SWQ-MFA y el botón Enviar por WhatsApp" width="520" height="860" loading="lazy">
-          <figcaption><strong>Código de pase.</strong> El residente se lo envía a su visita por WhatsApp.</figcaption>
-        </figure>
-        <figure class="captura">
-          <img src="assets/capturas/notificacion.png" alt="Pantalla bloqueada del celular con dos notificaciones del conjunto: llegó un pedido a portería e ingresó tu visita" width="520" height="860" loading="lazy">
-          <figcaption><strong>Avisos al celular.</strong> Llegan aunque la app esté cerrada (servicio premium).</figcaption>
-        </figure>
-      </div>
-      <p class="aviso-demo">Capturas con datos de ejemplo de un conjunto ficticio.</p>
+      <h2 id="titulo-como">Cómo empezamos</h2>
+      <p class="intro">Solo se necesita una cuenta de Google del conjunto. Nosotros hacemos la parte técnica.</p>
+      <ol class="pasos">
+        <li><h3>Conversamos</h3><p>Nos cuentas cuántos inmuebles tienen, qué usan hoy y qué les duele más.</p></li>
+        <li><h3>Instalamos</h3><p>En una sesión de trabajo queda el portal en la cuenta del conjunto, con su licencia.</p></li>
+        <li><h3>Cargamos el conjunto</h3><p>Torres, apartamentos, propietarios y cartera desde Excel. Cada vecino recibe su contraseña temporal.</p></li>
+        <li><h3>Lo lanzamos</h3><p>Te entregamos la app del conjunto y te ayudamos a presentarla en la reunión de residentes.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section class="gris" id="planes" aria-labelledby="titulo-planes">
+  <section id="planes" aria-labelledby="titulo-planes">
     <div class="contenedor">
-      <span class="etiqueta">Planes</span>
-      <h2 id="titulo-planes">Empieza gratis</h2>
-      <div class="rejilla">
-        <article class="tarjeta plan">
-          <span class="etiqueta">Básico</span>
+      <h2 id="titulo-planes">Empieza gratis y crece cuando lo necesites</h2>
+      <div class="planes">
+        <article class="plan">
+          <span class="tipo">Básico</span>
           <p class="precio">Gratis</p>
-          <ul>
-            <li>Hasta 60 inmuebles</li>
-            <li>App del conjunto para el celular</li>
-            <li>Portería con código de pase, pedidos, mudanzas y obras</li>
-            <li>Reservas con cierres por mantenimiento, PQR, comunicados, documentos y encuestas</li>
-            <li>Cartera por edades desde el programa contable, estado de cuenta y paz y salvo, con restricción por mora y acuerdos de pago</li>
-            <li>Mantenimiento y proveedores, e informe mensual en PDF</li>
-            <li>Mi hogar, números de emergencia y valor de la administración</li>
-            <li>Respaldo diario, aviso de privacidad y actualizaciones</li>
+          <p class="para">Para conjuntos de hasta 60 inmuebles.</p>
+          <ul class="lista">
+            <li><span>App del conjunto para cada vecino</span></li>
+            <li><span>Portería con código de pase, pedidos, mudanzas y obras</span></li>
+            <li><span>Reservas con cierres por mantenimiento, PQR, comunicados, documentos y encuestas</span></li>
+            <li><span>Cartera por edades, estado de cuenta y paz y salvo, con restricción por mora y acuerdos de pago</span></li>
+            <li><span>Mantenimiento, informe mensual en PDF, respaldo diario y actualizaciones</span></li>
           </ul>
           <p class="nota">Licencia gratis, sin fecha de vencimiento.</p>
         </article>
-        <article class="tarjeta plan destacado">
-          <span class="etiqueta">Profesional</span>
+        <article class="plan destacado">
+          <span class="tipo">Profesional</span>
           <p class="precio">Consúltanos</p>
-          <ul>
-            <li>Todo lo del plan Básico</li>
-            <li>Más inmuebles, según tu conjunto</li>
-            <li>Llamados a descargos desde la minuta, con descargos del residente y multa automática por reincidencia</li>
-            <li>Indicadores de tiempos de respuesta de PQR, con gráficos para el consejo de administración</li>
-            <li>Bloqueos por motivo según el reglamento: cancha, salón, piscina, parqueadero común, aviso de encomiendas o vehículo de visitantes</li>
-            <li>El logo de tu conjunto en el portal</li>
-            <li>Consejo de administración en el portal y peticiones con apoyos de los propietarios, con constancia verificable</li>
-            <li>Asambleas: convocatoria, poderes, quórum en vivo, votaciones por coeficiente y acta firmada</li>
-            <li>Avisos por correo de llamados a descargos y respuestas de PQR</li>
+          <p class="para">Para conjuntos más grandes o que lo quieren todo.</p>
+          <ul class="lista">
+            <li><span>Todo lo del Básico, con más inmuebles</span></li>
+            <li><span>Asambleas: poderes, quórum en vivo, votaciones y acta firmada</span></li>
+            <li><span>Consejo en el portal y peticiones con apoyos</span></li>
+            <li><span>Llamados a descargos con multa por reincidencia</span></li>
+            <li><span>Indicadores de tiempos de respuesta de PQR para el consejo</span></li>
+            <li><span>Bloqueos por motivo según el reglamento y el logo del conjunto</span></li>
           </ul>
-          <p class="nota">Se activa con una licencia que te enviamos por correo.</p>
+          <a class="boton principal" href="#contacto">Pide una cotización</a>
         </article>
-        <article class="tarjeta plan">
-          <span class="etiqueta">Servicio premium</span>
+        <article class="plan">
+          <span class="tipo">Servicio adicional</span>
           <p class="precio">Notificaciones</p>
-          <ul>
-            <li>Avisos al celular aunque la app esté cerrada</li>
-            <li>Pedido que llegó, visita que entró, salón aprobado o pago revisado</li>
-            <li>Cada residente los activa con un toque en la app</li>
-            <li>Funciona en Android y en iPhone con la app instalada</li>
-            <li>Sirve con el plan Básico o el Profesional</li>
+          <p class="para">Avisos al celular aunque la app esté cerrada.</p>
+          <ul class="lista">
+            <li><span>Pedido que llegó, visita que entró, salón aprobado o pago revisado</span></li>
+            <li><span>Cada vecino los activa con un toque</span></li>
+            <li><span>Android y iPhone con la app instalada</span></li>
+            <li><span>Sirve con el plan Básico o el Profesional</span></li>
           </ul>
           <p class="nota">Mensual por conjunto. Consúltanos.</p>
         </article>
@@ -352,34 +396,49 @@
     </div>
   </section>
 
-  <section id="instalar" aria-labelledby="titulo-instalar">
-    <div class="contenedor">
-      <span class="etiqueta">Instalación</span>
-      <h2 id="titulo-instalar">Cómo instalarlo en tu conjunto</h2>
-      <p class="introduccion">Necesitas una cuenta de Google del conjunto (no una personal), con verificación en dos pasos. El portal queda en esa cuenta y los datos son del conjunto. Con nuestro acompañamiento queda funcionando en una sesión de trabajo, desde un computador.</p>
-      <ol class="pasos">
-        <li><div><h3>Escríbenos</h3><p>Escribe a <a href="mailto:portalhoz.soporte@gmail.com">portalhoz.soporte@gmail.com</a> con el nombre del conjunto y el número de inmuebles. Acordamos la instalación y te acompañamos en cada paso.</p></div></li>
-        <li><div><h3>Subimos el portal a tu cuenta</h3><p>Se crea un proyecto en la cuenta de Google del conjunto y nuestro instalador sube el portal en minutos, sin copiar ni pegar archivos. Funciona en Windows, Mac y Linux.</p></div></li>
-        <li><div><h3>Autoriza todos los permisos y publica</h3><p>Google pide permiso para la hoja de datos, el respaldo en Drive y las tareas automáticas: se marcan todos. Luego se publica como aplicación web y queda el enlace del portal.</p></div></li>
-        <li><div><h3>Crea el super administrador</h3><p>Al abrir el enlace por primera vez, el portal pide un código de 6 dígitos y crea la cuenta principal de la administración. La hoja de datos se crea sola en el Drive del conjunto.</p></div></li>
-        <li><div><h3>Registra la instalación</h3><p>En <em>Sistema → Licencia y servicios</em> aparecen dos códigos. Envíalos y te devolvemos tu licencia gratis del plan Básico, o la del plan que elijas, para pegarla allí.</p></div></li>
-        <li><div><h3>Carga tu conjunto</h3><p>Genera las torres o casas y crea los propietarios, uno a uno o desde Excel. Cada uno recibe una contraseña temporal propia.</p></div></li>
-        <li><div><h3>Comparte la app</h3><p>Te entregamos la app de tu conjunto, con ícono para el celular. Su enlace va en el mensaje de WhatsApp con la contraseña temporal de cada residente.</p></div></li>
-      </ol>
+  <section class="gris" aria-labelledby="titulo-historia">
+    <div class="contenedor historia">
+      <h2 id="titulo-historia">Nació en un conjunto de verdad</h2>
+      <figure class="cita">
+        <blockquote style="margin: 0">PortalHoz empezó en Villas del Portal 3, el conjunto donde vivo, para resolver lo que vivíamos todos los días: paquetes que nadie avisaba, visitas que había que llamar a confirmar, reservas en un cuaderno y quejas que se perdían en el chat. Hoy lo pueden usar otros conjuntos.</blockquote>
+        <footer>— Elvis Pareja De La Hoz, creador de PortalHoz</footer>
+      </figure>
     </div>
   </section>
 
-  <section id="contacto" aria-labelledby="titulo-contacto">
+  <section id="preguntas" aria-labelledby="titulo-preguntas">
+    <div class="contenedor">
+      <h2 id="titulo-preguntas">Preguntas de administradores y consejos</h2>
+      <div class="preguntas">
+        <details><summary>¿Cuánto cuesta?</summary><p>El plan Básico es gratis para conjuntos de hasta 60 inmuebles. Para más inmuebles o funciones como asambleas, el plan Profesional se cotiza según el tamaño del conjunto. La instalación con acompañamiento y el soporte se acuerdan aparte.</p></details>
+        <details><summary>¿Los vecinos tienen que descargar una app?</summary><p>No. Abren el enlace del conjunto y lo agregan a la pantalla de inicio; queda con su ícono, como cualquier app. También funciona en el computador.</p></details>
+        <details><summary>¿Necesitamos servidor, hosting o un ingeniero?</summary><p>No. Funciona sobre Google, en una cuenta del propio conjunto. Nosotros lo instalamos y lo dejamos funcionando.</p></details>
+        <details><summary>¿De quién son los datos?</summary><p>Del conjunto. Quedan en una hoja de cálculo de su cuenta de Google, con respaldo diario en su Drive.</p></details>
+        <details><summary>¿Podemos traer lo que ya tenemos en Excel?</summary><p>Sí. Los propietarios se cargan desde Excel y la cartera se sube con el reporte del programa contable tal como sale, con sus edades.</p></details>
+        <details><summary>¿Cómo pagan los vecinos?</summary><p>El portal muestra la cuota, la referencia de pago y el botón con el enlace de pago del banco del conjunto. El salón puede tener su propia cuenta. Los pagos integrados vienen pronto.</p></details>
+        <details><summary>¿Qué pasa si un vecino olvida la contraseña?</summary><p>La pide desde el ingreso y la administración le entrega una temporal nueva en segundos.</p></details>
+        <details><summary>¿Lo podemos ver antes?</summary><p>Sí. Escríbenos y te mostramos el portal funcionando con un conjunto de ejemplo, en una llamada o en persona en Barranquilla.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" aria-labelledby="titulo-contacto" style="padding-top: 0">
     <div class="contenedor">
       <div class="contacto">
         <div>
-          <h2 id="titulo-contacto">¿Lo quieres para tu conjunto?</h2>
-          <p>Cuéntanos cuántos inmuebles tiene tu conjunto y qué necesitas. Te ayudamos con la instalación y con la licencia.</p>
+          <h2 id="titulo-contacto">Cuéntanos de tu conjunto</h2>
+          <p>Te respondemos con lo que necesitas y te mostramos el portal funcionando. Para ir más rápido, incluye:</p>
+          <ul>
+            <li>Nombre del conjunto y ciudad</li>
+            <li>Número de inmuebles</li>
+            <li>Qué les interesa más: portería, cartera, reservas, asambleas…</li>
+          </ul>
         </div>
-        <div>
-          <p style="margin: 0 0 6px">Escríbenos a</p>
-          <a class="correo" href="mailto:portalhoz.soporte@gmail.com">portalhoz.soporte@gmail.com</a>
-          <p style="margin: 12px 0 0">Barranquilla, Colombia</p>
+        <div class="caja">
+          <p style="margin: 0">Escríbenos a</p>
+          <a class="correo" href="mailto:portalhoz.soporte@gmail.com?subject=Informaci%C3%B3n%20de%20PortalHoz%20para%20mi%20conjunto&amp;body=Conjunto%3A%20%0ACiudad%3A%20%0AN%C3%BAmero%20de%20inmuebles%3A%20%0ALo%20que%20m%C3%A1s%20nos%20interesa%3A%20">portalhoz.soporte@gmail.com</a>
+          <a class="boton claro" href="mailto:portalhoz.soporte@gmail.com?subject=Informaci%C3%B3n%20de%20PortalHoz%20para%20mi%20conjunto&amp;body=Conjunto%3A%20%0ACiudad%3A%20%0AN%C3%BAmero%20de%20inmuebles%3A%20%0ALo%20que%20m%C3%A1s%20nos%20interesa%3A%20">Pedir información</a>
+          <p style="margin: 14px 0 0; font-size: .92rem">Barranquilla, Colombia</p>
         </div>
       </div>
     </div>
@@ -392,5 +451,36 @@
     <p style="margin: 0">© 2026 Elvis Junior Pareja De La Hoz · <a href="novedades.html">Novedades</a> · <a href="licencia.html">Licencia de uso</a></p>
   </div>
 </footer>
+
+<script>
+  // Funciones por rol: con JavaScript se ven como pestañas; sin él, todas una debajo de otra
+  (function () {
+    var lista = document.querySelector('.pestanas');
+    if (!lista) return;
+    var botones = lista.querySelectorAll('[role="tab"]');
+    var paneles = document.querySelectorAll('.rol');
+    document.documentElement.classList.add('js');
+    lista.hidden = false;
+    function ver(i) {
+      for (var k = 0; k < botones.length; k++) {
+        botones[k].setAttribute('aria-selected', k === i ? 'true' : 'false');
+        botones[k].tabIndex = k === i ? 0 : -1;
+        paneles[k].hidden = k !== i;
+      }
+    }
+    for (var i = 0; i < botones.length; i++) {
+      (function (n) {
+        botones[n].addEventListener('click', function () { ver(n); });
+        botones[n].addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            var m = (n + (e.key === 'ArrowRight' ? 1 : botones.length - 1)) % botones.length;
+            ver(m); botones[m].focus();
+          }
+        });
+      })(i);
+    }
+    ver(0);
+  })();
+</script>
 </body>
 </html>
