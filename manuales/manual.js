@@ -48,16 +48,30 @@
     faq: (...pares) => '<div class="faq">' + pares.map(p => '<div><b>' + p[0] + '</b><p>' + p[1] + '</p></div>').join('') + '</div>',
     pc: (img, alt, pie) => '<div class="pc"><a class="marco" href="img/' + img + '" target="_blank" rel="noopener" title="Ver en tamaño real"><img src="img/' + img + '" alt="' + alt + '" loading="lazy"></a><div class="base"></div><p class="pie">' + (pie ? pie + ' · ' : '') + 'toca la imagen para verla en grande</p></div>',
     cel: (img, alt, pie) => '<div><div class="cel"><img src="img/' + img + '" alt="' + alt + '" loading="lazy"></div>' + (pie ? '<p class="pie">' + pie + '</p>' : '') + '</div>',
+    // La misma pantalla en computador y en celular; el botón «Ver en celular» de arriba cambia cuál se ve
+    ambos: (imgPc, imgCel, alt, pie) => '<div class="vista">' + M.pc(imgPc, alt, pie) + '<div class="celv"><div class="cel"><img src="img/' + imgCel + '" alt="' + alt + ' (celular)" loading="lazy"></div>' + (pie ? '<p class="pie">' + pie + '</p>' : '') + '</div></div>',
     dos: (a, b, pie) => '<div><div class="dos"><div class="cel"><img src="img/' + a[0] + '" alt="' + a[1] + '" loading="lazy"></div><div class="cel"><img src="img/' + b[0] + '" alt="' + b[1] + '" loading="lazy"></div></div>' + (pie ? '<p class="pie">' + pie + '</p>' : '') + '</div>'
   };
   window.mostrarManual = function (S) {
     const tabs = document.getElementById('tabs'), main = document.getElementById('main');
     tabs.innerHTML = S.map((s, i) => '<button role="tab" type="button" id="t-' + s.id + '" aria-controls="main" data-i="' + i + '">' + s.t + '</button>').join('');
     let actual = 0;
+    // Vista computador / celular (solo en manuales con «ambos»): se recuerda en este equipo; en pantallas angostas, celular
+    const btnVista = document.getElementById('vistaBtn');
+    let enCel = false;
+    if (btnVista) {
+      let guardada = null;
+      try { guardada = localStorage.getItem('ph_manual_vista'); } catch (e) {}
+      enCel = guardada ? guardada === 'cel' : window.innerWidth < 700;
+      const pintarBtn = () => { document.documentElement.classList.toggle('ver-cel', enCel); btnVista.textContent = enCel ? 'Ver en computador' : 'Ver en celular'; };
+      pintarBtn();
+      btnVista.onclick = () => { enCel = !enCel; try { localStorage.setItem('ph_manual_vista', enCel ? 'cel' : 'pc'); } catch (e) {} pintarBtn(); ver(actual, false); };
+    }
     function ver(i, moverHash) {
       actual = Math.max(0, Math.min(S.length - 1, i));
       const s = S[actual];
-      const clase = !s.p ? ' solo' : (s.p.indexOf('class="cel"') !== -1 ? ' celular' : '');
+      const esVista = s.p && s.p.indexOf('class="vista"') !== -1;
+      const clase = !s.p ? ' solo' : ((esVista ? enCel : s.p.indexOf('class="cel"') !== -1) ? ' celular' : '');
       main.innerHTML = '<section class="panel' + clase + '" role="tabpanel" aria-labelledby="t-' + s.id + '"><div><h2>' + s.h + '</h2>' + (s.l ? '<p class="lead">' + s.l + '</p>' : '') + s.x + '</div>' + (s.p || '') + '</section>';
       tabs.querySelectorAll('button').forEach((b, k) => { b.setAttribute('aria-selected', k === actual ? 'true' : 'false'); b.tabIndex = k === actual ? 0 : -1; });
       const b = tabs.children[actual]; if (b && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
