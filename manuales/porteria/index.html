@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<title>Manual de portería · PortalHoz</title>
+<meta name="description" content="Cómo usa el vigilante el portal del conjunto: visitas con código de pase, pedidos, obras, mudanzas, vehículos, restricciones y minuta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<header class="pad">
+  <div class="top">
+    <div class="logo"><img src="../../assets/portalhoz-icono.svg" alt="PortalHoz"></div>
+    <div><h1>Manual de portería</h1><p>Vigilantes · <a href="../">todos los manuales</a></p></div>
+    <div class="acc"><button class="btn pant" id="pant" type="button">Pantalla completa</button></div>
+  </div>
+  <nav role="tablist" aria-label="Secciones del manual" id="tabs"></nav>
+</header>
+<main class="pad" id="main"></main>
+<footer class="pad">
+  <span class="marca">Manual de <b>Portal</b><i>Hoz</i> · versión 1.21 · capturas con datos de ejemplo</span>
+  <div class="nav2"><button class="b2" id="ant" type="button">← Anterior</button><span class="cuenta" id="cuenta"></span><button class="b2 prim" id="sig" type="button">Siguiente →</button></div>
+</footer>
+<script src="../manual.js"></script>
+<script>
+const { item, items, paso, pasos, nota, faq, pc, leer, leerLista } = M;
+mostrarManual([
+  { id:'turno', t:'Tu turno', h:'Entrar y trabajar el turno',
+    l:'Cada vigilante entra con su propio documento y contraseña. Arriba ves tu nombre y hasta qué hora va tu turno.',
+    x: items(item('pers','Entra con tu usuario','La administración te crea la cuenta y te entrega una contraseña temporal. Al entrar, creas la tuya.'),
+      item('reloj','La sesión dura todo el turno','Con «Mantener la sesión abierta en este equipo» marcado, no se cierra por inactividad. Si pasan 20 minutos sin uso, el portal te avisa para que actualices.'),
+      item('nube','Si el equipo se suspende, vuelve solo','Si se apagó la pantalla o se cerró el navegador, al abrir de nuevo el portal entra directo, sin pedir la contraseña, mientras siga tu turno.'),
+      item('llave','Al cambio de turno, Salir','La sesión se cierra sola al terminar el turno, para que el que llega entre con su usuario. Si te vas antes, toca «Salir».')) +
+      nota('Nunca compartas tu contraseña: todo lo que registras queda a tu nombre en la bitácora.'),
+    p: pc('porteria.jpg','Pantalla de portería del vigilante','Portería: arriba el turno, a la izquierda el menú') },
+  { id:'visitas', t:'Visitas', h:'Visitas autorizadas de hoy',
+    l:'Las autorizó el propietario o el inquilino desde su celular: no es necesario llamar.',
+    x: pasos(paso('El visitante te muestra su código de pase','Escríbelo en «Código del pase» y toca «Buscar». También puedes buscar por apartamento o nombre en el filtro de arriba.'),
+      paso('Verifica nombre, tipo y placa','La lista dice quién viene, a qué apartamento y hasta qué día sirve la autorización.'),
+      paso('Toca «Ingresó» al dejarlo pasar','El residente ve en su portal que su visita ya entró.')) +
+      nota('El filtro de arriba (torre, apartamento, nombre, placa o documento) busca a la vez en visitas, obras, mudanzas y pedidos.', true),
+    p: pc('porteria.jpg','Visitas autorizadas de hoy','Visitas autorizadas con el botón «Ingresó»') },
+  { id:'sinautorizacion', t:'Sin autorización', h:'Llegó alguien sin autorización',
+    l:'Si la visita no está en la lista, llama al apartamento antes de dejarla pasar.',
+    x: pasos(paso('Toca «Llegó alguien sin autorización»','Es el botón verde de arriba.'),
+      paso('Llama al apartamento','Regístrala solo si te autorizan por teléfono.'),
+      paso('Llena los datos','Apartamento, nombre del visitante, tipo de visita, placa si trae vehículo y quién autorizó por teléfono.'),
+      paso('Toca «Registrar e ingresar»','Queda con el ingreso marcado y el residente la ve en su portal.')) +
+      nota('Para servicios públicos (agua, luz, gas) escribe también la empresa.'),
+    p: pc('porteria.jpg','Botón Llegó alguien sin autorización','Botones de arriba: visita, pedido y vehículo') },
+  { id:'seguido', t:'Vienen seguido', h:'Autorizados para hoy (vienen seguido)',
+    l:'Empleadas, niñeras, conductores y otras personas que el apartamento autorizó para ciertos días.',
+    x: items(item('pers','Verifica el documento','La lista trae el nombre, el horario y la placa de cada persona.'),
+      item('reloj','Fuera de su horario, llama','Si llegan a otra hora o en otro día, llama al apartamento antes de dejarlos pasar.'),
+      item('check','Marca el ingreso','Igual que con las visitas, para que quede el registro.')),
+    p: pc('porteria.jpg','Autorizados para hoy','Debajo de las visitas: los que vienen seguido') },
+  { id:'pedidos', t:'Pedidos', h:'Pedidos en portería',
+    l:'Cada pedido que llega se registra; el residente recibe el aviso en su portal (y en el celular, si tiene los avisos activos).',
+    x: pasos(paso('Toca «Llegó un pedido»','O ve a la pestaña «Pedidos».'),
+      paso('Escribe el apartamento y el detalle','Por ejemplo, «Caja de Mercado Libre». El detalle es opcional.'),
+      paso('Toca «Avisar que llegó»','Al residente le llega el aviso.'),
+      paso('Al entregarlo, toca «Entregado»','Queda la hora de entrega. El residente también puede marcar «Ya lo recibí».')) +
+      nota('Las barras de antigüedad muestran los pedidos por entregar; «Sin reclamar hace más de 3 días» te dice a quién recordarle.'),
+    p: pc('porteria.jpg','Pedidos en portería','Pestaña Pedidos') },
+  { id:'obras', t:'Obras y mudanzas', h:'Obras y mudanzas aprobadas',
+    l:'Solo aparecen las que aprobó la administración y están vigentes.',
+    x: items(item('herr','Remodelaciones','Cada obra trae su vigencia y la lista de trabajadores autorizados. Verifica el documento de cada uno.'),
+      item('carro','Mudanzas','Las de hoy y los próximos 7 días. Verifica la placa y el documento del conductor antes de dejar entrar el vehículo.'),
+      item('aviso','Si no está en la lista, no entra','Pídele al residente que lo solicite desde su portal, o llama a la administración.')),
+    p: pc('porteria.jpg','Obras y mudanzas','Pestaña Obras y mudanzas') },
+  { id:'vehiculos', t:'Vehículos', h:'Llegó un vehículo',
+    l:'Buscas el apartamento que dice el conductor y ves quién vive, sus vehículos y si tiene restricción.',
+    x: pasos(paso('Toca «Llegó un vehículo» o ve a «Vehículos»','Escribe la torre y el apartamento.'),
+      paso('Revisa quién vive y sus vehículos','Si tiene una restricción, el portal lo muestra.'),
+      paso('Si el vehículo no está registrado, agrégalo','Con la placa y el tipo. El residente lo confirma desde su portal.')) +
+      nota('En «Consulta rápida de vehículos» buscas por placa y ves el apartamento, el propietario y el parqueadero.', true),
+    p: pc('vehiculos.jpg','Vehículos','Vehículos: buscar por apartamento o por placa') },
+  { id:'restricciones', t:'Restricciones', h:'Personas restringidas',
+    l:'La lista de personas y apartamentos con restricción que puso la administración, con el motivo.',
+    x: items(item('aviso','Revísala al empezar el turno','Dice qué personas y apartamentos tienen restricción y por qué motivo.'),
+      item('carro','Vehículos de apartamentos restringidos','Una lista aparte con las placas de esos apartamentos.'),
+      item('chat','Ante una duda, llama a la administración','Portería no levanta restricciones: las maneja la administración.')),
+    p: pc('restricciones.jpg','Personas restringidas','Restricciones') },
+  { id:'minuta', t:'Minuta', h:'Registrar en la minuta',
+    l:'Las novedades del turno quedan por escrito, con hora y a tu nombre.',
+    x: pasos(paso('Escribe el apartamento','Si la novedad es de un apartamento. Elígelo de la lista.'),
+      paso('Elige el tipo','Ruido excesivo, disputa, mal parqueo u otro. La administración puede agregar tipos.'),
+      paso('Placa, si aplica','Con «Buscar» ves de qué apartamento es.'),
+      paso('Escribe el detalle y toca «Registrar en minuta»','La administración la ve en Seguridad y puede hacer seguimiento.')),
+    p: pc('minuta.jpg','Registrar minuta','Minuta') },
+  { id:'reservas', t:'Reservas', h:'Reservas y eventos del día',
+    l:'Para saber quién tiene la cancha, la piscina o el salón y dejarlos entrar.',
+    x: items(item('cal','Cancha','Las reservas activas con el apartamento, el responsable y el horario.'),
+      item('casa','Salón social','Los eventos aprobados con la fecha y el horario.'),
+      item('check','Piscina','Las reservas activas por apartamento y horario.')),
+    p: pc('cancha.jpg','Reservas activas','Reservas') },
+  { id:'preguntas', t:'Preguntas', h:'Preguntas frecuentes',
+    x: faq(['El portal me pide la contraseña en medio del turno','Entra de nuevo con tu documento. Si pasa seguido, revisa que «Mantener la sesión abierta» esté marcado.'],
+      ['El portal dice que está ocupado','Hay muchas personas guardando al mismo tiempo. No se guardó nada: toca «Reintentar» en unos segundos.'],
+      ['Llega una visita con código y no aparece','Revisa que el código esté bien escrito y que la vigencia sea de hoy. Si no, llama al apartamento.'],
+      ['Se fue la luz o el internet','Al volver, abre el portal: entra solo si sigue tu turno. Lo que no alcanzaste a registrar, regístralo al volver.'],
+      ['Olvidé mi contraseña','Pídele a la administración que te la restablezca. Te entrega una temporal nueva.'],
+      ['¿Puedo usarlo en el celular?','Sí, pero en portería se recomienda el computador del puesto: la pantalla es más cómoda para las listas.']) }
+]);
+</script>
+</body>
+</html>

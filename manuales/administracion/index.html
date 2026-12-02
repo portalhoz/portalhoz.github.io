@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<title>Manual de administración · PortalHoz</title>
+<meta name="description" content="Cómo maneja la administración el portal del conjunto: PQR, reservas, comunicados, seguridad, cartera, mantenimiento, usuarios, asambleas y configuración.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<header class="pad">
+  <div class="top">
+    <div class="logo"><img src="../../assets/portalhoz-icono.svg" alt="PortalHoz"></div>
+    <div><h1>Manual de administración</h1><p>Administración y super administrador · <a href="../">todos los manuales</a></p></div>
+    <div class="acc"><button class="btn pant" id="pant" type="button">Pantalla completa</button></div>
+  </div>
+  <nav role="tablist" aria-label="Secciones del manual" id="tabs"></nav>
+</header>
+<main class="pad" id="main"></main>
+<footer class="pad">
+  <span class="marca">Manual de <b>Portal</b><i>Hoz</i> · versión 1.21 · capturas con datos de ejemplo</span>
+  <div class="nav2"><button class="b2" id="ant" type="button">← Anterior</button><span class="cuenta" id="cuenta"></span><button class="b2 prim" id="sig" type="button">Siguiente →</button></div>
+</footer>
+<script src="../manual.js"></script>
+<script>
+const { item, items, paso, pasos, nota, gran, faq, pc, tabla, leer, leerLista } = M;
+mostrarManual([
+  { id:'menu', t:'El menú', h:'Todo el conjunto en un solo lugar',
+    l:'El menú de la izquierda tiene tres grupos. Los números rojos dicen qué está pendiente.',
+    x: items(item('herr','Operación','PQR, reservas, comunicados, seguridad, cartera, mantenimiento y vehículos: el día a día.'),
+      item('grupo','Comunidad','Asambleas, usuarios, negocios y claves: las personas del conjunto.'),
+      item('ajuste','Configuración','Las reglas del conjunto: datos, inmuebles, cuota, zonas comunes, portería, convivencia, PQR y acceso.'),
+      item('escudo','Sistema (super administrador)','Licencia, respaldos, revisión de la instalación y servicios. Solo lo ve el super administrador.')) +
+      nota('Arriba: «Actualizar» trae lo último, «Perfil» cambia tu contraseña y «Salir» cierra la sesión.', true),
+    p: pc('pqr.jpg','Menú de la administración','El menú con sus tres grupos') },
+  { id:'pqr', t:'PQR', h:'Bandeja de PQR',
+    l:'Las peticiones, quejas y reclamos de los residentes. Las pendientes van primero, ordenadas por importancia.',
+    x: pasos(paso('Filtra si hace falta','Por estado, importancia, motivo o buscando el apartamento.'),
+      paso('Escribe la respuesta','Puedes adjuntar una foto o un documento.'),
+      paso('Toca «Guardar y resolver»','El residente ve la respuesta en su portal.')) +
+      nota('Los motivos y su importancia se configuran en Configuración → Reglas de PQR.'),
+    p: pc('pqr.jpg','Bandeja de PQR','Operación → PQR') },
+  { id:'reservas', t:'Reservas', h:'Salón, cancha, piscina y cierres',
+    l:'Aquí apruebas el salón social, ves las reservas y cierras zonas por mantenimiento.',
+    x: items(item('casa','Salón social','Aprueba o rechaza cada solicitud con una observación. El pago se pide después de aprobar; el residente sube el comprobante y lo ves aquí.'),
+      item('cal','Cancha y piscina','Las reservas de hoy en adelante, por apartamento y horario.'),
+      item('aviso','Cierres de zonas','Para una fumigación, un arreglo o un evento: nadie puede reservar en ese horario. Si ya hay reservas, el portal te las muestra antes de guardar.')) +
+      nota('Horarios, cupos y reglas de cada zona: Configuración → Zonas comunes.'),
+    p: pc('reservas.jpg','Reservas de la administración','Operación → Reservas') },
+  { id:'comunicados', t:'Comunicados', h:'Comunicar al conjunto',
+    l:'Todo lo que la administración publica para los residentes.',
+    x: items(item('megafono','Comunicados','Escríbelos con fecha de vencimiento y, si quieres, solo para algunas torres. Salen en el inicio de cada residente.'),
+      item('voto','Encuestas rápidas','Una pregunta, un voto por apartamento y secreto. Los resultados quedan en la misma tarjeta.'),
+      item('libro','Documentos del conjunto','Reglamento, manual de convivencia, actas, presupuesto y pólizas. Escoge quién ve cada uno: todos, solo propietarios o solo el consejo.'),
+      item('graf','Informe mensual','Escoge el mes y descarga el PDF para el consejo o la asamblea: PQR, reservas, portería, convivencia y cartera.')),
+    p: pc('comunicados.jpg','Comunicados','Operación → Comunicados') },
+  { id:'seguridad', t:'Seguridad', h:'Obras, mudanzas, minuta y restricciones',
+    l:'Lo que portería necesita saber y lo que la administración decide.',
+    x: items(item('herr','Remodelaciones y mudanzas','Aprueba o rechaza las solicitudes de los residentes. Las aprobadas le aparecen a portería con los trabajadores o el vehículo.'),
+      item('libro','Minuta','Las novedades que registró portería, para hacer seguimiento.'),
+      item('candado','Restricciones','Restringe a una persona o a un apartamento con un motivo (por ejemplo, mora o una falta). También desde Excel. Portería ve la lista.')) +
+      nota('Los motivos de restricción y qué bloquea cada uno se configuran en Configuración → Convivencia.'),
+    p: pc('seguridad.jpg','Seguridad','Operación → Seguridad') },
+  { id:'cartera', t:'Cartera', h:'Cartera, acuerdos y paz y salvo',
+    l:'Subes la cartera del programa contable y cada propietario ve su estado de cuenta.',
+    x: pasos(paso('Cartera → Cargar cartera','Escoge la fecha de corte y sube el Excel (o actualiza desde Drive). La plantilla trae todos los apartamentos.'),
+      paso('Lee la revisión antes de aplicar','Dice quién se restringe por mora, quién se libera y qué filas tienen problemas. Nada cambia hasta que tocas «Aplicar».'),
+      paso('Revisa el Resumen','Total por cobrar, cartera por edades y el informe mensual.')) +
+      items(item('mano','Acuerdos de pago','Mientras estén vigentes, el apartamento no se restringe por mora.'), item('doc','Paz y salvo','Quien está al día lo descarga solo, con código de verificación.')),
+    p: pc('revision.jpg','Revisión de la cartera antes de aplicar','La revisión antes de aplicar') },
+  { id:'mantenimiento', t:'Mantenimiento', h:'Plan de mantenimiento y proveedores',
+    l:'Para que nada se venza sin darte cuenta: ascensores, bombas, extintores, pólizas y contratos.',
+    x: items(item('cal','Plan de mantenimiento','Cada equipo o zona con su frecuencia y la fecha del último mantenimiento. El número rojo del menú dice cuántos están vencidos.'),
+      item('check','Registrar lo hecho','Toca «Hecho» y adjunta la foto o el informe del técnico.'),
+      item('pers','Proveedores','Con el vencimiento del contrato y de la póliza.'),
+      item('libro','Historial','Todo lo que se hizo, para el consejo y la asamblea.')),
+    p: pc('mantenimiento.jpg','Mantenimiento','Operación → Mantenimiento') },
+  { id:'usuarios', t:'Usuarios', h:'Propietarios y residentes',
+    l:'Crear cuentas, entregar contraseñas y saber quién vive en cada apartamento.',
+    x: items(item('pers','Crear propietario','Documento, nombre y apartamento. Recibe una contraseña temporal que se muestra una sola vez, con el botón para enviarla por WhatsApp.'),
+      item('doc','Importar desde Excel','Para cargar a todos de una vez. Descarga la lista de contraseñas en ese momento: no se puede volver a ver.'),
+      item('llave','Contraseñas para cuentas sin activar','Genera las de una torre cuando la vayas a entregar, o las que vencieron.'),
+      item('casa','Censo y «Apartamento: quién vive»','Lo que cada hogar registró: residentes, menores, mascotas y quién necesita ayuda para evacuar.')),
+    p: pc('usuarios.jpg','Usuarios','Comunidad → Usuarios') },
+  { id:'claves', t:'Claves', h:'Restablecer contraseñas',
+    l:'Cuando alguien olvida su contraseña.',
+    x: pasos(paso('Revisa las solicitudes','Quien toca «¿Olvidaste tu contraseña?» aparece aquí.'),
+      paso('Verifica que sea la persona','Por teléfono o en persona, antes de restablecer.'),
+      paso('Restablece','Sale una contraseña temporal nueva para enviarle por WhatsApp. Su sesión abierta se cierra.')) +
+      nota('También puedes restablecer escribiendo el documento, sin que haya solicitud.'),
+    p: pc('claves.jpg','Claves','Comunidad → Claves') },
+  { id:'asambleas', t:'Asambleas', h:'Asambleas presenciales',
+    l:'Convocatoria, poderes y quórum en vivo para la asamblea de propietarios.',
+    x: items(item('cal','Nueva asamblea','Fecha, lugar y orden del día. Cada propietario la ve en su portal.'),
+      item('mano','Poderes','Los propietarios que no asisten registran a quién le dan su poder.'),
+      item('graf','Quórum en vivo','Con los coeficientes cargados, el portal suma los presentes durante la reunión.')) +
+      nota('Quórum, votaciones y actas se configuran en Configuración → Asambleas. Los coeficientes, en Configuración → Inmuebles.'),
+    p: pc('asambleas.jpg','Asambleas','Comunidad → Asambleas') },
+  { id:'negocios', t:'Negocios', h:'Directorio de negocios',
+    l:'Si el conjunto lo activa: los vecinos publican sus negocios y la administración los aprueba.',
+    x: items(item('check','Aprobar o rechazar','Cada negocio se publica solo cuando lo apruebas.'),
+      item('reloj','Vencen si no se renuevan','Así el directorio no se llena de negocios cerrados.'),
+      item('aviso','El conjunto no responde por lo publicado','El acuerdo es entre el vecino y el negocio; el portal lo dice en la pantalla.')),
+    p: pc('negocios.jpg','Directorio de negocios','Comunidad → Negocios') },
+  { id:'config', t:'Configuración', h:'Las reglas del conjunto',
+    l:'Cada página de Configuración agrupa sus ajustes. Arriba dice quién puede cambiarlos.',
+    x: tabla(['Página','Qué tiene'], [
+      ['Conjunto','Nombre, contacto, cuentas para pagar, equipo del conjunto, identidad y calendario.'],
+      ['Inmuebles','Torres y apartamentos, valor de administración por tipo, coeficientes y parqueaderos.'],
+      ['Cuota y cartera','Cómo se calcula la cuota, estados de cobro, mora automática y archivo de cartera.'],
+      ['Zonas comunes','Salón, cancha y piscina: horarios, cupos y reglas.'],
+      ['Portería','Teléfono de portería, números de emergencia, turnos y vehículos.'],
+      ['Convivencia','Comunicados, motivos de restricción y qué bloquea cada uno.'],
+      ['Reglas de PQR','Motivos y metas de respuesta.'],
+      ['Personas y acceso','Personal de administración y portería, consejo, bitácora y privacidad.']]) +
+      nota('Algunos grupos solo los cambia el super administrador; la página lo dice.'),
+    p: pc('cfg-conjunto.jpg','Configuración del conjunto','Configuración → Conjunto') },
+  { id:'acceso', t:'Personal y acceso', h:'Personal, consejo y bitácora',
+    l:'Quién trabaja en el portal y qué queda registrado.',
+    x: items(item('pers','Personal de administración y portería','Una cuenta por persona. Recibe una contraseña temporal y al entrar crea la suya. Los turnos de portería se configuran en Configuración → Portería.'),
+      item('grupo','Consejo en el portal','Los miembros del consejo ven el informe mensual, las peticiones y el resumen de PQR.'),
+      item('libro','Bitácora de auditoría','Quién hizo qué y cuándo: ingresos, cambios de configuración, restricciones, cargas de cartera.'),
+      item('escudo','Privacidad','NIT, dirección, correo para datos personales y enlace a la política. Van solos en el aviso que acepta cada persona.')),
+    p: pc('cfg-acceso.jpg','Personas y acceso','Configuración → Personas y acceso') },
+  { id:'sistema', t:'Sistema', h:'Sistema (super administrador)',
+    l:'Lo que mantiene el portal sano. Revísalo una vez al mes.',
+    x: items(item('check','Revisión de la instalación','Verde está bien, amarillo es un pendiente y rojo hay que arreglarlo. «Refrescar datos» vuelve a leer las hojas.'),
+      item('nube','Respaldo automático','Una copia diaria en la carpeta Respaldos del Drive del conjunto. Pruébalo con «Respaldar ahora».'),
+      item('libro','Archivo de registros antiguos','Mueve lo viejo a hojas de archivo para que el portal siga rápido.'),
+      item('reloj','Tiempos de carga','Si el promedio pasa de 5 segundos, envía la tabla a soporte.'),
+      item('llave','Licencia y servicios','El plan del conjunto y los servicios conectados.')),
+    p: pc('sistema-mantenimiento.jpg','Sistema','Sistema → Mantenimiento') },
+  { id:'rutina', t:'Rutina', h:'La rutina de la administración',
+    x: tabla(['Cuándo','Qué hacer'], [
+      ['Cada día','Responder las PQR pendientes, aprobar salón, obras y mudanzas, revisar la minuta.'],
+      ['Cada semana','Revisar Mantenimiento (lo vencido en rojo) y las solicitudes de claves.'],
+      ['Cada mes','Cargar la cartera con el nuevo corte, registrar acuerdos de pago y descargar el informe mensual para el consejo.'],
+      ['Cada mes (super administrador)','Revisión de la instalación sin rojos y último respaldo con fecha reciente.']]) +
+      nota('La sección «Hoy» del inicio y los números rojos del menú te dicen qué está pendiente sin buscar.', true) },
+  { id:'preguntas', t:'Preguntas', h:'Preguntas frecuentes',
+    x: faq(['Un propietario no recibió su contraseña','En Usuarios genera una nueva con «Contraseñas para cuentas sin activar», o restablécela en Claves.'],
+      ['Un propietario no puede descargar el paz y salvo','En el último corte cargado tiene saldo. Se habilita cuando la siguiente carga lo traiga al día.'],
+      ['Se restringió por mora a alguien con acuerdo','Registra el acuerdo en Cartera → Acuerdos de pago. La restricción por mora se levanta y no vuelve mientras esté vigente.'],
+      ['El portal dice que está ocupado','Hay muchas personas guardando al mismo tiempo. No se guardó nada: toca «Reintentar».'],
+      ['Cambió el administrador','Crea la cuenta del nuevo en Personas y acceso y deshabilita la del anterior. Los datos siguen en la cuenta de Google del conjunto.'],
+      ['¿A quién le escribo si algo falla?','A soporte: portalhoz.soporte@gmail.com, con una captura de la pantalla.']) }
+]);
+</script>
+</body>
+</html>

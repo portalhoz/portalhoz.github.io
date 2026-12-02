@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<title>Manual del residente · PortalHoz</title>
+<meta name="description" content="Cómo usar el portal del conjunto desde el celular: entrar, reservar, autorizar visitas, recibir pedidos, radicar PQR y revisar tu cuenta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<header class="pad">
+  <div class="top">
+    <div class="logo"><img src="../../assets/portalhoz-icono.svg" alt="PortalHoz"></div>
+    <div><h1>Manual del residente</h1><p>Propietarios e inquilinos · <a href="../">todos los manuales</a></p></div>
+    <div class="acc"><button class="btn pant" id="pant" type="button">Pantalla completa</button></div>
+  </div>
+  <nav role="tablist" aria-label="Secciones del manual" id="tabs"></nav>
+</header>
+<main class="pad" id="main"></main>
+<footer class="pad">
+  <span class="marca">Manual de <b>Portal</b><i>Hoz</i> · versión 1.21 · capturas con datos de ejemplo</span>
+  <div class="nav2"><button class="b2" id="ant" type="button">← Anterior</button><span class="cuenta" id="cuenta"></span><button class="b2 prim" id="sig" type="button">Siguiente →</button></div>
+</footer>
+<script src="../manual.js"></script>
+<script>
+const { item, items, paso, pasos, nota, gran, faq, cel, dos } = M;
+mostrarManual([
+  { id:'bienvenida', t:'Bienvenida', h:'Todo el conjunto, en tu celular',
+    l:'Un solo lugar para reservar, saber qué llegó a portería, hacer solicitudes a la administración y revisar tu cuenta. Sin filas, sin papeles y sin depender del grupo de WhatsApp.',
+    x: gran(['Reservas','cancha, salón y piscina'], ['Portería','visitas y pedidos'], ['PQR','con respuesta y seguimiento'], ['Mi cuenta','cuota y paz y salvo']) +
+      items(item('cel','No hay que descargar nada de una tienda','Se abre desde el navegador y se instala en la pantalla de inicio como una app.'), item('check','Celular o computador','Funciona en Android, iPhone y en el computador de la casa.'), item('candado','Cada quien ve lo suyo','Tu cuenta y tus solicitudes son tuyas. Portería ve solo lo que necesita para atenderte.')),
+    p: cel('inicio.jpg','Pantalla de inicio del residente') },
+  { id:'entrar', t:'Entrar', h:'Entrar la primera vez',
+    l:'Cada propietario entra con su número de documento y una contraseña personal.',
+    x: pasos(paso('Abre el enlace del portal','La administración lo comparte por el grupo del conjunto, la cartelera o con un código QR.'),
+      paso('Escribe tu documento y la contraseña temporal','Te llega por WhatsApp de la administración, o la recibes en «¿Primera vez? Recibe tu contraseña» con el código de seguridad que manda la administración.'),
+      paso('Crea tu propia contraseña','El portal te la pide al entrar. Usa letras y números; no sirven tu documento, tu nombre ni palabras obvias como «conjunto».'),
+      paso('Acepta el aviso de privacidad','Se pide una sola vez y explica cómo el conjunto cuida tus datos.')) +
+      nota('¿Olvidaste la contraseña? Toca «¿Olvidaste tu contraseña?» en el ingreso y la administración te entrega una temporal nueva.'),
+    p: cel('login.jpg','Pantalla de ingreso') },
+  { id:'app', t:'Instalar la app', h:'Tenlo a un toque, como una app',
+    l:'El portal se instala en la pantalla de inicio con su ícono, a pantalla completa y sin la barra del navegador.',
+    x: items(item('cel','Android','Abre el enlace en Chrome y toca «Instalar». Desde otros navegadores Google puede bloquear la app; la página te ofrece «Abrir en Chrome».'),
+      item('cel','iPhone','Abre el enlace en Safari, toca Compartir y luego «Agregar a inicio».'),
+      item('megafono','Avisos en el celular','Si el conjunto tiene las notificaciones activas, la app te pregunta si quieres recibir avisos: pedido que llegó, visita que entró, salón aprobado. Llegan aunque la app esté cerrada.'),
+      item('ojo','Letra grande','En «Perfil» puedes activar letra grande y alto contraste. Se recuerda en ese celular.')) +
+      nota('En iPhone los avisos funcionan solo con la app instalada y iOS 16.4 o más reciente.'),
+    p: cel('inicio.jpg','La app instalada') },
+  { id:'inicio', t:'Inicio', h:'Lo importante, apenas entras',
+    l:'La sección «Hoy» te dice qué tienes pendiente, sin buscar.',
+    x: items(item('caja','Pedidos y visitas de hoy','«Tienes 2 pedidos en portería», «1 visita autorizada para hoy».'),
+      item('check','Tu estado de cuenta','Si estás al día, y desde ahí descargas tu paz y salvo.'),
+      item('cal','Tu próxima reserva','Y las encuestas o comunicados nuevos de la administración.'),
+      item('tel','Llamar con un toque','A portería, a la administración o a los números de emergencia.')),
+    p: cel('inicio.jpg','Inicio con la sección Hoy') },
+  { id:'cuenta', t:'Mi cuenta', h:'Tu cuota y tu estado de cuenta',
+    l:'Sabes cuánto debes, cómo pagar y tienes tu paz y salvo sin ir a la oficina. Solo la ven los propietarios.',
+    x: items(item('check','Estado de cuenta','Si estás al día o qué está pendiente, con la fecha del último corte que cargó la administración.'),
+      item('doc','Paz y salvo en PDF','Lo descargas cuando estás al día. Trae un código para que cualquiera lo verifique.'),
+      item('peso','Cómo pagar','Tu cuota, tu referencia de pago y el botón para pagar en línea si el conjunto lo tiene.'),
+      item('chat','¿Algo no cuadra?','«Reportar un error en mi cuenta» le llega a la administración como PQR, con tu comprobante.')) +
+      nota('Si tienes varios apartamentos, en «Mis inmuebles» escoges cuál ver.'),
+    p: cel('micuenta.jpg','Mi estado de cuenta') },
+  { id:'reservas', t:'Reservas', h:'Reserva las zonas comunes',
+    l:'Una pestaña por zona. Ves qué está libre y reservas en segundos.',
+    x: items(item('cal','Cancha y piscina','Escoge el día y la hora; los horarios ocupados se ven de una vez.'),
+      item('casa','Salón social','Escoge la fecha y una jornada libre. La administración aprueba, pagas por el enlace o la cuenta del salón y subes el comprobante en la misma solicitud.'),
+      item('aviso','Cierres por mantenimiento','Si una zona se cierra (fumigación, arreglos, eventos), lo ves en la misma pestaña y nadie puede reservar ese horario.')) +
+      nota('Si tu apartamento tiene una restricción (por ejemplo, por mora), el portal te lo dice al intentar reservar.'),
+    p: dos(['reservas-cancha.jpg','Reservas de cancha'], ['reservas-salon.jpg','Jornadas del salón'], 'Cancha y salón social') },
+  { id:'porteria', t:'Portería', h:'Portería sabe a quién esperas',
+    l:'Menos llamadas al citófono y menos visitas esperando en la entrada.',
+    x: items(item('pers','Autoriza visitas','Escribe quién viene y cuándo. El portal te da un código de pase para enviárselo; el vigilante ya lo tiene en su pantalla.'),
+      item('grupo','Personas que vienen seguido','La empleada, la niñera o la familia: las registras una vez, con sus días.'),
+      item('caja','Pedidos','Te llega el aviso cuando dejan algo en portería. Al recogerlo, toca «Ya lo recibí».'),
+      item('herr','Obras y mudanzas','Pides el permiso de remodelación (con los trabajadores) o de trasteo desde el celular.')),
+    p: dos(['porteria-visitas.jpg','Autorizar visitas'], ['porteria.jpg','Pedidos en portería'], 'Visitas y pedidos') },
+  { id:'hogar', t:'Mi hogar', h:'Tu apartamento, en orden',
+    l:'Información que ayuda a portería y a la administración, sobre todo en una emergencia. Todo es opcional.',
+    x: items(item('grupo','Quién vive aquí','También los niños y quien no tiene cuenta.'),
+      item('pata','Mascotas','Para que portería y los vecinos sepan a quién pertenecen.'),
+      item('tel','Contacto de emergencia','A quién llamar si algo pasa y no estás.'),
+      item('aviso','Quién necesita ayuda para evacuar','La administración lo tiene en cuenta en un simulacro o una emergencia real.')),
+    p: cel('hogar.jpg','Mi hogar') },
+  { id:'vehiculos', t:'Vehículos', h:'Tus vehículos registrados',
+    l:'Registra las placas de tu apartamento para que portería las reconozca al llegar.',
+    x: items(item('carro','Carros, motos y bicicletas','Placa y tipo. El conjunto define cuántos vehículos puede tener cada apartamento; el portal te dice cuántos llevas.'),
+      item('lupa','Portería los encuentra','Cuando llega un vehículo, el vigilante busca la placa y sabe de qué apartamento es.')),
+    p: cel('vehiculos.jpg','Vehículos de mi apartamento') },
+  { id:'inquilino', t:'Mi inquilino', h:'Si arriendas tu apartamento',
+    l:'El propietario crea la cuenta de su inquilino. Así el inquilino reserva, recibe sus visitas y pedidos, ve los comunicados y registra sus vehículos.',
+    x: pasos(paso('Entra a «Mi inquilino»','Desde el menú «Más».'), paso('Escribe el documento y el nombre del inquilino','El portal le crea una contraseña temporal y te la muestra una vez para que se la envíes.'), paso('Cuando se vaya, deshabilítalo','Su cuenta deja de entrar. Puedes tener un inquilino activo a la vez.')) +
+      nota('El estado de cuenta y el paz y salvo los sigue viendo solo el propietario.'),
+    p: cel('inquilino.jpg','Mi inquilino') },
+  { id:'pqr', t:'PQR', h:'Peticiones, quejas y reclamos',
+    l:'Todo por escrito, con número y con respuesta. Nada se pierde entre mensajes.',
+    x: items(item('chat','Radica tu solicitud','Escoge el motivo, escribe lo que pasa y agrega una foto si sirve.'),
+      item('check','Sigue el estado','Pendiente, en proceso o resuelta, con la respuesta de la administración en el mismo lugar.'),
+      item('doc','Queda registro','Cada PQR tiene número y fecha, así se sabe cuánto tardó la respuesta.')),
+    p: cel('pqr.jpg','Mis PQR') },
+  { id:'documentos', t:'Documentos', h:'Los documentos del conjunto',
+    l:'Reglamento, manual de convivencia, actas, presupuesto, estados financieros y pólizas, siempre a la mano.',
+    x: items(item('libro','Siempre la versión vigente','La administración los publica y los actualiza; no hay que pedirlos.'),
+      item('candado','Algunos solo para propietarios','La administración decide quién ve cada documento: todos, solo propietarios o solo el consejo.')),
+    p: cel('documentos.jpg','Documentos del conjunto') },
+  { id:'asambleas', t:'Asambleas', h:'Asambleas de propietarios',
+    l:'La convocatoria, el orden del día y el quórum en vivo el día de la reunión.',
+    x: items(item('cal','Convocatoria y orden del día','Te llega con tiempo y queda en la pestaña Asambleas.'),
+      item('mano','Si no puedes asistir, da tu poder','Registras a la persona que te representa, desde el portal.'),
+      item('graf','Quórum en vivo','El día de la asamblea ves cuántos coeficientes están presentes.')),
+    p: cel('asambleas.jpg','Asambleas de propietarios') },
+  { id:'negocios', t:'Negocios', h:'Negocios del conjunto',
+    l:'Si la administración lo activa: almuerzos, tortas, arreglos o clases que ofrecen los mismos vecinos.',
+    x: items(item('lupa','Busca lo que necesitas','Escribe «almuerzo», «uñas» o «plomero» y ves quién lo ofrece y si está abierto ahora.'),
+      item('chat','Contacto directo','Un toque para escribirle por WhatsApp. Sin intermediarios ni comisiones.'),
+      item('tienda','¿Tienes un negocio?','Publícalo gratis desde tu app. La administración lo revisa antes de mostrarlo.')) +
+      nota('El conjunto no vende ni responde por lo publicado: el acuerdo es entre el vecino y el negocio.'),
+    p: cel('negocios.jpg','Negocios del conjunto') },
+  { id:'preguntas', t:'Preguntas', h:'Preguntas frecuentes',
+    x: faq(['¿Tengo que descargar una app?','No. Se abre desde el navegador y se instala en la pantalla de inicio.'],
+      ['¿Y si no tengo celular inteligente?','Funciona también en el computador. Portería y la administración siguen atendiendo como siempre.'],
+      ['Me dice que mi contraseña temporal venció','Pídele a la administración una nueva. Las temporales duran 15 días.'],
+      ['¿Tengo dos apartamentos?','Entras con el mismo documento y escoges el apartamento en «Mis inmuebles».'],
+      ['Mi saldo no coincide','Usa «Reportar un error en mi cuenta». La administración lo revisa y te responde por PQR.'],
+      ['¿Por qué no puedo reservar?','Puede que la zona esté cerrada ese día o que el apartamento tenga una restricción. El portal te dice cuál es.'],
+      ['Se me cerró la sesión','Por seguridad la sesión vence tras un tiempo sin uso. Entra de nuevo con tu documento y contraseña.'],
+      ['¿A quién le pregunto si tengo dudas?','A la administración del conjunto, o radica una PQR desde el portal.']) }
+]);
+</script>
+</body>
+</html>

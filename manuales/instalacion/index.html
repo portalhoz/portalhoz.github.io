@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<title>Instalación del portal · PortalHoz</title>
+<meta name="description" content="Cómo instalar PortalHoz en la cuenta de Google de un conjunto: crear el proyecto, subir los archivos, instalar, publicar y dejarlo listo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<header class="pad">
+  <div class="top">
+    <div class="logo"><img src="../../assets/portalhoz-icono.svg" alt="PortalHoz"></div>
+    <div><h1>Instalación del portal</h1><p>Para quien instala · unos 30 minutos · <a href="../">todos los manuales</a></p></div>
+    <div class="acc"><button class="btn pant" id="pant" type="button">Pantalla completa</button></div>
+  </div>
+  <nav role="tablist" aria-label="Pasos de la instalación" id="tabs"></nav>
+</header>
+<main class="pad" id="main"></main>
+<footer class="pad">
+  <span class="marca">Manual de <b>Portal</b><i>Hoz</i> · versión 1.21 · capturas de una instalación de prueba</span>
+  <div class="nav2"><button class="b2" id="ant" type="button">← Anterior</button><span class="cuenta" id="cuenta"></span><button class="b2 prim" id="sig" type="button">Siguiente →</button></div>
+</footer>
+<script src="../manual.js"></script>
+<script>
+const { item, items, paso, pasos, nota, gran, faq, pc, cel, tabla } = M;
+mostrarManual([
+  { id:'antes', t:'Antes de empezar', h:'Lo que necesitas',
+    l:'PortalHoz vive dentro de la cuenta de Google del propio conjunto: el código en Apps Script y los datos en una hoja de cálculo. No hace falta saber programar.',
+    x: items(item('pers','Una cuenta de Google del conjunto','No la personal del administrador: así, si el administrador cambia, el portal sigue. Con la verificación en dos pasos activa.'),
+      item('doc','Los archivos de la versión','La carpeta que entrega soporte, con los archivos .js, .html y appsscript.json, y el instalador.'),
+      item('escudo','Datos para el aviso de privacidad','NIT, dirección, un correo para solicitudes de datos personales y el enlace a la política de tratamiento de datos.'),
+      item('cel','Un computador con Chrome','El editor de Apps Script no sirve bien desde el celular.')) +
+      nota('<b>Regla de oro:</b> trabaja en una ventana de incógnito o en un perfil de Chrome donde solo esté abierta la cuenta del conjunto. Con varias cuentas abiertas, Google mezcla los permisos y salen errores confusos.'),
+    p: pc('01-apps-script-inicio.jpg','Inicio de Apps Script','script.google.com con la cuenta del conjunto') },
+  { id:'proyecto', t:'1. El proyecto', h:'Crear el proyecto',
+    l:'Al terminar, el proyecto PortalHoz existe en la cuenta del conjunto.',
+    x: pasos(paso('Entra a script.google.com','Con la cuenta del conjunto, y toca «Nuevo proyecto».'),
+      paso('Cámbiale el nombre','Arriba a la izquierda, «Proyecto sin título» → <b>PortalHoz</b>.'),
+      paso('Muestra el manifiesto','En ⚙️ Configuración del proyecto, marca «Mostrar el archivo de manifiesto appsscript.json en el editor».')),
+    p: pc('02-proyecto-nuevo.jpg','Proyecto nuevo en Apps Script','El proyecto recién creado') },
+  { id:'id', t:'2. Subir archivos', h:'Subir los archivos: dos caminos',
+    l:'Escoge uno. Los dos dejan el proyecto igual.',
+    x: items(item('chat','Con soporte (lo más fácil)','Comparte el proyecto como editor con portalhoz.soporte@gmail.com y envía el ID del proyecto (Configuración del proyecto → ID de la secuencia de comandos). Soporte sube los archivos y sigues en el paso 3.'),
+      item('descarga','Con el instalador','Copia el ID del proyecto y abre el instalador de la carpeta: en Windows <code>instalar.cmd</code>, en Mac <code>instalar.command</code>. Sigue la pestaña «El instalador».'),
+      item('doc','A mano','Por cada archivo: + → Secuencia de comandos (los .js) o HTML (los .html), con el mismo nombre sin la extensión, y pega su contenido. Reemplaza appsscript.json y borra Código.gs.')) +
+      nota('Los nombres deben quedar exactamente iguales. Una letra distinta rompe el portal.'),
+    p: pc('04-configuracion-id-propiedades.jpg','ID del proyecto','Configuración del proyecto → ID') },
+  { id:'instalador', t:'El instalador', h:'Subir con el instalador',
+    l:'El instalador revisa que tengas Node.js, pide el permiso de Google y sube todos los archivos.',
+    x: pasos(paso('Activa la API de Apps Script','En script.google.com → Configuración, enciende «API de Google Apps Script». Se hace una sola vez por cuenta.'),
+      paso('Abre el instalador y pega el ID','Doble clic en instalar.cmd y pega el ID del proyecto cuando lo pida.'),
+      paso('Inicia sesión con la cuenta del conjunto','Se abre el navegador: elige la cuenta del conjunto y toca «Continuar» / «Permitir».'),
+      paso('Espera a que termine','Al final dice que subió los archivos. Recarga el editor: ya están todos.')),
+    p: pc('08-clasp-permitir.jpg','Permiso para subir los archivos','El permiso que pide el instalador') },
+  { id:'archivos', t:'3. Revisar', h:'Los archivos en el editor',
+    l:'Recarga el editor y revisa que estén todos los archivos de la carpeta.',
+    x: items(item('check','Código (.gs) y páginas (.html)','Los mismos nombres de la carpeta. El orden no importa.'),
+      item('ajuste','appsscript.json','Debe estar el de la carpeta, no el que trae el proyecto nuevo.')) +
+      nota('Si falta alguno, vuelve a correr el instalador o súbelo a mano.'),
+    p: pc('09-archivos-subidos-implementar.jpg','Archivos en el editor','Los archivos subidos en el editor') },
+  { id:'instalar', t:'4. Instalar', h:'Ejecutar instalarPortal',
+    l:'Crea en el Drive del conjunto la hoja «PortalHoz · Datos del conjunto» con todas sus pestañas.',
+    x: pasos(paso('Elige instalarPortal','En el editor, en la lista de funciones de arriba.'),
+      paso('Toca «Ejecutar»','La primera vez Google pide permisos.'),
+      paso('Acepta los permisos','Revisar permisos → la cuenta del conjunto → si sale «Google no ha verificado esta app», Configuración avanzada → Ir a PortalHoz → marca todo → Permitir.')) +
+      nota('Es normal que diga «no verificada»: el proyecto es del propio conjunto. Los permisos son para la hoja de datos, los archivos y respaldos en Drive, los avisos por correo y las tareas programadas.'),
+    p: pc('16-ejecutar-instalarportal.jpg','Ejecutar instalarPortal','Lista de funciones → instalarPortal → Ejecutar') },
+  { id:'permisos', t:'Permisos', h:'La pantalla de permisos',
+    l:'Google la muestra una sola vez. Revisa que sea la cuenta del conjunto.',
+    x: items(item('pers','Elige la cuenta del conjunto','Si aparece otra, sal y trabaja en incógnito.'),
+      item('aviso','«Google no ha verificado esta app»','Toca «Configuración avanzada» y luego «Ir a PortalHoz (no seguro)».'),
+      item('check','Selecciona todo y permite','Si Google muestra casillas, márcalas todas. Sin alguna, fallan los respaldos o los correos.')),
+    p: pc('14-permisos-seleccionar-todo.jpg','Seleccionar todos los permisos','Marca todas las casillas') },
+  { id:'codigo', t:'5. El código', h:'Copia el código de 6 dígitos',
+    l:'Al terminar, el registro de ejecución muestra el enlace de la hoja creada y el código de primera configuración.',
+    x: items(item('llave','Código de primera configuración','Cópialo. Con él se crea el super administrador en el paso 7.'),
+      item('nube','Se puede repetir','instalarPortal no borra datos. Si el código se pierde o vence, ejecútalo otra vez y sale uno nuevo.')),
+    p: pc('17-registro-codigo.jpg','Registro de ejecución con el código','El registro con el código de 6 dígitos') },
+  { id:'publicar', t:'6. Publicar', h:'Publicar la aplicación web',
+    l:'Al publicar, Google entrega el enlace del portal. Es el único que usará todo el conjunto.',
+    x: pasos(paso('Implementar → Nueva implementación','En el engranaje, elige «Aplicación web».'),
+      paso('Llena así','Descripción: la versión (por ejemplo 1.21.0). Ejecutar como: <b>Yo</b>. Quién tiene acceso: <b>Cualquier persona</b>.'),
+      paso('Toca «Implementar» y copia la URL','Termina en /exec. Ese es el enlace del portal.')) +
+      nota('«Cualquier persona» no deja ver nada: nadie entra sin su documento y contraseña. Y los residentes no necesitan cuenta de Google.'),
+    p: pc('10-nueva-implementacion.jpg','Nueva implementación','Implementar → Nueva implementación → Aplicación web') },
+  { id:'primera', t:'7. Super administrador', h:'Primera configuración',
+    l:'Al abrir la URL por primera vez aparece «Primera configuración» en lugar del ingreso.',
+    x: pasos(paso('Escribe el código de 6 dígitos','El del registro de ejecución.'),
+      paso('Documento, nombre y contraseña','De la persona que administrará el portal. Con ese documento entrará.'),
+      paso('Toca «Crear super administrador»','Sale «Instalación lista». Entra con ese documento y contraseña.'),
+      paso('Acepta el aviso de privacidad','Se pide a cada persona la primera vez que entra.')) +
+      nota('La contraseña la escribe la persona del conjunto, no quien instala. Tras 10 intentos fallidos el código se anula: ejecuta otra vez instalarPortal.'),
+    p: pc('18-primera-configuracion.jpg','Primera configuración','Primera configuración con el código') },
+  { id:'listo', t:'8. Dejarlo listo', h:'Dejarlo listo (super administrador)',
+    l:'Antes de que entren los residentes.',
+    x: pasos(paso('Licencia','Sistema → Licencia y servicios: envía a soporte el código de la hoja y el del proyecto. Te devuelven la licencia para pegarla ahí.'),
+      paso('Conjunto','Configuración → Conjunto: nombre, sigla, logo, imagen del ingreso y cuentas de pago.'),
+      paso('Privacidad','Configuración → Personas y acceso: NIT, dirección, correo y política de datos. Llénalos antes de que entren los residentes.'),
+      paso('Personal','En la misma página, una cuenta por persona de administración y portería.'),
+      paso('Reglas','Inmuebles y cuota, zonas comunes, portería (teléfono y emergencias), convivencia y PQR.'),
+      paso('Respaldo','Sistema → Mantenimiento: activa el respaldo diario, toca «Respaldar ahora» y deja la revisión sin rojos.')),
+    p: pc('sistema.jpg','Sistema → Mantenimiento','Revisión de la instalación y respaldo') },
+  { id:'cargar', t:'9. Cargar el conjunto', h:'Cargar el conjunto',
+    l:'El conjunto queda en uso cuando están los inmuebles, los propietarios y la administración tiene el enlace.',
+    x: pasos(paso('Inmuebles','Configuración → Inmuebles: genera las torres o casas (o importa el Excel), asigna el tipo de cada apartamento y los parqueaderos.'),
+      paso('Propietarios','Usuarios: uno a uno o desde Excel. Cada uno recibe una contraseña temporal propia que vence a los 15 días. Descarga la lista al importar: no se puede volver a ver.'),
+      paso('Documentos','Comunicados → Documentos: reglamento, manual de convivencia, presupuesto.'),
+      paso('Cartera','Cartera → Cargar cartera con la fecha de corte.'),
+      paso('Si hiciste pruebas, límpialas','Sistema → Mantenimiento → «Limpiar datos de prueba». Hace un respaldo antes y conserva la configuración.')),
+    p: pc('usuarios.jpg','Usuarios','Usuarios: crear e importar propietarios') },
+  { id:'app', t:'10. La app', h:'La app en el celular',
+    l:'Es el mismo portal con el ícono de PortalHoz, a pantalla completa. La arma soporte con la URL del paso 6.',
+    x: items(item('cel','Su dirección','Queda en portalhoz.github.io/(nombre del conjunto). Ponla en Configuración → Conjunto → «Dirección de la app del conjunto»: así va en el mensaje de cada contraseña temporal.'),
+      item('cel','Android e iPhone','Android: abrir en Chrome → «Instalar». iPhone: abrir en Safari → Compartir → «Agregar a inicio».'),
+      item('megafono','Avisos en el celular (servicio premium)','Con el servicio conectado en Sistema → Licencia y servicios, la app ofrece «Activar avisos».')),
+    p: cel('app.jpg','La app en el celular') },
+  { id:'actualizar', t:'Actualizar', h:'Publicar una versión nueva',
+    l:'Cuando llegan archivos nuevos, se sube el código y se publica sobre la misma implementación.',
+    x: pasos(paso('Sube los archivos nuevos','Con el instalador, con soporte o a mano.'),
+      paso('Implementar → Gestionar implementaciones','Toca el lápiz ✏️ de la implementación que ya existe.'),
+      paso('Versión: «Nueva versión» → Implementar','La URL sigue igual y todos ven la versión nueva al recargar.')) +
+      nota('<b>Nunca crees una implementación nueva para actualizar:</b> cambia la URL y los residentes pierden el enlace.'),
+    p: pc('09-archivos-subidos-implementar.jpg','Menú Implementar','Implementar → Gestionar implementaciones') },
+  { id:'problemas', t:'Si algo falla', h:'Problemas frecuentes',
+    x: tabla(['Si pasa','Qué hacer'], [
+      ['Al abrir la URL sale «Falta terminar la instalación»','No se ejecutó instalarPortal. Hazlo y vuelve a abrir la URL.'],
+      ['El código de primera configuración no sirve','Se anuló por intentos o venció. Ejecuta otra vez instalarPortal: da uno nuevo y no borra nada.'],
+      ['Errores raros de permisos','Varias cuentas abiertas. Trabaja en incógnito solo con la cuenta del conjunto y ejecuta instalarPortal de nuevo.'],
+      ['Faltan permisos de Drive o correo','Ejecuta instalarPortal desde el editor y acepta todas las casillas.'],
+      ['«Se bloqueó la app no segura» en Android','Se instaló desde otro navegador. Desinstálala y vuelve a instalarla desde Chrome.'],
+      ['El portal se siente lento','Sistema → Mantenimiento → «Tiempos de carga». Si pasa de 5 segundos, envía la tabla a soporte.']]) +
+      nota('Soporte: portalhoz.soporte@gmail.com, con una captura de la pantalla.', true),
+    p: pc('15-falta-terminar-instalacion.jpg','Falta terminar la instalación','Lo que sale si falta ejecutar instalarPortal') }
+]);
+</script>
+</body>
+</html>
