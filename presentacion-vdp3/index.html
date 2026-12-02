@@ -171,6 +171,11 @@ const S = [
     l:'Cada persona ve solo lo que le corresponde.',
     x:'<ul class="items">' + item('candado','Contraseña personal','Solo tú la conoces; la administración no la ve. Si la olvidas, te dan una temporal.') + item('ojo','Cada quien ve lo suyo','Tu cuenta y tus solicitudes son tuyas. Portería ve solo lo que necesita para atenderte.') + item('casa','Los datos son del conjunto','Quedan guardados en la cuenta del propio conjunto, no en la de terceros, según su política de datos.') + item('check','Documentos verificables','El paz y salvo y las actas tienen un código que cualquiera puede comprobar.') + '</ul>',
     p: cel('login','Ingreso con documento y contraseña') },
+  { id:'negocios', t:'Lo que viene', h:'Próximamente: negocios del conjunto',
+    l:'¿Necesitas un almuerzo, una torta, alguien que arregle una gotera o clases para los niños? Muchas veces lo tiene un vecino.',
+    x:'<ul class="items">' + item('caja','Busca lo que necesitas','Escribe «almuerzo», «uñas» o «plomero» y ves quién lo ofrece, si está abierto ahora y cómo entrega.') + item('chat','Contacto directo','Un toque para escribirle por WhatsApp o llamarlo. Sin intermediarios ni comisiones.') + item('check','Revisado por la administración','Cada negocio se publica solo cuando la administración lo aprueba, y vence si no se renueva.') + item('pers','¿Tienes un negocio o prestas un servicio?','Publícalo gratis desde tu app, hasta 3 por apartamento. Cuéntale a la administración si te interesa.') + '</ul>' +
+      '<p class="nota">El conjunto no vende ni responde por lo publicado: el acuerdo es entre el vecino y el negocio.</p>',
+    p: cel('negocios','Directorio de negocios del conjunto') },
   { id:'preguntas', t:'Preguntas', h:'Preguntas frecuentes', solo:true,
     x:'<div class="faq">' +
       '<div><b>¿Tengo que descargar una app?</b><p>No. Se abre desde el navegador y se agrega a la pantalla de inicio.</p></div>' +

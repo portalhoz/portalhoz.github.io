@@ -107,6 +107,16 @@
   .vista.dos img { width: min(46%, 260px); height: auto; aspect-ratio: 1 / 1.75; object-fit: cover; object-position: top; border-radius: 26px; border: 8px solid var(--tinta); }
   .vista.dos img + img { margin-top: 40px; }
 
+  /* Nuevo: directorio de negocios */
+  .nuevo { background: var(--tinta); color: #cbd5e1; }
+  .nuevo h2 { color: #fff; }
+  .nuevo-rejilla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+  .nuevo .lista li::before { background-color: rgba(52,211,153,.18); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E"); }
+  .nuevo .lista strong { color: #fff; }
+  .nuevo-fotos { position: relative; padding: 0 0 12% 10%; }
+  .nuevo-fotos .nuevo-pc { border: 0; box-shadow: 0 -10px 60px rgba(4,120,87,.35); }
+  .nuevo-fotos .nuevo-tel { position: absolute; left: 0; bottom: 0; width: 34%; height: auto; aspect-ratio: 1 / 1.75; object-fit: cover; object-position: top; border-radius: 24px; border: 8px solid #0b1220; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+
   /* Colombia y datos */
   .dos-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 36px; }
   .bloque { border-radius: 20px; padding: clamp(24px, 3vw, 36px); }
@@ -169,7 +179,7 @@
     .planes { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
   }
   @media (max-width: 860px) {
-    .portada .contenedor, .rol, .historia, .contacto, .dos-col, .preguntas { grid-template-columns: minmax(0, 1fr); }
+    .portada .contenedor, .rol, .historia, .contacto, .dos-col, .preguntas, .nuevo-rejilla { grid-template-columns: minmax(0, 1fr); }
     .escena { margin-left: 8%; }
     .barra nav a.ocultable { display: none; }
   }
@@ -190,6 +200,7 @@
     <nav aria-label="Secciones">
       <a href="#resuelve" class="ocultable">Qué resuelve</a>
       <a href="#funciones">Funciones</a>
+      <a href="#negocios" class="ocultable">Negocios</a>
       <a href="#planes">Planes</a>
       <a href="#preguntas" class="ocultable">Preguntas</a>
     </nav>
@@ -257,6 +268,7 @@
             <li><span><strong>Reservas</strong> de cancha, salón social y piscina, con avisos de cierres por mantenimiento.</span></li>
             <li><span><strong>Visitas</strong> con código de pase y personas que vienen seguido autorizadas una sola vez.</span></li>
             <li><span><strong>Mi cuenta:</strong> qué debe mes a mes, cómo pagar, paz y salvo verificable y «reportar un error» con el comprobante.</span></li>
+            <li><span><strong>Negocios del conjunto:</strong> encuentran al vecino que vende almuerzos o arregla goteras, y publican el suyo.</span></li>
             <li><span><strong>PQR</strong> con seguimiento, <strong>Mi hogar</strong> (quién vive, mascotas, emergencias), vehículos, inquilino, mudanzas y obras.</span></li>
           </ul>
         </div>
@@ -311,6 +323,27 @@
     </div>
   </section>
 
+  <section class="nuevo" id="negocios" aria-labelledby="titulo-negocios">
+    <div class="contenedor nuevo-rejilla">
+      <div>
+        <span class="sello">Nuevo</span>
+        <h2 id="titulo-negocios">Los negocios de los vecinos, a un toque</h2>
+        <p class="bajada">En cada conjunto alguien vende almuerzos, hace tortas, arregla goteras o da clases. Con el directorio, los vecinos los encuentran sin salir del portal.</p>
+        <ul class="lista">
+          <li><span><strong>Búsqueda inteligente:</strong> escriben «almuerzo», «uñas» o «plomero» y ven quién lo ofrece y si está abierto ahora.</span></li>
+          <li><span><strong>Contacto directo</strong> por WhatsApp o llamada. Sin pedidos, sin pagos y sin comisiones.</span></li>
+          <li><span><strong>La administración aprueba</strong> cada publicación antes de que se vea, y puede ocultarla cuando quiera.</span></li>
+          <li><span><strong>Negocios cercanos:</strong> la droguería o la panadería de la esquina también pueden estar.</span></li>
+          <li><span>Cupo por apartamento, vencimiento automático y aviso de que el conjunto no responde por lo publicado.</span></li>
+        </ul>
+      </div>
+      <figure class="vista nuevo-fotos">
+        <img class="nuevo-pc" src="assets/capturas/administracion-negocios.jpg" alt="Directorio de negocios en la administración: un negocio pendiente con el botón Publicar y los ya publicados" width="1920" height="1200" loading="lazy">
+        <img class="nuevo-tel" src="assets/capturas/residente-negocios.jpg" alt="Directorio en el celular: buscador, categorías y negocios con horario, abierto o cerrado, y botones de WhatsApp y llamar" width="780" height="1560" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
   <section aria-labelledby="titulo-confianza">
     <div class="contenedor">
       <h2 id="titulo-confianza">Hecho para conjuntos en Colombia</h2>
@@ -361,6 +394,7 @@
             <li><span>Portería con código de pase, pedidos, mudanzas y obras</span></li>
             <li><span>Reservas con cierres por mantenimiento, PQR, comunicados, documentos y encuestas</span></li>
             <li><span>Cartera por edades, estado de cuenta y paz y salvo, con restricción por mora y acuerdos de pago</span></li>
+            <li><span>Directorio de negocios de los vecinos, con revisión de la administración</span></li>
             <li><span>Mantenimiento, informe mensual en PDF, respaldo diario y actualizaciones</span></li>
           </ul>
           <p class="nota">Licencia gratis, sin fecha de vencimiento.</p>
