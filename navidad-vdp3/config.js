@@ -1,7 +1,7 @@
 // Única configuración fija: la URL de la Aplicación web de Google Apps Script (termina en /exec).
 // El nombre del conjunto, el año y la lista de apartamentos se cambian desde el panel de Administración.
 window.APP_CONFIG = {
-  API_URL: 'https://script.google.com/macros/s/PEGA_AQUI_TU_ID/exec'
+  API_URL: 'https://script.google.com/macros/s/AKfycbwYMgMzabqtzns2loURdrW5Zwr9sf1l_YBMOCGMlkFNFIsZOKDpaWkrq3lcmuHFbdNs/exec'
 };
 
 window.apiPost = async function (payload) {
