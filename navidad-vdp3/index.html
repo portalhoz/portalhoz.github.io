@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#7f1d1d" />
+  <title>Regalos de Navidad</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="config.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body.fondo-form { background: linear-gradient(135deg, #0f172a, #022c22 50%, #450a0a); background-attachment: fixed; }
+    body.fondo-admin { background: #f1f5f9; }
+    input, select, textarea { font-size: 16px !important; } /* evita zoom en iPhone */
+    @media (min-width: 768px) { #vista-admin input, #vista-admin select, #vista-admin textarea { font-size: 13px !important; } }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="fondo-form antialiased min-h-screen text-slate-900">
+
+  <!-- ===================== FORMULARIO (vecinos) ===================== -->
+  <main id="vista-form" class="relative z-10 max-w-xl mx-auto px-4 pt-6 pb-24 sm:py-10 space-y-5">
+    <header class="text-center text-white space-y-2">
+      <div class="text-5xl">🎄</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Regalos de Navidad <span class="txt-anio"></span></h1>
+      <p class="text-sm text-emerald-100">Inscribe a los niños y niñas de tu hogar (0 a 12 años) — <span class="txt-conjunto"></span></p>
+    </header>
+
+    <div id="form-cargando" class="bg-white/10 text-white text-sm text-center rounded-2xl p-6">Cargando… ❄️</div>
+
+    <div id="form-cerrado" hidden class="bg-white rounded-2xl shadow-2xl p-6 text-center space-y-2">
+      <div class="text-5xl">⛄</div>
+      <h2 class="text-xl font-extrabold text-slate-800">Inscripciones cerradas</h2>
+      <p class="text-sm text-slate-600">Ya no se reciben inscripciones. Para cualquier novedad comunícate con la administración.</p>
+    </div>
+
+    <div id="form-error-carga" hidden class="bg-white rounded-2xl shadow-2xl p-6 text-center space-y-3">
+      <p class="text-sm text-slate-700">No pudimos conectar con el servidor. Revisa tu internet.</p>
+      <button id="btn-reintentar" type="button" class="px-5 py-2.5 rounded-xl bg-red-700 text-white font-semibold text-sm">Reintentar</button>
+    </div>
+
+    <form id="form" hidden class="bg-white rounded-2xl shadow-2xl p-5 sm:p-6 space-y-6" novalidate>
+      <section class="space-y-3">
+        <h2 class="text-sm font-bold text-red-700 uppercase tracking-wide">1. Datos del hogar</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="torre" class="block text-xs font-semibold text-slate-700 mb-1">Torre *</label>
+            <select id="torre" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-red-600"></select>
+            <input id="torre-txt" hidden maxlength="10" placeholder="Ej: 3" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-red-600" />
+          </div>
+          <div>
+            <label for="apto" class="block text-xs font-semibold text-slate-700 mb-1">Apartamento *</label>
+            <select id="apto" disabled class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-white disabled:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-red-600"></select>
+            <input id="apto-txt" hidden maxlength="10" inputmode="numeric" placeholder="Ej: 502" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-red-600" />
+          </div>
+        </div>
+        <div>
+          <label for="acudiente" class="block text-xs font-semibold text-slate-700 mb-1">Nombre del acudiente *</label>
+          <input id="acudiente" maxlength="80" autocomplete="name" placeholder="Nombre y apellido"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-red-600" />
+        </div>
+        <div>
+          <label for="telefono" class="block text-xs font-semibold text-slate-700 mb-1">Celular de contacto *</label>
+          <input id="telefono" maxlength="20" type="tel" inputmode="tel" autocomplete="tel" placeholder="300 123 4567"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-red-600" />
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-red-700 uppercase tracking-wide">2. Niños y niñas</h2>
+          <span id="contador" class="text-xs font-semibold text-slate-500"></span>
+        </div>
+        <div id="lista-ninos" class="space-y-4"></div>
+        <button id="btn-agregar" type="button"
+          class="w-full py-2.5 rounded-xl border-2 border-dashed border-emerald-600 text-emerald-700 font-semibold text-sm hover:bg-emerald-50 transition">
+          ＋ Agregar otro niño o niña
+        </button>
+      </section>
+
+      <label class="flex items-start gap-3 text-xs text-slate-600 leading-relaxed">
+        <input id="autoriza" type="checkbox" class="mt-0.5 w-5 h-5 accent-red-700 shrink-0" />
+        <span>Autorizo a la administración del conjunto a tratar estos datos <strong>únicamente</strong> para la organización
+          y entrega de los regalos navideños, conforme a la Ley 1581 de 2012 (Habeas Data). *</span>
+      </label>
+
+      <p id="error" hidden class="text-sm text-red-700 font-semibold bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+      <button id="btn-enviar" type="submit"
+        class="w-full py-3.5 rounded-xl bg-red-700 hover:bg-red-800 disabled:opacity-60 text-white font-bold text-base transition shadow-lg">
+        🎁 Enviar inscripción
+      </button>
+    </form>
+
+    <div id="exito" hidden class="bg-white rounded-2xl shadow-2xl p-6 text-center space-y-3">
+      <div class="text-5xl">🎅</div>
+      <h2 class="text-xl font-extrabold text-emerald-800">¡Inscripción recibida!</h2>
+      <p id="exito-detalle" class="text-sm text-slate-600"></p>
+      <button id="btn-otro" type="button" class="mt-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm">
+        Registrar otro hogar
+      </button>
+    </div>
+
+    <footer class="text-center space-y-3 pt-2">
+      <p class="text-[11px] text-emerald-200/70">¿Dudas? Comunícate con la administración del conjunto.</p>
+      <a href="#admin" class="inline-block text-[11px] text-white/40 hover:text-white/80 underline-offset-2 hover:underline">🔒 Administración</a>
+    </footer>
+  </main>
+
+  <template id="tpl-nino">
+    <div class="nino rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="titulo text-sm font-bold text-slate-800">Niño/a #1</span>
+        <button type="button" class="btn-quitar text-xs font-semibold text-red-700 hover:underline">Quitar</button>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Nombre completo *</label>
+        <input name="nombre" maxlength="80" placeholder="Nombre del niño o niña"
+          class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-red-600" />
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Edad *</label>
+          <select name="edad" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-red-600"></select>
+        </div>
+        <div>
+          <span class="block text-xs font-semibold text-slate-700 mb-1">Sexo *</span>
+          <div class="grid grid-cols-2 gap-1.5">
+            <label><input type="radio" value="Niña" class="peer sr-only" /><span class="block text-center py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold peer-checked:bg-red-700 peer-checked:text-white peer-checked:border-red-700 peer-focus-visible:ring-2 peer-focus-visible:ring-red-600 cursor-pointer">Niña</span></label>
+            <label><input type="radio" value="Niño" class="peer sr-only" /><span class="block text-center py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold peer-checked:bg-red-700 peer-checked:text-white peer-checked:border-red-700 peer-focus-visible:ring-2 peer-focus-visible:ring-red-600 cursor-pointer">Niño</span></label>
+          </div>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Tipo de regalo preferido *</label>
+        <select name="tipoRegalo" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-red-600">
+          <option value="">Selecciona…</option>
+          <option>Para niña</option>
+          <option>Para niño</option>
+          <option>Unisex</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Deseo o nota (opcional)</label>
+        <input name="deseo" maxlength="200" placeholder="Ej: le gustan los carros, talla, alergias…"
+          class="w-full rounded-xl border border-slate-300 px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-red-600" />
+      </div>
+    </div>
+  </template>
+
+  <!-- ===================== LOGIN ADMINISTRACIÓN ===================== -->
+  <div id="vista-login" hidden class="relative z-10 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 sm:p-7 space-y-5">
+      <div class="text-center space-y-1.5">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-red-100 text-2xl mx-auto">🎄</div>
+        <h1 class="text-xl font-extrabold text-slate-900">Administración</h1>
+        <p class="text-xs text-slate-500">Ingresa la clave para ver los niños registrados y configurar el censo.</p>
+      </div>
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label for="input-pin" class="block text-xs font-semibold text-slate-700 mb-1">Clave de acceso</label>
+          <input id="input-pin" type="password" placeholder="••••••••" autocomplete="current-password"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-red-600" />
+          <p id="login-error" hidden class="text-xs text-red-600 font-medium mt-1.5"></p>
+        </div>
+        <label class="flex items-center gap-2 text-xs text-slate-600">
+          <input id="input-recordar" type="checkbox" class="w-4 h-4 accent-red-700" />
+          Recordar en este dispositivo (solo en tu celular personal)
+        </label>
+        <button id="btn-login" type="submit" class="w-full py-3 px-4 rounded-xl bg-red-700 hover:bg-red-800 disabled:opacity-60 text-white font-bold text-sm transition">
+          🔓 Ingresar al Panel
+        </button>
+        <a href="#" class="block text-center text-xs text-slate-500 hover:underline">← Volver al formulario</a>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== PANEL ADMINISTRACIÓN ===================== -->
+  <div id="vista-admin" hidden class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+    <header class="bg-gradient-to-r from-red-800 via-red-700 to-emerald-800 rounded-2xl p-4 sm:p-6 text-white shadow-lg flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-amber-200 text-[11px] font-bold uppercase tracking-wider mb-1">
+          <span class="txt-conjunto"></span> • Panel Administrativo
+        </span>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">🎁 Censo de Regalos Navideños <span class="txt-anio"></span></h1>
+        <p class="text-xs text-red-100 mt-0.5">
+          <span id="estado-inscripciones"></span> · <span id="last-update"></span>
+        </p>
+      </div>
+      <div class="grid grid-cols-3 md:flex gap-2">
+        <button id="btn-refresh" type="button" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold border border-white/20">🔄 Actualizar</button>
+        <button id="btn-export-csv" type="button" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold shadow">⬇️ Excel</button>
+        <button id="btn-logout" type="button" class="px-3 py-2 rounded-xl bg-black/25 hover:bg-black/40 text-xs font-semibold">🚪 Salir</button>
+      </div>
+    </header>
+
+    <!-- CONFIGURACIÓN -->
+    <details id="config-panel" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden group">
+      <summary class="p-4 sm:p-5 cursor-pointer select-none flex items-center justify-between">
+        <span>
+          <span class="block text-base font-bold text-slate-900">⚙️ Configuración del censo</span>
+          <span class="block text-xs text-slate-500">Conjunto, año, apertura de inscripciones y lista de apartamentos</span>
+        </span>
+        <span class="text-slate-400 group-open:rotate-180 transition">▾</span>
+      </summary>
+      <form id="config-form" class="p-4 sm:p-5 pt-0 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label for="cfg-conjunto" class="block text-xs font-semibold text-slate-700 mb-1">Nombre del conjunto</label>
+            <input id="cfg-conjunto" maxlength="80" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-600" />
+          </div>
+          <div>
+            <label for="cfg-anio" class="block text-xs font-semibold text-slate-700 mb-1">Año</label>
+            <input id="cfg-anio" type="number" min="2020" max="2100" inputmode="numeric" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-600" />
+          </div>
+        </div>
+        <label class="flex items-center gap-3 text-sm font-semibold text-slate-700">
+          <input id="cfg-abierto" type="checkbox" class="w-5 h-5 accent-emerald-700" />
+          Inscripciones abiertas (los vecinos pueden registrar)
+        </label>
+
+        <div>
+          <div class="flex items-end justify-between gap-2 mb-1">
+            <label for="cfg-unidades" class="block text-xs font-semibold text-slate-700">Lista de apartamentos</label>
+            <label class="text-xs font-semibold text-emerald-700 hover:underline cursor-pointer">
+              📄 Cargar archivo (.txt / .csv)
+              <input id="cfg-archivo" type="file" accept=".txt,.csv,text/plain,text/csv" class="sr-only" />
+            </label>
+          </div>
+          <textarea id="cfg-unidades" rows="6" spellcheck="false"
+            placeholder="Pega la lista en cualquier formato: 'T1-101', 'T1-102', T2-101…"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-red-600"></textarea>
+          <p id="cfg-detectadas" class="text-xs text-slate-500 mt-1"></p>
+          <p class="text-[11px] text-slate-400">Formato de cada unidad: <code>T</code> + torre + guion + apartamento (ej. <code>T12-305</code>). Para reutilizar otro año: cambia el año y usa «Nueva temporada».</p>
+        </div>
+
+        <p id="cfg-msg" hidden class="text-sm font-semibold rounded-xl px-3 py-2"></p>
+
+        <div class="flex flex-col sm:flex-row gap-2 sm:justify-between">
+          <button id="btn-guardar-config" type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-bold text-sm">💾 Guardar configuración</button>
+          <button id="btn-nueva-temporada" type="button" class="px-4 py-2.5 rounded-xl border border-red-300 text-red-700 hover:bg-red-50 font-semibold text-xs">🗂️ Nueva temporada (archivar registros)</button>
+        </div>
+      </form>
+    </details>
+
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+        <p class="text-xs font-semibold text-slate-500">Total niños inscritos</p>
+        <p id="kpi-total" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+        <p class="text-[11px] text-emerald-700 font-medium mt-1">Regalos requeridos</p>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+        <p class="text-xs font-semibold text-slate-500">Apartamentos participantes</p>
+        <p id="kpi-units" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+        <p id="kpi-units-sub" class="text-[11px] text-slate-500 mt-1"></p>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+        <p class="text-xs font-semibold text-slate-500">Niñas / Niños</p>
+        <p id="kpi-sex" class="text-2xl font-extrabold text-slate-900 mt-1.5">0 / 0</p>
+        <p class="text-[11px] text-slate-500 mt-1">Por sexo</p>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+        <p class="text-xs font-semibold text-slate-500">Regalos niña / niño / unisex</p>
+        <p id="kpi-gift" class="text-2xl font-extrabold text-slate-900 mt-1.5">0 / 0 / 0</p>
+        <p class="text-[11px] text-slate-500 mt-1">Por tipo de regalo</p>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+      <div class="lg:col-span-2 bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <h2 class="text-sm font-bold text-slate-900">📊 Niños por edad y sexo</h2>
+        <p class="text-xs text-slate-500 mb-3">Cantidad por cada año de edad (0 a 12), dividido en niñas y niños</p>
+        <div class="h-64 sm:h-72"><canvas id="chart-ages" aria-label="Niños por edad y sexo" role="img"></canvas></div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <h2 class="text-sm font-bold text-slate-900">👧👦 Por sexo</h2>
+        <p class="text-xs text-slate-500 mb-3">Niñas vs. niños inscritos</p>
+        <div class="h-64 sm:h-72"><canvas id="chart-sex" aria-label="Distribución por sexo" role="img"></canvas></div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <h2 class="text-sm font-bold text-slate-900">🎁 Por tipo de regalo (género)</h2>
+        <p class="text-xs text-slate-500 mb-3">Preferencia indicada por el acudiente</p>
+        <div class="h-64"><canvas id="chart-gift" aria-label="Distribución por tipo de regalo" role="img"></canvas></div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <h2 class="text-sm font-bold text-slate-900">🎯 Por grupo de edad</h2>
+        <p class="text-xs text-slate-500 mb-3">Agrupación por etapa de desarrollo</p>
+        <div class="h-64"><canvas id="chart-groups" aria-label="Distribución por grupo de edad" role="img"></canvas></div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <h2 class="text-sm font-bold text-slate-900">🏢 Por torre</h2>
+        <p class="text-xs text-slate-500 mb-3">Niños inscritos en cada torre</p>
+        <div class="h-64"><canvas id="chart-towers" aria-label="Niños por torre" role="img"></canvas></div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-slate-200 space-y-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">📋 Listado de niños registrados</h2>
+          <p id="table-count-label" class="text-xs text-slate-500">Mostrando 0 registros</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+          <input id="filter-search" type="search" placeholder="Buscar niño, apto, acudiente…"
+            class="col-span-2 md:col-span-1 rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-600" />
+          <select id="filter-tower" class="rounded-xl border border-slate-300 px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-red-600"></select>
+          <select id="filter-group" class="rounded-xl border border-slate-300 px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-red-600">
+            <option value="">Todas las edades</option>
+            <option value="0-2">0–2 años (Bebé)</option>
+            <option value="3-5">3–5 años (Infancia)</option>
+            <option value="6-9">6–9 años (Niñez)</option>
+            <option value="10-12">10–12 años (Preadol.)</option>
+          </select>
+          <select id="filter-sex" class="col-span-2 md:col-span-1 rounded-xl border border-slate-300 px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-red-600">
+            <option value="">Niñas y niños</option>
+            <option value="Niña">Solo niñas</option>
+            <option value="Niño">Solo niños</option>
+          </select>
+        </div>
+      </div>
+      <div id="card-list" class="md:hidden divide-y divide-slate-100"></div>
+      <div class="hidden md:block overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-600 uppercase">
+              <th class="py-3 px-4">Unidad</th>
+              <th class="py-3 px-4">Niño / Niña</th>
+              <th class="py-3 px-4 text-center">Edad</th>
+              <th class="py-3 px-4">Sexo</th>
+              <th class="py-3 px-4">Tipo regalo</th>
+              <th class="py-3 px-4">Nota / Deseo</th>
+              <th class="py-3 px-4">Acudiente</th>
+              <th class="py-3 px-4">Fecha</th>
+            </tr>
+          </thead>
+          <tbody id="table-body" class="divide-y divide-slate-100 text-xs text-slate-700"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="navidad.js"></script>
+  <script src="form.js"></script>
+  <script src="admin.js"></script>
+  <script>
+    // Enrutador: un solo enlace. "#admin" abre el panel; cualquier otra cosa, el formulario.
+    (() => {
+      const vistas = ['vista-form', 'vista-login', 'vista-admin'];
+      function mostrar(id) {
+        vistas.forEach(v => document.getElementById(v).hidden = v !== id);
+        document.body.className = (id === 'vista-admin' ? 'fondo-admin' : 'fondo-form') + ' antialiased min-h-screen text-slate-900';
+        if (window.navidad) window.navidad.mostrar(id === 'vista-form');
+        window.scrollTo(0, 0);
+      }
+      window.router = { mostrar };
+      function route() {
+        if (location.hash === '#admin') admin.entrar();
+        else mostrar('vista-form');
+      }
+      window.addEventListener('hashchange', route);
+      route();
+    })();
+  </script>
+</body>
+</html>
