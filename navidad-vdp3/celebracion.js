@@ -4,22 +4,39 @@
 
   /* ---------------- Estilos ---------------- */
   const css = `
-  .gift{position:relative;width:72px;height:76px;margin:0 auto}
-  .gift .box{position:absolute;bottom:0;left:8px;width:56px;height:44px;background:linear-gradient(#ef4444,#b91c1c);border-radius:6px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12);animation:gift-shake 1.6s ease-in-out infinite}
+  .gift{position:relative;width:84px;height:104px;margin:0 auto}
+  .gift .hop{position:absolute;left:6px;bottom:10px;width:72px;height:76px;transform-origin:50% 100%;animation:gift-hop 1.3s cubic-bezier(.4,0,.6,1) infinite}
+  .gift .box{position:absolute;bottom:0;left:8px;width:56px;height:44px;background:linear-gradient(#ef4444,#b91c1c);border-radius:6px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
   .gift .box::before{content:"";position:absolute;left:50%;top:0;width:12px;height:100%;margin-left:-6px;background:#fbbf24}
-  .gift .lid{position:absolute;top:18px;left:3px;width:66px;height:16px;background:linear-gradient(#f87171,#dc2626);border-radius:5px;transform-origin:50% 100%;animation:gift-lid 1.6s ease-in-out infinite;z-index:2}
+  .gift .lid{position:absolute;top:18px;left:3px;width:66px;height:16px;background:linear-gradient(#f87171,#dc2626);border-radius:5px;transform-origin:50% 100%;animation:gift-lid 1.3s ease-in-out infinite;z-index:2}
   .gift .lid::before{content:"";position:absolute;left:50%;top:0;width:12px;height:100%;margin-left:-6px;background:#fcd34d}
   .gift .bow{position:absolute;left:50%;top:-14px;width:0;height:0}
   .gift .bow::before,.gift .bow::after{content:"";position:absolute;top:0;width:20px;height:14px;border:4px solid #fbbf24;border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
   .gift .bow::before{right:0;transform:rotate(-25deg)}
   .gift .bow::after{left:0;transform:rotate(25deg)}
+  .gift .shadow{position:absolute;left:50%;bottom:2px;width:62px;height:10px;margin-left:-31px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent);animation:gift-shadow 1.3s cubic-bezier(.4,0,.6,1) infinite}
+  .gift .spark{position:absolute;top:20px;left:50%;margin-left:-6px;font-size:14px;line-height:1;color:#fef3c7;text-shadow:0 0 6px #fbbf24;opacity:0;z-index:1;animation:gift-spark 1.3s ease-out infinite}
+  .gift .s1{--sx:-24px}.gift .s2{--sx:2px;font-size:19px;animation-delay:.05s}.gift .s3{--sx:26px;animation-delay:.1s}
+  .gift.abierto .hop,.gift.abierto .shadow{animation:none}
+  .gift.abierto .spark{display:none}
   .gift.abierto .lid{animation:gift-open .9s cubic-bezier(.3,1.6,.5,1) forwards}
-  .gift.abierto .box{animation:none}
-  .gift.chico{transform:scale(.6)}
-  @keyframes gift-lid{0%,55%,100%{transform:translateY(0) rotate(0)}65%{transform:translateY(-14px) rotate(-10deg)}75%{transform:translateY(-6px) rotate(6deg)}85%{transform:translateY(-2px) rotate(-2deg)}}
+  @keyframes gift-hop{
+    0%{transform:translateY(0) scale(1.12,.86)}
+    18%{transform:translateY(-20px) scale(.94,1.08) rotate(-5deg)}
+    34%{transform:translateY(-28px) scale(1) rotate(3deg)}
+    50%{transform:translateY(0) scale(1.14,.84) rotate(0)}
+    62%{transform:translateY(-6px) scale(.97,1.04) rotate(-2deg)}
+    74%{transform:translateY(0) scale(1.04,.96)}
+    86%{transform:translateY(0) scale(1) rotate(2deg)}
+    100%{transform:translateY(0) scale(1.12,.86)}}
+  @keyframes gift-lid{0%,40%{transform:translateY(0) rotate(0)}18%{transform:translateY(2px)}52%{transform:translateY(-12px) rotate(-9deg)}62%{transform:translateY(-4px) rotate(7deg)}72%{transform:translateY(-6px) rotate(-3deg)}82%,100%{transform:translateY(0) rotate(0)}}
+  @keyframes gift-shadow{0%,50%,100%{transform:scale(1.1);opacity:1}34%{transform:scale(.55);opacity:.4}62%{transform:scale(.9)}74%{transform:scale(1.05)}}
+  @keyframes gift-spark{0%,48%{opacity:0;transform:translate(var(--sx),0) scale(.3)}56%{opacity:1}85%,100%{opacity:0;transform:translate(calc(var(--sx) * 1.6),-36px) scale(1.15)}}
   @keyframes gift-shake{0%,55%,100%{transform:rotate(0)}60%{transform:rotate(-4deg)}70%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
   @keyframes gift-open{to{transform:translate(18px,-30px) rotate(28deg)}}
   .regalo-shake{display:inline-block;animation:gift-shake .9s ease-in-out infinite}
+  .puntos::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:puntos 1.2s steps(1) infinite}
+  @keyframes puntos{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 
   .cn-overlay{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;
     background:radial-gradient(ellipse at 50% 120%,#1e3a8a 0%,#0b1440 45%,#020617 100%);opacity:0;transition:opacity .4s}
@@ -50,13 +67,17 @@
     animation:cn-pop .4s both}
   .cn-loader{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
     background:rgba(2,6,23,.55);backdrop-filter:blur(3px);color:#fff;font-weight:600;font-size:14px}
-  @media (prefers-reduced-motion: reduce){.gift .box,.gift .lid,.regalo-shake{animation:none}}
+  @media (prefers-reduced-motion: reduce){.gift .hop,.gift .shadow,.regalo-shake{animation:none}.gift .spark{display:none}.gift .lid{animation-duration:2.6s}}
   `;
   const style = document.createElement('style');
   style.textContent = css;
   document.head.appendChild(style);
 
-  const GIFT = '<div class="gift" aria-hidden="true"><div class="lid"><span class="bow"></span></div><div class="box"></div></div>';
+  const GIFT_INNER = '<div class="hop"><div class="lid"><span class="bow"></span></div><div class="box"></div>' +
+    '<span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span></div><span class="shadow"></span>';
+  const GIFT = `<div class="gift" aria-hidden="true">${GIFT_INNER}</div>`;
+  // Completa los regalos que ya están en la página (cargador y tarjeta de éxito)
+  document.querySelectorAll('.gift').forEach(g => g.innerHTML = GIFT_INNER);
 
   /* ---------------- Trineo (SVG propio) ---------------- */
   function reno(x, y, narizRoja) {
@@ -130,7 +151,7 @@
       if (on && !loaderEl) {
         loaderEl = document.createElement('div');
         loaderEl.className = 'cn-loader';
-        loaderEl.innerHTML = GIFT + `<span>${texto || 'Cargando…'}</span>`;
+        loaderEl.innerHTML = GIFT + `<span>${(texto || 'Cargando').replace(/…$/, '')}<span class="puntos"></span></span>`;
         document.body.appendChild(loaderEl);
       } else if (!on && loaderEl) {
         loaderEl.remove();
