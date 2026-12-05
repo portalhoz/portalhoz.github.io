@@ -38,6 +38,23 @@ window.util = {
     const k = u => u.match(/^T(\d+)-(\d+)$/).slice(1).map(Number);
     return lista.slice().sort((a, b) => { const [ta, aa] = k(a), [tb, ab] = k(b); return (ta - tb) || (aa - ab); });
   },
+  // "2026-12-20T18:00" (hora de Bogotá) o ISO → Date
+  fecha(v) {
+    if (!v) return null;
+    const d = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v) ? new Date(v + ':00-05:00') : new Date(v);
+    return isNaN(d) ? null : d;
+  },
+  // → "sábado 20 de diciembre, 6:00 p. m."
+  fmtFecha(d) {
+    return d.toLocaleString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'America/Bogota' });
+  },
+  // milisegundos → "2 días 5 h" / "5 h 20 min" / "12 min"
+  faltan(ms) {
+    const min = Math.max(0, Math.ceil(ms / 60000)), d = Math.floor(min / 1440), h = Math.floor((min % 1440) / 60), m = min % 60;
+    if (d) return `${d} ${d === 1 ? 'día' : 'días'}${h ? ' ' + h + ' h' : ''}`;
+    if (h) return `${h} h${m ? ' ' + m + ' min' : ''}`;
+    return `${m} min`;
+  },
   torreDe(u) { return u.match(/^T(\d+)-/)[1]; },
   aptoDe(u) { return u.match(/-(\d+)$/)[1]; }
 };

@@ -89,6 +89,7 @@
     $('kpi-sex').textContent = `${count('sex', 'Niña')} / ${count('sex', 'Niño')}`;
     $('kpi-gift').textContent = `${count('giftType', 'Para niña')} / ${count('giftType', 'Para niño')} / ${count('giftType', 'Unisex')}`;
     $('estado-inscripciones').textContent = config.abierto ? '🟢 Inscripciones abiertas' : '🔴 Inscripciones cerradas';
+    pintarEstado(aptosConNinos);
 
     const torres = [...new Set([...unidades.map(util.torreDe), ...registros.map(r => r.tower)].filter(Boolean))]
       .sort((a, b) => a.localeCompare(b, 'es', { numeric: true }));
@@ -259,12 +260,83 @@
     URL.revokeObjectURL(url);
   });
 
+  /* ---------------- Abrir / cerrar inscripciones ---------------- */
+
+  let relojEstado = null;
+  function pintarEstado(aptos) {
+    const bar = $('estado-bar'), btn = $('btn-abrir-cerrar');
+    const n = registros.length;
+    const pintar = () => {
+      const cierre = util.fecha(config.cierre);
+      if (config.abierto) {
+        bar.className = bar.className.replace(/bg-\S+ border-\S+/g, '') + ' bg-emerald-50 border-emerald-200';
+        $('estado-icono').textContent = '🟢';
+        $('estado-titulo').textContent = 'Inscripciones abiertas';
+        $('estado-titulo').className = 'font-extrabold text-sm sm:text-base text-emerald-900';
+        $('estado-sub').className = 'text-xs mt-0.5 text-emerald-800';
+        $('estado-sub').textContent = cierre
+          ? `Cierre automático: ${util.fmtFecha(cierre)} (faltan ${util.faltan(cierre - Date.now())}).`
+          : 'Sin fecha de cierre: ciérralas cuando termine la convocatoria para hacer el conteo final.';
+        btn.textContent = '🔒 Cerrar inscripciones';
+        btn.className = btn.className.replace(/bg-\S+ hover:bg-\S+/g, '') + ' bg-red-700 hover:bg-red-800';
+        if (cierre && cierre <= Date.now()) cargar(pin); // se acaba de vencer: refrescar desde el servidor
+      } else {
+        bar.className = bar.className.replace(/bg-\S+ border-\S+/g, '') + ' bg-red-50 border-red-200';
+        $('estado-icono').textContent = '🔴';
+        $('estado-titulo').textContent = `Inscripciones cerradas · Conteo final: ${n} ${n === 1 ? 'niño' : 'niños'} en ${aptos} apto${aptos === 1 ? '' : 's'}`;
+        $('estado-titulo').className = 'font-extrabold text-sm sm:text-base text-red-900';
+        $('estado-sub').className = 'text-xs mt-0.5 text-red-800';
+        const cuando = util.fecha(config.cerradoEn);
+        $('estado-sub').textContent = (cuando ? `Cerradas el ${util.fmtFecha(cuando)}${config.vencido ? ' (cierre automático)' : ''} · ` : '') +
+          'Los vecinos ya no pueden inscribir más niños.';
+        btn.textContent = '🔓 Reabrir inscripciones';
+        btn.className = btn.className.replace(/bg-\S+ hover:bg-\S+/g, '') + ' bg-emerald-700 hover:bg-emerald-800';
+      }
+    };
+    clearInterval(relojEstado);
+    pintar();
+    if (config.abierto && util.fecha(config.cierre)) relojEstado = setInterval(pintar, 30000);
+  }
+
+  $('btn-abrir-cerrar').addEventListener('click', async () => {
+    const abrir = !config.abierto;
+    const n = registros.length, aptos = new Set(registros.map(r => r.unit)).size;
+    const msg = abrir
+      ? '¿Reabrir las inscripciones?\n\nLos vecinos podrán volver a inscribir niños y el conteo final puede cambiar.' +
+        (config.vencido ? '\nSe quitará la fecha de cierre automático, que ya pasó.' : '')
+      : `¿Cerrar las inscripciones ahora?\n\nConteo final: ${n} niños en ${aptos} apartamentos.\n` +
+        'Los vecinos verán «Inscripciones cerradas» y ya no podrán inscribir más niños.';
+    if (!confirm(msg)) return;
+    const btn = $('btn-abrir-cerrar');
+    btn.disabled = true;
+    btn.textContent = abrir ? 'Abriendo…' : 'Cerrando…';
+    try {
+      const res = await apiPost({ action: 'abrirCerrar', pin, abierto: abrir });
+      if (!res.ok) {
+        if (res.authError) { borrarPin(); return mostrarLogin(res.error); }
+        alert(res.error || 'No se pudo cambiar el estado.');
+        return pintarTodo();
+      }
+      registros = res.registros || [];
+      unidades = res.unidades || [];
+      config = res.config;
+      pintarConfig();
+      pintarTodo();
+    } catch (e) {
+      alert('Error de conexión. Intenta de nuevo.');
+      pintarTodo();
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
   /* ---------------- Configuración ---------------- */
 
   function pintarConfig() {
     $('cfg-conjunto').value = config.conjunto;
     $('cfg-anio').value = config.anio;
-    $('cfg-abierto').checked = !!config.abierto;
+    $('cfg-abierto').checked = config.abiertoManual !== undefined ? !!config.abiertoManual : !!config.abierto;
+    $('cfg-cierre').value = config.cierre || '';
     $('cfg-unidades').value = unidades.join(', ');
     contarDetectadas();
     if (!unidades.length) $('config-panel').open = true;
@@ -287,6 +359,7 @@
   }
 
   $('cfg-unidades').addEventListener('input', contarDetectadas);
+  $('btn-quitar-cierre').addEventListener('click', () => { $('cfg-cierre').value = ''; });
   $('cfg-archivo').addEventListener('change', async (e) => {
     const f = e.target.files[0];
     if (!f) return;
@@ -308,6 +381,7 @@
         conjunto: $('cfg-conjunto').value.trim(),
         anio: Number($('cfg-anio').value),
         abierto: $('cfg-abierto').checked,
+        cierre: $('cfg-cierre').value,
         unidades: lista
       });
       if (!res.ok) {

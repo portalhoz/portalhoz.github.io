@@ -25,12 +25,45 @@
       const res = await apiPost({ action: 'config' });
       if (!res.ok) throw new Error(res.error);
       aplicarTextos(res);
-      if (!res.abierto) return estado('form-cerrado');
+      if (!res.abierto) return mostrarCerrado(res.cerradoEn);
+      configurarAviso(res.cierre);
       configurarUnidades(res.unidades || []);
       estado('form');
     } catch (e) {
       estado('form-error-carga');
     }
+  }
+
+  /* ---------- Cierre de inscripciones ---------- */
+  let relojCierre = null;
+
+  function mostrarCerrado(cuando) {
+    clearInterval(relojCierre);
+    const d = util.fecha(cuando);
+    $('form-cerrado-detalle').textContent = d
+      ? `Se cerraron el ${util.fmtFecha(d)}, cuando la administración hizo el conteo final de regalos.`
+      : 'Ya no se reciben inscripciones porque la administración hizo el conteo final de regalos.';
+    estado('form-cerrado');
+  }
+
+  // Fecha límite visible + cuenta regresiva (últimas 48 h); al vencer, cierra el formulario
+  function configurarAviso(cierre) {
+    clearInterval(relojCierre);
+    const d = util.fecha(cierre);
+    $('aviso-cierre').hidden = !d;
+    if (!d) return;
+    $('aviso-cierre-fecha').textContent = `Inscripciones abiertas hasta el ${util.fmtFecha(d)}`;
+    const tick = () => {
+      const resta = d - Date.now();
+      if (resta <= 0) {
+        // No interrumpir si ya está viendo la confirmación de su inscripción
+        if ($('exito').hidden) mostrarCerrado(d.toISOString()); else clearInterval(relojCierre);
+        return;
+      }
+      $('aviso-cierre-faltan').textContent = resta < 48 * 3600 * 1000 ? `Quedan ${util.faltan(resta)} ⏳` : '';
+    };
+    tick();
+    relojCierre = setInterval(tick, 20000);
   }
 
   function configurarUnidades(lista) {
@@ -129,7 +162,7 @@
     if (window.enviando) window.enviando.iniciar();
     try {
       const res = await apiPost(datos);
-      if (!res.ok) throw new Error(res.error || 'No se pudo guardar.');
+      if (!res.ok) throw Object.assign(new Error(res.error || 'No se pudo guardar.'), { cerrado: !!res.cerrado });
       mostrarExito(datos, res);
       estado('exito');
       window.scrollTo({ top: 0 });
@@ -140,6 +173,7 @@
       g.classList.remove('abierto'); void g.offsetWidth; g.classList.add('abierto');
     } catch (ex) {
       if (window.enviando) await window.enviando.terminar(false);
+      if (ex.cerrado) return mostrarCerrado(new Date().toISOString());
       mostrarError(ex.message.startsWith('HTTP') || ex.name === 'TypeError' || ex.name === 'AbortError'
         ? 'Error de conexión. Revisa tu internet e intenta de nuevo.' : ex.message);
     } finally {
