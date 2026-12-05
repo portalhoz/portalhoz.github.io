@@ -125,16 +125,17 @@
     if (err) return mostrarError(err);
 
     btnEnviar.disabled = true;
-    btnEnviar.textContent = 'Enviando…';
+    btnEnviar.innerHTML = '<span class="regalo-shake">🎁</span> Enviando a Papá Noel…';
     try {
       const res = await apiPost(datos);
       if (!res.ok) throw new Error(res.error || 'No se pudo guardar.');
-      let detalle = `Se inscribieron ${res.guardados} niño(s) de la unidad ${res.unidad}.`;
-      if (res.duplicados && res.duplicados.length) detalle += ` Ya estaban registrados: ${res.duplicados.join(', ')}.`;
-      $('exito-detalle').textContent = detalle;
-      if (window.sonarCelebracion) window.sonarCelebracion();
+      mostrarExito(datos, res);
       estado('exito');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0 });
+      await window.celebrar();
+      // El regalo se abre al revelar la tarjeta
+      const g = $('exito-regalo');
+      g.classList.remove('abierto'); void g.offsetWidth; g.classList.add('abierto');
     } catch (ex) {
       mostrarError(ex.message.startsWith('HTTP') || ex.name === 'TypeError'
         ? 'Error de conexión. Revisa tu internet e intenta de nuevo.' : ex.message);
@@ -143,6 +144,24 @@
       btnEnviar.textContent = '🎁 Enviar inscripción';
     }
   });
+
+  function mostrarExito(datos, res) {
+    const dup = new Set((res.duplicados || []).map(n => n.toLowerCase()));
+    const nuevos = datos.ninos.filter(n => !dup.has(n.nombre.toLowerCase()));
+    const edad = e => e === 0 ? '<1 año' : e + (e === 1 ? ' año' : ' años');
+    $('exito-detalle').innerHTML = res.guardados
+      ? `Inscribiste <strong>${res.guardados}</strong> ${res.guardados === 1 ? 'niño/a' : 'niños'} del apartamento <strong>${util.escapeHtml(res.unidad)}</strong>:`
+      : `No se agregaron niños nuevos al apartamento <strong>${util.escapeHtml(res.unidad)}</strong>.`;
+    $('exito-ninos').innerHTML = nuevos.map((n, i) =>
+      `<span class="chip-nino" style="animation-delay:${0.15 * i + 0.3}s">${n.sexo === 'Niña' ? '👧' : '👦'} ${util.escapeHtml(n.nombre)} · ${edad(n.edad)}</span>`).join('');
+    $('exito-duplicados').hidden = !(res.duplicados && res.duplicados.length);
+    $('exito-duplicados').textContent = res.duplicados && res.duplicados.length
+      ? `Ya estaban inscritos (no se duplicaron): ${res.duplicados.join(', ')}.` : '';
+    const url = location.href.split('#')[0];
+    $('btn-compartir').href = 'https://wa.me/?text=' + encodeURIComponent(
+      `🎄 ¡Inscribe a tus niños para los regalos de Navidad del conjunto! 🎁
+Es rápido y desde el celular: ${url}`);
+  }
 
   $('btn-otro').addEventListener('click', () => {
     form.reset();

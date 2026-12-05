@@ -29,7 +29,10 @@
       <p class="text-sm text-emerald-100">Inscribe a los niños y niñas de tu hogar (0 a 12 años) — <span class="txt-conjunto"></span></p>
     </header>
 
-    <div id="form-cargando" class="bg-white/10 text-white text-sm text-center rounded-2xl p-6">Cargando… ❄️</div>
+    <div id="form-cargando" class="bg-white/10 backdrop-blur-sm text-white text-sm text-center rounded-2xl p-8 space-y-4">
+      <div class="gift" aria-hidden="true"><div class="lid"><span class="bow"></span></div><div class="box"></div></div>
+      <p class="font-semibold">Preparando tu formulario…</p>
+    </div>
 
     <div id="form-cerrado" hidden class="bg-white rounded-2xl shadow-2xl p-6 text-center space-y-2">
       <div class="text-5xl">⛄</div>
@@ -95,13 +98,21 @@
       </button>
     </form>
 
-    <div id="exito" hidden class="bg-white rounded-2xl shadow-2xl p-6 text-center space-y-3">
-      <div class="text-5xl">🎅</div>
-      <h2 class="text-xl font-extrabold text-emerald-800">¡Inscripción recibida!</h2>
-      <p id="exito-detalle" class="text-sm text-slate-600"></p>
-      <button id="btn-otro" type="button" class="mt-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm">
-        Registrar otro hogar
-      </button>
+    <div id="exito" hidden class="bg-white rounded-2xl shadow-2xl overflow-hidden text-center">
+      <div class="bg-gradient-to-br from-red-700 via-red-600 to-emerald-700 px-6 pt-8 pb-6 text-white space-y-3">
+        <div id="exito-regalo" class="gift" aria-hidden="true"><div class="lid"><span class="bow"></span></div><div class="box"></div></div>
+        <h2 class="text-2xl font-extrabold">¡Inscripción recibida!</h2>
+        <p class="text-sm text-red-50">Papá Noel ya tiene tu lista 🎅✨</p>
+      </div>
+      <div class="p-6 space-y-4">
+        <p id="exito-detalle" class="text-sm text-slate-600"></p>
+        <div id="exito-ninos" class="flex flex-wrap justify-center gap-2"></div>
+        <p id="exito-duplicados" hidden class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2"></p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+          <a id="btn-compartir" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-[#25D366] hover:brightness-95 text-white font-bold text-sm">📲 Compartir con un vecino</a>
+          <button id="btn-otro" type="button" class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold text-sm">＋ Registrar otro hogar</button>
+        </div>
+      </div>
     </div>
 
     <footer class="text-center space-y-3 pt-2">
@@ -344,6 +355,7 @@
   </div>
 
   <script src="navidad.js"></script>
+  <script src="celebracion.js"></script>
   <script src="form.js"></script>
   <script src="admin.js"></script>
   <script>

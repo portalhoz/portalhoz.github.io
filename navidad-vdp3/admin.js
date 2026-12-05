@@ -30,6 +30,7 @@
   async function cargar(p, recordar) {
     $('btn-login').disabled = $('btn-refresh').disabled = true;
     $('btn-login').textContent = 'Verificando…';
+    if (window.regalo) regalo.cargando(true, 'Abriendo el panel…');
     try {
       const res = await apiPost({ action: 'admin', pin: p });
       if (!res.ok) {
@@ -49,6 +50,7 @@
     } catch (e) {
       mostrarLogin('Error de conexión con Google Apps Script.');
     } finally {
+      if (window.regalo) regalo.cargando(false);
       $('btn-login').disabled = $('btn-refresh').disabled = false;
       $('btn-login').textContent = '🔓 Ingresar al Panel';
     }

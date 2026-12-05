@@ -126,6 +126,19 @@
     } catch (e) { /* sin audio */ }
   };
 
+  // Cascabeles de trineo (durante el vuelo de Papá Noel)
+  window.sonarCascabeles = function (segundos = 3) {
+    try {
+      const t0 = audio().currentTime + 0.02;
+      for (let t = 0; t < segundos; t += 0.07 + Math.random() * 0.05) {
+        const f = 2200 + Math.random() * 1400;
+        const vol = 0.12 * (1 - t / segundos * 0.6);
+        bell(f, t0 + t, 0.25, vol);
+        if (Math.random() < 0.5) bell(f * 1.19, t0 + t + 0.015, 0.2, vol * 0.7);
+      }
+    } catch (e) { /* sin audio */ }
+  };
+
   /* Botón flotante */
   const btn = document.createElement('button');
   btn.type = 'button';
