@@ -1,6 +1,7 @@
 // Animaciones navideñas: cargador en forma de regalo y vuelo de Papá Noel al enviar
 (() => {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Nota: estas animaciones son cortas, se activan solo al tocar «Enviar» y se pueden saltar tocando la pantalla,
+  // por eso se muestran aunque el sistema tenga «reducir movimiento» (la nieve de fondo sí lo respeta).
 
   /* ---------------- Estilos ---------------- */
   const css = `
@@ -79,7 +80,6 @@
     animation:cn-pop .4s both}
   .cn-loader{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
     background:rgba(2,6,23,.55);backdrop-filter:blur(3px);color:#fff;font-weight:600;font-size:14px}
-  @media (prefers-reduced-motion: reduce){.gift .hop,.gift .shadow,.regalo-shake{animation:none}.gift .spark{display:none}.gift .lid{animation-duration:2.6s}}
   `;
   const style = document.createElement('style');
   style.textContent = css;
@@ -202,7 +202,7 @@
   let envio = null;
   window.enviando = {
     iniciar() {
-      if (reduceMotion || envio) return;
+      if (envio) return;
       const ov = crearCielo();
       let nubes = '';
       for (let i = 0; i < 7; i++) {
@@ -260,8 +260,6 @@
 
   // Vuelo de Papá Noel. Devuelve una promesa que termina al cerrarse (o al tocar la pantalla).
   window.celebrar = function (cieloPrevio) {
-    if (window.sonarCelebracion && reduceMotion) window.sonarCelebracion();
-    if (reduceMotion) return Promise.resolve();
 
     return new Promise((resolve) => {
       const ov = cieloPrevio || crearCielo();
