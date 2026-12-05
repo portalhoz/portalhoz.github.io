@@ -126,18 +126,21 @@
 
     btnEnviar.disabled = true;
     btnEnviar.innerHTML = '<span class="regalo-shake">🎁</span> Enviando a Papá Noel…';
+    if (window.enviando) window.enviando.iniciar();
     try {
       const res = await apiPost(datos);
       if (!res.ok) throw new Error(res.error || 'No se pudo guardar.');
       mostrarExito(datos, res);
       estado('exito');
       window.scrollTo({ top: 0 });
-      await window.celebrar();
+      const cielo = window.enviando ? await window.enviando.terminar(true) : null;
+      await window.celebrar(cielo);
       // El regalo se abre al revelar la tarjeta
       const g = $('exito-regalo');
       g.classList.remove('abierto'); void g.offsetWidth; g.classList.add('abierto');
     } catch (ex) {
-      mostrarError(ex.message.startsWith('HTTP') || ex.name === 'TypeError'
+      if (window.enviando) await window.enviando.terminar(false);
+      mostrarError(ex.message.startsWith('HTTP') || ex.name === 'TypeError' || ex.name === 'AbortError'
         ? 'Error de conexión. Revisa tu internet e intenta de nuevo.' : ex.message);
     } finally {
       btnEnviar.disabled = false;

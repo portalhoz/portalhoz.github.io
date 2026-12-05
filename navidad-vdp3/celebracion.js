@@ -51,8 +51,8 @@
     30%{transform:translate(8vw,44vh) rotate(-7deg)}
     55%{transform:translate(40vw,36vh) rotate(-3deg)}
     100%{transform:translate(112vw,6vh) rotate(-12deg)}}
-  .cn-sleigh .legs-a{animation:cn-gallop .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
-  .cn-sleigh .legs-b{animation:cn-gallop .32s ease-in-out infinite alternate-reverse;transform-box:fill-box;transform-origin:50% 0}
+  .cn-overlay .legs-a{animation:cn-gallop .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+  .cn-overlay .legs-b{animation:cn-gallop .32s ease-in-out infinite alternate-reverse;transform-box:fill-box;transform-origin:50% 0}
   @keyframes cn-gallop{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
   .cn-trail{position:absolute;pointer-events:none;color:#fde68a;font-size:14px;text-shadow:0 0 8px #fbbf24;animation:cn-trail 1.1s ease-out forwards}
   @keyframes cn-trail{to{transform:translate(var(--dx),40px) scale(.2);opacity:0}}
@@ -63,6 +63,18 @@
   .cn-confeti{position:absolute;left:50%;top:45%;pointer-events:none;animation:cn-burst 1.6s cubic-bezier(.15,.7,.35,1) forwards}
   @keyframes cn-burst{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}
     100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1);opacity:0}}
+  .cn-reno{position:absolute;left:50%;top:34%;width:min(64vw,290px);transform-origin:50% 50%;margin-left:calc(min(64vw,290px) / -2);animation:cn-reno-in .8s cubic-bezier(.2,.8,.3,1) both}
+  .cn-reno .bob{animation:cn-bob .64s ease-in-out infinite alternate}
+  .cn-reno.sale{animation:cn-reno-out .75s cubic-bezier(.5,0,.8,.4) forwards}
+  @keyframes cn-reno-in{from{transform:translateX(-110vw) rotate(-8deg)}}
+  @keyframes cn-bob{from{transform:translateY(-8px) rotate(-3deg)}to{transform:translateY(8px) rotate(2deg)}}
+  @keyframes cn-reno-out{to{transform:translate(85vw,-55vh) scale(.3) rotate(-18deg);opacity:.15}}
+  .cn-reno .carta{animation:cn-carta .64s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:20% 0}
+  @keyframes cn-carta{from{transform:rotate(-6deg)}to{transform:rotate(10deg)}}
+  .cn-cloud{position:absolute;left:0;height:26px;border-radius:999px;background:rgba(255,255,255,.13);animation:cn-cloud linear infinite}
+  .cn-cloud::before{content:"";position:absolute;left:22%;top:-13px;width:42%;height:28px;border-radius:999px;background:inherit}
+  @keyframes cn-cloud{from{transform:translateX(110vw)}to{transform:translateX(-140%)}}
+  .cn-msg.sale{transition:opacity .4s;opacity:0}
   .chip-nino{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:9999px;background:#ecfdf5;color:#065f46;font-size:13px;font-weight:600;
     animation:cn-pop .4s both}
   .cn-loader{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
@@ -141,6 +153,92 @@
     <path d="M18 104 L124 104 C140 104 146 94 138 86" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
   </svg>`;
 
+  const RENO_CARTA_SVG = `
+  <svg viewBox="-52 -58 136 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reno llevando una carta">
+    <g class="bob">
+      ${reno(0, 0, true)}
+      <g transform="translate(44,-18) rotate(14)"><g class="carta">
+        <rect x="0" y="2" width="26" height="18" rx="2" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+        <path d="M0.5 3 L13 12 L25.5 3" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+        <circle cx="13" cy="12" r="3.6" fill="#dc2626"/>
+        <path d="M11.6 11.4 a1.1 1.1 0 0 1 1.4 -0.6 a1.1 1.1 0 0 1 1.4 0.6 q0 1 -1.4 2 q-1.4 -1 -1.4 -2z" fill="#fecaca"/>
+        <path d="M2 0 L6 3" stroke="#8b5a2b" stroke-width="2" stroke-linecap="round"/>
+      </g></g>
+    </g>
+  </svg>`;
+
+  const esperar = ms => new Promise(r => setTimeout(r, ms));
+
+  function crearCielo() {
+    const ov = document.createElement('div');
+    ov.className = 'cn-overlay';
+    ov.setAttribute('role', 'status');
+    let stars = '';
+    for (let i = 0; i < 45; i++) {
+      stars += `<span class="cn-star" style="left:${Math.random() * 100}%;top:${Math.random() * 70}%;animation-delay:${(Math.random() * 1.6).toFixed(2)}s;opacity:${(0.4 + Math.random() * 0.6).toFixed(2)}"></span>`;
+    }
+    ov.innerHTML = `${stars}<div class="cn-moon"></div>`;
+    document.body.appendChild(ov);
+    requestAnimationFrame(() => ov.classList.add('on'));
+    return ov;
+  }
+
+  // Estela de estrellas que sale de un elemento (fx, fy = posición relativa dentro del elemento)
+  function estela(ov, el, fx, fy, dx) {
+    return setInterval(() => {
+      const r = el.getBoundingClientRect();
+      const s = document.createElement('span');
+      s.className = 'cn-trail';
+      s.textContent = Math.random() < 0.7 ? '✦' : '❄';
+      s.style.left = (r.left + r.width * fx + Math.random() * 14) + 'px';
+      s.style.top = (r.top + r.height * fy + Math.random() * 12) + 'px';
+      s.style.setProperty('--dx', (dx - Math.random() * 40) + 'px');
+      ov.appendChild(s);
+      setTimeout(() => s.remove(), 1100);
+    }, 45);
+  }
+
+  // Reno llevando la carta mientras se envía la inscripción
+  let envio = null;
+  window.enviando = {
+    iniciar() {
+      if (reduceMotion || envio) return;
+      const ov = crearCielo();
+      let nubes = '';
+      for (let i = 0; i < 7; i++) {
+        const dur = 1.4 + Math.random() * 1.8;
+        nubes += `<span class="cn-cloud" style="top:${12 + Math.random() * 70}%;width:${70 + Math.random() * 110}px;` +
+          `animation-duration:${dur.toFixed(2)}s;animation-delay:-${(Math.random() * dur).toFixed(2)}s"></span>`;
+      }
+      ov.insertAdjacentHTML('beforeend', `${nubes}<div class="cn-reno">${RENO_CARTA_SVG}</div>
+        <div class="cn-msg">🦌 Un reno lleva tu carta al Polo Norte<span class="puntos"></span><small>Estamos guardando tu inscripción</small></div>`);
+      const reno = ov.querySelector('.cn-reno');
+      envio = { ov, reno, trail: estela(ov, reno, 0.12, 0.62, -90), t0: performance.now() };
+      if (window.sonarCascabeles) window.sonarCascabeles(1.6);
+    },
+    // ok=true: el reno sale volando y devuelve el cielo para seguir con Papá Noel; ok=false: se cierra.
+    async terminar(ok) {
+      if (!envio) return null;
+      const e = envio;
+      envio = null;
+      const falta = 1800 - (performance.now() - e.t0);
+      if (falta > 0) await esperar(falta);
+      if (!ok) {
+        clearInterval(e.trail);
+        e.ov.classList.remove('on');
+        await esperar(400);
+        e.ov.remove();
+        return null;
+      }
+      e.reno.classList.add('sale');
+      e.ov.querySelector('.cn-msg').classList.add('sale');
+      await esperar(750);
+      clearInterval(e.trail);
+      e.ov.querySelectorAll('.cn-reno, .cn-cloud, .cn-msg').forEach(n => n.remove());
+      return e.ov;
+    }
+  };
+
   /* ---------------- API ---------------- */
 
   let loaderEl = null;
@@ -161,22 +259,14 @@
   };
 
   // Vuelo de Papá Noel. Devuelve una promesa que termina al cerrarse (o al tocar la pantalla).
-  window.celebrar = function () {
+  window.celebrar = function (cieloPrevio) {
     if (window.sonarCelebracion && reduceMotion) window.sonarCelebracion();
     if (reduceMotion) return Promise.resolve();
 
     return new Promise((resolve) => {
-      const ov = document.createElement('div');
-      ov.className = 'cn-overlay';
-      ov.setAttribute('role', 'status');
-      let stars = '';
-      for (let i = 0; i < 45; i++) {
-        stars += `<span class="cn-star" style="left:${Math.random() * 100}%;top:${Math.random() * 70}%;animation-delay:${(Math.random() * 1.6).toFixed(2)}s;opacity:${(0.4 + Math.random() * 0.6).toFixed(2)}"></span>`;
-      }
-      ov.innerHTML = `${stars}<div class="cn-moon"></div><div class="cn-sleigh">${SLEIGH_SVG}</div>
-        <div class="cn-msg">¡Tu lista va camino al Polo Norte! 🎅<small>Toca para continuar</small></div>`;
-      document.body.appendChild(ov);
-      requestAnimationFrame(() => ov.classList.add('on'));
+      const ov = cieloPrevio || crearCielo();
+      ov.insertAdjacentHTML('beforeend', `<div class="cn-sleigh">${SLEIGH_SVG}</div>
+        <div class="cn-msg">¡Tu lista va camino al Polo Norte! 🎅<small>Toca para continuar</small></div>`);
       if (window.sonarCascabeles) window.sonarCascabeles(3.2);
 
       const sleigh = ov.querySelector('.cn-sleigh');

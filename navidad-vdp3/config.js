@@ -6,13 +6,20 @@ window.APP_CONFIG = {
 
 window.apiPost = async function (payload) {
   // text/plain evita la petición CORS "preflight" que Apps Script no soporta
-  const res = await fetch(window.APP_CONFIG.API_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(payload)
-  });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  return res.json();
+  const ctrl = new AbortController();
+  const limite = setTimeout(() => ctrl.abort(), 30000); // si no hay respuesta en 30 s, falla con error de conexión
+  try {
+    const res = await fetch(window.APP_CONFIG.API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  } finally {
+    clearTimeout(limite);
+  }
 };
 
 // Utilidades compartidas
