@@ -19,18 +19,56 @@
     ['form-cargando', 'form-cerrado', 'form-error-carga', 'form', 'exito'].forEach(v => $(v).hidden = v !== id);
   }
 
-  async function cargar() {
-    estado('form-cargando');
+  // La configuración se guarda en el celular: la próxima vez el formulario abre al instante
+  // y se actualiza por detrás (útil con datos móviles lentos).
+  const CACHE_KEY = 'navidad_config_v1';
+  const CACHE_MAX = 3 * 24 * 3600 * 1000;
+
+  function leerCache() {
     try {
-      const res = await apiPost({ action: 'config' });
-      if (!res.ok) throw new Error(res.error);
-      aplicarTextos(res);
-      if (!res.abierto) return mostrarCerrado(res.cerradoEn);
-      configurarAviso(res.cierre);
-      configurarUnidades(res.unidades || []);
-      estado('form');
+      const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+      return c && Date.now() - c.t < CACHE_MAX ? c.d : null;
+    } catch (e) { return null; }
+  }
+  function guardarCache(d) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), d })); } catch (e) { /* sin espacio */ }
+  }
+
+  async function conReintentos(fn, intentos) {
+    for (let i = 0; ; i++) {
+      try { return await fn(); } catch (e) {
+        if (i >= intentos - 1) throw e;
+        await new Promise(r => setTimeout(r, 1500 * (i + 1)));
+      }
+    }
+  }
+
+  function aplicarConfig(res) {
+    aplicarTextos(res);
+    if (!$('exito').hidden) return; // no interrumpir la confirmación
+    if (!res.abierto) return mostrarCerrado(res.cerradoEn);
+    configurarAviso(res.cierre);
+    configurarUnidades(res.unidades || []);
+    estado('form');
+  }
+
+  async function cargar() {
+    const cache = leerCache();
+    if (cache) aplicarConfig(cache); else estado('form-cargando');
+    const lento = setTimeout(() => { $('cargando-lento').hidden = false; }, 6000);
+    try {
+      const res = await conReintentos(async () => {
+        const r = await apiPost({ action: 'config' }, { timeout: 15000 });
+        if (!r.ok) throw new Error(r.error);
+        return r;
+      }, 3);
+      guardarCache(res);
+      if (!cache || JSON.stringify(cache) !== JSON.stringify(res)) aplicarConfig(res);
     } catch (e) {
-      estado('form-error-carga');
+      if (!cache) estado('form-error-carga');
+    } finally {
+      clearTimeout(lento);
+      $('cargando-lento').hidden = true;
     }
   }
 
@@ -67,6 +105,7 @@
   }
 
   function configurarUnidades(lista) {
+    const previoTorre = selTorre.value, previoApto = selApto.value; // conservar lo que ya eligió
     unidades = util.ordenarUnidades(lista);
     const usarListas = unidades.length > 0;
     selTorre.hidden = selApto.hidden = !usarListas;
@@ -76,6 +115,11 @@
     selTorre.innerHTML = '<option value="">Torre…</option>' + torres.map(t => `<option value="${t}">Torre ${t}</option>`).join('');
     selApto.innerHTML = '<option value="">Primero la torre</option>';
     selApto.disabled = true;
+    if (previoTorre && torres.includes(previoTorre)) {
+      selTorre.value = previoTorre;
+      selTorre.dispatchEvent(new Event('change'));
+      if (unidades.includes(`T${previoTorre}-${previoApto}`)) selApto.value = previoApto;
+    }
   }
 
   selTorre.addEventListener('change', () => {

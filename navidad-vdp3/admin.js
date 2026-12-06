@@ -102,6 +102,20 @@
     filtrar();
   }
 
+  let chartPromesa = null;
+  function cargarChart() {
+    if (!chartPromesa) {
+      chartPromesa = new Promise((ok, fallo) => {
+        const sc = document.createElement('script');
+        sc.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js';
+        sc.onload = ok;
+        sc.onerror = () => { chartPromesa = null; sc.remove(); fallo(); };
+        document.head.appendChild(sc);
+      });
+    }
+    return chartPromesa;
+  }
+
   function makeChart(id, cfg) {
     if (charts[id]) charts[id].destroy();
     charts[id] = new Chart($(id), cfg);
@@ -147,8 +161,22 @@
   }
 
   function pintarGraficas() {
-    if (!window.Chart) { window.addEventListener('load', pintarGraficas, { once: true }); return; }
-    Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+    if (!window.Chart) {
+      // Chart.js solo se descarga al abrir el panel (los vecinos no lo necesitan)
+      cargarChart().then(pintarGraficas).catch(() => {
+        document.querySelectorAll('#vista-admin canvas').forEach(c => {
+          c.hidden = true;
+          if (!c.parentElement.querySelector('.chart-error')) {
+            c.insertAdjacentHTML('afterend', '<p class="chart-error h-full flex items-center justify-center text-xs text-slate-400 text-center px-4">' +
+              'No se pudieron cargar las gráficas (conexión lenta). Toca «Actualizar» para reintentar.</p>');
+          }
+        });
+      });
+      return;
+    }
+    document.querySelectorAll('#vista-admin .chart-error').forEach(p => p.remove());
+    document.querySelectorAll('#vista-admin canvas').forEach(c => { c.hidden = false; });
+    Chart.defaults.font.family = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
     Chart.defaults.color = C.text;
 
     const ninas = new Array(13).fill(0), ninos = new Array(13).fill(0);

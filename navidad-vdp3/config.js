@@ -4,10 +4,10 @@ window.APP_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbwYMgMzabqtzns2loURdrW5Zwr9sf1l_YBMOCGMlkFNFIsZOKDpaWkrq3lcmuHFbdNs/exec'
 };
 
-window.apiPost = async function (payload) {
+window.apiPost = async function (payload, opciones = {}) {
   // text/plain evita la petición CORS "preflight" que Apps Script no soporta
   const ctrl = new AbortController();
-  const limite = setTimeout(() => ctrl.abort(), 30000); // si no hay respuesta en 30 s, falla con error de conexión
+  const limite = setTimeout(() => ctrl.abort(), opciones.timeout || 30000); // sin respuesta a tiempo → error de conexión
   try {
     const res = await fetch(window.APP_CONFIG.API_URL, {
       method: 'POST',
