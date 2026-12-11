@@ -1,6 +1,6 @@
 {
-  "version": "1.23.0",
-  "fecha": "2026-12-09",
-  "notas": "Cartera desde World Office tal cual, cobro de cartera completo (cobro jurídico, cartas, certificado de deuda, recordatorios y acuerdos pedidos desde el portal), presupuesto con IPC, llamados con audiencia y elección del consejo por cociente.",
-  "url": "https://portalhoz.github.io/novedades.html#v1-23-0"
+  "version": "1.23.1",
+  "fecha": "2026-12-11",
+  "notas": "Restricciones a la vista en el buscador de la portería, búsqueda corta en Restricciones y Vehículos, y el saldo a favor de World Office entra bien al cargar la cartera.",
+  "url": "https://portalhoz.github.io/novedades.html#v1-23-1"
 }
