@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <script>window.PH_EXEC = "https://script.google.com/macros/s/AKfycbzcVrQEfV4UtXRR4hFeXr-0HqQ5knm_n3niwWwDHyZ8dFxwJTxergp6_rWPB0mVNvOc/exec"; window.PH_VERSION_PAGINA = "1.24.0";</script>
-    <meta name="ph-pagina" content="1.24.0 890efe1">
+    <meta name="ph-pagina" content="1.24.0 d243226">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestión</title>
     <meta name="ph-app-url" content="">
@@ -463,33 +463,65 @@ html.oscuro.alto-contraste input::placeholder,html.oscuro.alto-contraste textare
         const ESPACIO_LS = PAGINA_FUERA ? 'ph:' + (location.pathname.split('/')[1] || 'raiz') + ':' : '';
         // Cuánto tarda cada llamada al servidor. En la consola, phTiempos() muestra el resumen (para comparar con la de Google)
         const tiemposServidor = [];
-        function anotarTiempo(fn, ms, ok) { tiemposServidor.push({ fn: fn, ms: Math.round(ms), ok: ok }); if (tiemposServidor.length > 500) tiemposServidor.shift(); }
+        // n: cuántas llamadas viajaron juntas en ese pedido (lote); 1 = sola
+        function anotarTiempo(fn, ms, ok, n) { tiemposServidor.push({ fn: fn, ms: Math.round(ms), ok: ok, n: n || 1 }); if (tiemposServidor.length > 500) tiemposServidor.shift(); }
         window.phTiempos = function () {
             const g = {};
-            tiemposServidor.forEach(function (t) { const x = g[t.fn] = g[t.fn] || { n: 0, total: 0, max: 0, fallas: 0 }; x.n++; x.total += t.ms; x.max = Math.max(x.max, t.ms); if (!t.ok) x.fallas++; });
-            const filas = Object.keys(g).map(function (k) { return { funcion: k, llamadas: g[k].n, promedio_ms: Math.round(g[k].total / g[k].n), max_ms: g[k].max, fallas: g[k].fallas }; }).sort(function (a, b) { return b.promedio_ms - a.promedio_ms; });
+            tiemposServidor.forEach(function (t) { const x = g[t.fn] = g[t.fn] || { n: 0, total: 0, max: 0, fallas: 0 }; x.n++; x.total += t.ms; x.max = Math.max(x.max, t.ms); if (!t.ok) x.fallas++; if (t.n > 1) x.lote = (x.lote || 0) + 1; });
+            const filas = Object.keys(g).map(function (k) { return { funcion: k, llamadas: g[k].n, promedio_ms: Math.round(g[k].total / g[k].n), max_ms: g[k].max, en_lote: g[k].lote || 0, fallas: g[k].fallas }; }).sort(function (a, b) { return b.promedio_ms - a.promedio_ms; });
             if (console.table) console.table(filas);
-            return { pagina: PAGINA_FUERA ? 'afuera (app.html)' : 'Google', filas: filas };
+            // viajes: pedidos al servidor de verdad (cada uno paga un arranque de Apps Script)
+            const viajes = Math.round(tiemposServidor.reduce(function (s, t) { return s + 1 / t.n; }, 0));
+            return { pagina: PAGINA_FUERA ? 'afuera (app.html)' : 'Google', llamadas: tiemposServidor.length, viajes: viajes, filas: filas };
         };
         if (PAGINA_FUERA && !(window.google && window.google.script)) {
+            // Lote: las llamadas que salen casi al tiempo (en ESPERA_LOTE ms) viajan juntas en un solo pedido. Apps Script
+            // arranca una vez por pedido (2 a 3 s), así que juntar cinco llamadas ahorra cuatro arranques.
+            // Si el servidor es de antes y no entiende lotes, se manda cada una sola y no se vuelve a intentar.
+            const ESPERA_LOTE = 25, MAX_LOTE = 20;
+            let colaPuerta = [], relojLote = 0, puertaSinLote = false;
+            const responder = function (p, j) {
+                if (j && j.ok) { if (p.ok) p.ok(j.r, p.usuario); }
+                else if (p.mal) p.mal(new Error((j && j.e) || 'Error de servidor'), p.usuario);
+                else console.error(p.fn + ': ' + ((j && j.e) || 'error'));
+            };
+            const fallarRed = function (p, e) {
+                const m = String(e && e.message ? e.message : e);
+                const err = new Error(m.indexOf('HTTP') !== -1 ? m : 'NetworkError: ' + m);
+                if (p.mal) p.mal(err, p.usuario); else console.error(p.fn + ': ' + err.message);
+            };
+            const enviarPuerta = function (cuerpo) {
+                // Texto plano y sin encabezados propios: el navegador no hace la consulta previa (CORS) que Google no contesta
+                return fetch(window.PH_EXEC, { method: 'POST', body: cuerpo, redirect: 'follow', credentials: 'omit' })
+                    .then(function (r) { if (!r.ok) throw new Error('Error de servidor (HTTP ' + r.status + ')'); return r.json(); });
+            };
+            const enviarSola = function (p) {
+                const t0 = Date.now();
+                enviarPuerta(p.cuerpo).then(function (j) { anotarTiempo(p.fn, Date.now() - t0, !!(j && j.ok), 1); responder(p, j); },
+                    function (e) { anotarTiempo(p.fn, Date.now() - t0, false, 1); fallarRed(p, e); });
+            };
+            const vaciarLote = function () {
+                const grupo = colaPuerta; colaPuerta = []; relojLote = 0;
+                if (grupo.length === 1 || puertaSinLote) { grupo.forEach(enviarSola); return; }
+                const t0 = Date.now();
+                enviarPuerta('{"l":[' + grupo.map(function (p) { return p.cuerpo; }).join(',') + ']}').then(function (j) {
+                    if (!j || !Array.isArray(j.l) || j.l.length !== grupo.length) {
+                        // Servidor sin lotes (versión anterior): cada una por su lado
+                        puertaSinLote = true; grupo.forEach(enviarSola); return;
+                    }
+                    const ms = Date.now() - t0;
+                    grupo.forEach(function (p, i) { anotarTiempo(p.fn, ms, !!(j.l[i] && j.l[i].ok), grupo.length); responder(p, j.l[i]); });
+                }, function (e) {
+                    const ms = Date.now() - t0;
+                    grupo.forEach(function (p) { anotarTiempo(p.fn, ms, false, grupo.length); fallarRed(p, e); });
+                });
+            };
             const llamarPuerta = function (fn, args, ok, mal, usuario) {
                 let cuerpo = '';
                 try { cuerpo = JSON.stringify({ f: fn, a: args }); } catch (e) { setTimeout(function () { if (mal) mal(new Error('No se pudo enviar: ' + e.message), usuario); }); return; }
-                const t0 = Date.now();
-                // Texto plano y sin encabezados propios: el navegador no hace la consulta previa (CORS) que Google no contesta
-                fetch(window.PH_EXEC, { method: 'POST', body: cuerpo, redirect: 'follow', credentials: 'omit' })
-                    .then(function (r) { if (!r.ok) throw new Error('Error de servidor (HTTP ' + r.status + ')'); return r.json(); })
-                    .then(function (j) {
-                        anotarTiempo(fn, Date.now() - t0, !!(j && j.ok));
-                        if (j && j.ok) { if (ok) ok(j.r, usuario); }
-                        else if (mal) mal(new Error((j && j.e) || 'Error de servidor'), usuario);
-                        else console.error(fn + ': ' + ((j && j.e) || 'error'));
-                    }, function (e) {
-                        anotarTiempo(fn, Date.now() - t0, false);
-                        const m = String(e && e.message ? e.message : e);
-                        const err = new Error(m.indexOf('HTTP') !== -1 ? m : 'NetworkError: ' + m);
-                        if (mal) mal(err, usuario); else console.error(fn + ': ' + err.message);
-                    });
+                colaPuerta.push({ fn: fn, cuerpo: cuerpo, ok: ok, mal: mal, usuario: usuario });
+                if (colaPuerta.length >= MAX_LOTE) { clearTimeout(relojLote); vaciarLote(); }
+                else if (!relojLote) relojLote = setTimeout(vaciarLote, ESPERA_LOTE);
             };
             const crearRun = function (ok, mal, usuario) {
                 return new Proxy({}, { get: function (x, k) {
