@@ -1,6 +1,6 @@
 {
-  "version": "1.23.2",
-  "fecha": "2026-12-11",
-  "notas": "Todo en un solo buscador de la portería, doble rol en una sola cuenta y eliminar cuentas creadas por error.",
-  "url": "https://portalhoz.github.io/novedades.html#v1-23-2"
+  "version": "1.24.0",
+  "fecha": "2026-12-15",
+  "notas": "El libro auxiliar del banco en el portal: cada propietario ve sus últimos pagos y la administración, el contador y el consejo ven en qué se gasta la plata del conjunto.",
+  "url": "https://portalhoz.github.io/novedades.html#v1-24-0"
 }
