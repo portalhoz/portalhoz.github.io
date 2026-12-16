@@ -179,7 +179,7 @@
   // Safari borra lo que guarda el portal (va dentro de esta página, es «de terceros») al cerrar la app.
   // El portal nos manda copia de su sesión, documento recordado, tema y letra; aquí sí se conserva y se la devolvemos al abrir.
   // Solo se atiende al portal que está dentro de nuestro marco: otra página o ventana no puede pedir la sesión.
-  const CLAVES_ESPEJO = ['vp3_sesion', 'ph_doc_recordado', 'ph_tema', 'ph_lectura'];
+  const CLAVES_ESPEJO = ['vp3_sesion', 'ph_doc_recordado', 'ph_tema', 'ph_lectura', 'ph_recon'];
   const PREFIJO = 'espejo:' + PORTAL.corto + ':';
   function esDeNuestroPortal(origen) {
     const raiz = $('portal').contentWindow;
