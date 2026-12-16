@@ -93,7 +93,10 @@
     nombre: 'Conjunto Residencial Cerrado Villas del Portal 3',
     corto: 'VDP3',
     // Dirección de la implementación de Apps Script (Implementar → Administrar implementaciones → URL de la app web)
-    url: 'https://script.google.com/macros/s/AKfycbyTLqgqcPMxdetlJuNWBmhr2K_gi4o5GkeJfEx0UEjMiyk-Ssl-esVpSqhUftAByWNHZA/exec'
+    url: 'https://script.google.com/macros/s/AKfycbyTLqgqcPMxdetlJuNWBmhr2K_gi4o5GkeJfEx0UEjMiyk-Ssl-esVpSqhUftAByWNHZA/exec',
+    // Página del portal servida desde esta carpeta (app.html, armada con herramientas/pagina-estatica.js), fuera del marco
+    // de Google: el celular guarda la contraseña y los permisos funcionan. Vacío = el portal de Google, como antes.
+    pagina: ''
   };
 
   const $ = id => document.getElementById(id);
@@ -131,7 +134,7 @@
     setTimeout(quitarBienvenida, 20000);   // por si el navegador no avisa que terminó
     // El QR de «Recibe tu contraseña» abre la app con ?activar=1: se le pasa al portal (solo ese parámetro)
     const qs = new URLSearchParams(location.search), ver = String(qs.get('verificar') || '').replace(/[^0-9A-Fa-f]/g, '').slice(0, 12);
-    f.src = PORTAL.url + (qs.get('activar') ? '?activar=1' : ver.length === 12 ? '?verificar=' + ver : '');
+    f.src = (PORTAL.pagina || PORTAL.url) + (qs.get('activar') ? '?activar=1' : ver.length === 12 ? '?verificar=' + ver : '');
   }
   window.addEventListener('online', () => { if (!$('sinConexion').hidden) location.reload(); });
 
@@ -194,7 +197,8 @@
   }
   window.addEventListener('message', e => {
     const d = e.data;
-    if (!d || d.portalhoz !== 1 || !/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || !esDeNuestroPortal(e.source)) return;
+    const origenOk = /^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || (PORTAL.pagina && e.origin === location.origin);
+    if (!d || d.portalhoz !== 1 || !origenOk || !esDeNuestroPortal(e.source)) return;
     if (d.tipo === 'listo') {
       quitarBienvenida();
     } else if (d.tipo === 'pedir') {
