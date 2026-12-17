@@ -1,1 +1,0 @@
-import{ct as e,i as t,ut as n}from"./index-DmQteuzN.js";import{l as r}from"./data-ZLa5aQ0M.js";var i=n(e(),1);function a(){let e=r().data?.visitas;return(0,i.useEffect)(()=>{e&&t({porteria:e.filter(e=>!e.ultimoIngreso).length})},[e]),null}export{a as default};
