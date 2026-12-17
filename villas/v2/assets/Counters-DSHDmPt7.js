@@ -1,1 +1,0 @@
-import{B as e,R as t,o as n}from"./index-DWSSy902.js";import{l as r}from"./data-DB2K0r4T.js";var i=e(t(),1);function a(){let e=r().data?.visitas;return(0,i.useEffect)(()=>{e&&n({porteria:e.filter(e=>!e.ultimoIngreso).length})},[e]),null}export{a as default};
