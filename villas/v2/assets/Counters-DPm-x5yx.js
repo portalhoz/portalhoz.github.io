@@ -1,1 +1,0 @@
-import{gt as e,u as t,yt as n}from"./index-YfmqNtBs.js";import{r}from"./data-BS1q7zAs.js";var i=n(e(),1);function a(){let e=r().data?.pendientes;return(0,i.useEffect)(()=>{e&&t({pqr:e.pqr,reservas:e.reservas})},[e]),null}export{a as default};
