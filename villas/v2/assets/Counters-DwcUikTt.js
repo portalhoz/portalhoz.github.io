@@ -1,1 +1,0 @@
-import{B as e,R as t,o as n}from"./index-BgqX_XEU.js";import{n as r}from"./data-6BezUmUm.js";var i=e(t(),1);function a(){let e=r().data?.pendientes;return(0,i.useEffect)(()=>{e&&n({pqr:e.pqr,reservas:e.reservas})},[e]),null}export{a as default};
