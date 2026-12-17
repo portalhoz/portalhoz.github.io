@@ -1,0 +1,1 @@
+import{B as e,R as t,o as n}from"./index-DIBLSEc1.js";import{n as r}from"./data-BgK7_y5-.js";var i=e(t(),1);function a(){let e=r().data?.pendientes;return(0,i.useEffect)(()=>{e&&n({pqr:e.pqr,reservas:e.reservas})},[e]),null}export{a as default};
