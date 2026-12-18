@@ -85,7 +85,7 @@
     <button type="button" id="instalarNo" aria-label="Cerrar">✕</button>
   </div>
 
-  <iframe id="portal" title="Pruebas Villas" allow="clipboard-write; web-share; camera" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <iframe id="portal" title="Pruebas Villas" allow="clipboard-write; web-share; camera; publickey-credentials-get; publickey-credentials-create" referrerpolicy="no-referrer-when-downgrade"></iframe>
 
 <script>
   // ===== Lo único que cambia por conjunto =====
@@ -96,7 +96,7 @@
     url: 'https://script.google.com/macros/s/AKfycbzcVrQEfV4UtXRR4hFeXr-0HqQ5knm_n3niwWwDHyZ8dFxwJTxergp6_rWPB0mVNvOc/exec',
     // Página del portal servida desde esta carpeta (app.html, armada con herramientas/pagina-estatica.js), fuera del marco
     // de Google: el celular guarda la contraseña y los permisos funcionan. Vacío = el portal de Google, como antes.
-    pagina: 'app.html'
+    pagina: 'v2/'
   };
 
   const $ = id => document.getElementById(id);
@@ -134,6 +134,7 @@
     setTimeout(quitarBienvenida, 20000);   // por si el navegador no avisa que terminó
     // El QR de «Recibe tu contraseña» abre la app con ?activar=1: se le pasa al portal (solo ese parámetro)
     const qs = new URLSearchParams(location.search), ver = String(qs.get('verificar') || '').replace(/[^0-9A-Fa-f]/g, '').slice(0, 12);
+    if (PORTAL.pagina) pasarEspejo();
     f.src = (PORTAL.pagina || PORTAL.url) + (qs.get('activar') ? '?activar=1' : ver.length === 12 ? '?verificar=' + ver : '');
   }
   window.addEventListener('online', () => { if (!$('sinConexion').hidden) location.reload(); });
@@ -194,6 +195,13 @@
       return false;
     };
     return buscar(raiz, 0);
+  }
+  // La página servida desde esta carpeta (app.html o la 2.0 en v2/) guarda la sesión con sus propias claves
+  // ('ph:<carpeta>:'). Quien venía del portal de Google la tiene aquí en el espejo: se copia una vez (sin pisar nada),
+  // así al pasar a la página nueva sigue adentro, con su tema y su letra.
+  function pasarEspejo() {
+    const propio = 'ph:' + (location.pathname.split('/')[1] || 'raiz') + ':';
+    CLAVES_ESPEJO.forEach(k => { const v = leer(PREFIJO + k); if (v !== null && leer(propio + k) === null) guardar(propio + k, v); });
   }
   window.addEventListener('message', e => {
     const d = e.data;
