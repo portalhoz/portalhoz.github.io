@@ -1,0 +1,33 @@
+{
+  "name": "Conjunto Residencial Cerrado Villas del Portal 3 · PortalHoz",
+  "short_name": "VDP3",
+  "description": "Portal del conjunto: reservas, portería, PQR y comunicados.",
+  "id": "/villasdelportal3/v2/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#047857",
+  "lang": "es-CO",
+  "icons": [
+    {
+      "src": "../../assets/portalhoz-icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../../assets/portalhoz-icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../../assets/portalhoz-icono-adaptable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
