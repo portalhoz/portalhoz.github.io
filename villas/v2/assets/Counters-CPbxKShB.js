@@ -1,1 +1,0 @@
-import{u as e,wt as t,xt as n}from"./index-DbTB4AZx.js";import{l as r}from"./data-CULs-uWc.js";var i=t(n(),1);function a(){let t=r().data?.visitas;return(0,i.useEffect)(()=>{t&&e({porteria:t.filter(e=>!e.ultimoIngreso).length})},[t]),null}export{a as default};
