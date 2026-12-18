@@ -1,1 +1,0 @@
-import{Dt as e,u as t,wt as n}from"./index-BYb1JIKY.js";import{r}from"./data-CaI_Rres.js";var i=e(n(),1);function a(){let e=r().data?.pendientes;return(0,i.useEffect)(()=>{e&&t({pqr:e.pqr,reservas:e.reservas})},[e]),null}export{a as default};
