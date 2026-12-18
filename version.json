@@ -1,6 +1,6 @@
 {
-  "version": "1.24.0",
-  "fecha": "2026-12-15",
-  "notas": "El libro auxiliar del banco en el portal: cada propietario ve sus últimos pagos y la administración, el contador y el consejo ven en qué se gasta la plata del conjunto. Y los residentes pueden mantener la sesión iniciada en su celular.",
-  "url": "https://portalhoz.github.io/novedades.html#v1-24-0"
+  "version": "1.25.0",
+  "fecha": "2026-12-18",
+  "notas": "Llega PortalHoz 2.0: una página más rápida y clara en la misma app, entrar con la huella, PIN para los vigilantes y portería que sigue registrando sin señal.",
+  "url": "https://portalhoz.github.io/novedades.html#v1-25-0"
 }
