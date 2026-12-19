@@ -17,181 +17,254 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
   :root {
-    --verde: #047857; --verde-oscuro: #065f46; --verde-claro: #34d399; --verde-fondo: #ecfdf5; --menta: #d1fae5;
-    --tinta: #0f172a; --texto: #334155; --suave: #475569; --linea: #e2e8f0; --fondo: #ffffff; --gris: #f8fafc;
+    --verde: #047857; --verde-oscuro: #065f46; --verde-vivo: #10b981; --verde-claro: #34d399; --verde-fondo: #ecfdf5; --menta: #d1fae5;
+    --tinta: #0f172a; --tinta-2: #111c33; --texto: #334155; --suave: #475569; --linea: #e2e8f0; --fondo: #ffffff; --gris: #f6f8fb;
+    --sombra: 0 30px 60px -25px rgba(15,23,42,.35), 0 10px 20px -10px rgba(15,23,42,.15);
   }
   * { box-sizing: border-box; min-width: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body { margin: 0; background: var(--fondo); color: var(--texto); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6; overflow-x: clip; }
   a { color: var(--verde); } a:hover { color: var(--verde-oscuro); }
   a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--verde-claro); outline-offset: 2px; }
   img { max-width: 100%; }
   [hidden] { display: none !important; }
-  .contenedor { max-width: 1180px; margin: 0 auto; padding: 0 max(20px, 4vw); }
-  h1, h2, h3 { color: var(--tinta); line-height: 1.1; margin: 0 0 .5em; letter-spacing: -0.02em; }
-  h1 { font-size: clamp(2.3rem, 5.2vw, 3.7rem); font-weight: 800; }
-  h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; }
+  .contenedor { max-width: 1200px; margin: 0 auto; padding: 0 max(20px, 4vw); }
+  h1, h2, h3 { color: var(--tinta); line-height: 1.08; margin: 0 0 .5em; letter-spacing: -0.025em; }
+  h1 { font-size: clamp(2.4rem, 5.4vw, 4rem); font-weight: 800; }
+  h2 { font-size: clamp(1.85rem, 3.6vw, 2.7rem); font-weight: 800; }
   h3 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
   p { margin: 0 0 1em; }
   .saltar { position: absolute; left: -999px; top: 8px; background: var(--tinta); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 30; }
   .saltar:focus { left: 8px; }
-  section { padding: clamp(56px, 8vw, 96px) 0; }
+  section { padding: clamp(64px, 9vw, 112px) 0; }
   .intro { max-width: 44em; color: var(--suave); font-size: 1.1rem; }
-  .gris { background: var(--gris); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+  .gris { background: var(--gris); }
+  .icono { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
   /* Botones */
-  .boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 12px 24px; border-radius: 12px; font-weight: 800; text-decoration: none; border: 2px solid transparent; font-size: 1rem; }
-  .boton.principal { background: var(--verde); color: #fff; } .boton.principal:hover { background: var(--verde-oscuro); color: #fff; }
+  .boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 12px 26px; border-radius: 14px; font-weight: 800; text-decoration: none; border: 2px solid transparent; font-size: 1rem; transition: transform .15s, background-color .15s, box-shadow .15s; }
+  .boton:hover { transform: translateY(-1px); }
+  .boton.principal { background: var(--verde); color: #fff; box-shadow: 0 10px 24px -10px rgba(4,120,87,.7); } .boton.principal:hover { background: var(--verde-oscuro); color: #fff; }
   .boton.claro { background: #fff; color: var(--tinta); } .boton.claro:hover { background: var(--menta); color: var(--tinta); }
-  .boton.borde { border-color: rgba(255,255,255,.4); color: #fff; } .boton.borde:hover { background: rgba(255,255,255,.08); color: #fff; }
-  .boton.chico { min-height: 42px; padding: 8px 16px; font-size: .95rem; }
+  .boton.borde { border-color: rgba(255,255,255,.35); color: #fff; } .boton.borde:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .boton.chico { min-height: 44px; padding: 8px 18px; font-size: .95rem; border-radius: 12px; }
+  @media (prefers-reduced-motion: reduce) { .boton { transition: none; } .boton:hover { transform: none; } }
 
   /* Encabezado */
-  header.barra { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); }
-  .barra .contenedor { display: flex; align-items: center; gap: 16px; min-height: 68px; }
+  header.barra { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.9); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--linea); }
+  .barra .contenedor { display: flex; align-items: center; gap: 16px; min-height: 70px; }
   .barra img { height: 36px; width: auto; display: block; }
   .barra nav { display: flex; gap: 2px; margin-left: auto; }
-  .barra nav a { color: var(--texto); text-decoration: none; font-weight: 600; font-size: .95rem; padding: 10px 12px; border-radius: 8px; white-space: nowrap; }
+  .barra nav a { color: var(--texto); text-decoration: none; font-weight: 600; font-size: .95rem; padding: 10px 12px; border-radius: 10px; white-space: nowrap; }
   .barra nav a:hover { background: var(--gris); color: var(--tinta); }
 
+  /* Marcos de dispositivo */
+  .navegador { background: #1e293b; border-radius: 16px; padding: 30px 6px 6px; position: relative; box-shadow: var(--sombra); }
+  .navegador::before { content: ""; position: absolute; top: 11px; left: 14px; width: 9px; height: 9px; border-radius: 50%; background: #f87171; box-shadow: 15px 0 #fbbf24, 30px 0 #34d399; }
+  .navegador img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; border-radius: 10px; }
+  .navegador.claro { background: #e2e8f0; }
+  .celular { background: #0b1220; border-radius: 38px; padding: 9px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.55), inset 0 0 0 2px #334155; position: relative; }
+  .celular img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 19; object-fit: cover; object-position: top; border-radius: 30px; }
+
   /* Portada */
-  .portada { background: var(--tinta); color: #cbd5e1; padding: clamp(48px, 7vw, 88px) 0 0; overflow: hidden; }
-  .portada .contenedor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 56px); align-items: end; }
+  .portada { position: relative; background: var(--tinta); color: #cbd5e1; padding: clamp(56px, 8vw, 104px) 0 clamp(64px, 8vw, 110px); overflow: hidden; isolation: isolate; }
+  .portada::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 60% 70% at 80% 35%, rgba(16,185,129,.28), transparent 70%), radial-gradient(ellipse 45% 50% at 5% 100%, rgba(52,211,153,.12), transparent 70%); }
+  .portada::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size: 26px 26px; mask-image: linear-gradient(to bottom, #000, transparent 85%); -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%); }
+  .portada .contenedor { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
   .portada h1 { color: #fff; }
-  .portada h1 span { color: var(--verde-claro); }
-  .sello { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 700; color: var(--menta); background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.3); padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
-  .sello::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--verde-claro); }
+  .portada h1 span { background: linear-gradient(90deg, #34d399, #6ee7b7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sello { display: inline-flex; align-items: center; gap: 8px; font-size: .88rem; font-weight: 700; color: var(--menta); background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.3); padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
+  .sello::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--verde-claro); box-shadow: 0 0 0 4px rgba(52,211,153,.2); }
   .bajada { font-size: clamp(1.08rem, 1.4vw, 1.22rem); max-width: 32em; color: #cbd5e1; }
-  .acciones { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 32px; }
-  .confianza { list-style: none; padding: 0; margin: 0 0 clamp(40px, 6vw, 80px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; font-size: .95rem; }
+  .acciones { display: flex; gap: 12px; flex-wrap: wrap; margin: 30px 0 34px; }
+  .confianza { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; font-size: .95rem; }
   .confianza li { display: flex; gap: 10px; align-items: flex-start; color: #e2e8f0; }
-  .confianza svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--verde-claro); }
-  .escena { position: relative; align-self: end; }
-  .pc { background: #fff; border-radius: 14px 14px 0 0; padding: 10px 10px 0; box-shadow: 0 -10px 60px rgba(4,120,87,.35); }
-  .pc .puntos { display: flex; gap: 6px; padding: 2px 4px 9px; }
-  .pc .puntos i { width: 10px; height: 10px; border-radius: 50%; background: #e2e8f0; display: block; }
-  .pc img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 0.92; object-fit: cover; object-position: left top; border-radius: 6px 6px 0 0; }
-  .tel { position: absolute; left: -8%; bottom: 0; width: 38%; max-width: 250px; background: #0b1220; border-radius: 30px 30px 0 0; padding: 9px 9px 0; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
-  .tel img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1.75; object-fit: cover; object-position: top; border-radius: 22px 22px 0 0; }
+  .confianza .icono { width: 20px; height: 20px; margin-top: 2px; color: var(--verde-claro); stroke-width: 2.5; }
+  .escena { position: relative; padding: 0 0 10% 16%; margin-right: -4vw; }
+  .escena .celular { position: absolute; left: 0; bottom: 0; width: 31%; max-width: 250px; }
+  .escena .etiqueta { position: absolute; right: -8px; bottom: 2%; background: #fff; color: var(--tinta); border-radius: 14px; padding: 10px 14px; font-size: .85rem; font-weight: 700; display: flex; align-items: center; gap: 10px; box-shadow: var(--sombra); }
+  .escena .etiqueta i { width: 34px; height: 34px; border-radius: 10px; background: var(--menta); color: var(--verde); display: grid; place-items: center; }
+  .escena .etiqueta small { display: block; font-weight: 500; color: var(--suave); font-size: .78rem; }
+
+  /* Franja 2.0 */
+  .franja { padding: 0; background: var(--fondo); }
+  .franja .contenedor { position: relative; margin-top: -44px; }
+  .novedades { background: #fff; border: 1px solid var(--linea); border-radius: 22px; box-shadow: var(--sombra); padding: 22px clamp(18px, 3vw, 30px); display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr)); gap: 18px 26px; align-items: center; }
+  .novedades > b { color: var(--tinta); font-size: 1rem; line-height: 1.25; }
+  .novedades > b span { display: block; color: var(--verde); font-size: .82rem; }
+  .novedad { display: flex; gap: 12px; align-items: center; font-size: .92rem; line-height: 1.35; color: var(--suave); }
+  .novedad strong { display: block; color: var(--tinta); font-size: .95rem; }
+  .novedad i { width: 42px; height: 42px; flex: none; border-radius: 12px; background: var(--verde-fondo); color: var(--verde); display: grid; place-items: center; }
 
   /* Antes y ahora */
-  .cambios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
-  .cambio { border: 1px solid var(--linea); border-radius: 18px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
-  .cambio .antes { padding: 18px 20px 14px; color: var(--suave); font-size: .97rem; background: var(--gris); border-bottom: 1px dashed #cbd5e1; }
-  .cambio .antes b { display: block; font-size: .8rem; color: #64748b; margin-bottom: 2px; }
-  .cambio .ahora { padding: 16px 20px 20px; }
-  .cambio .ahora b { display: block; font-size: .8rem; color: var(--verde); margin-bottom: 2px; }
-  .cambio h3 { margin: 0 0 4px; }
-  .cambio .ahora p { margin: 0; font-size: .97rem; color: var(--suave); }
+  .cambios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+  .cambio { border: 1px solid var(--linea); border-radius: 20px; background: #fff; padding: 24px; display: flex; flex-direction: column; gap: 14px; transition: box-shadow .2s, transform .2s; }
+  .cambio:hover { box-shadow: var(--sombra); transform: translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) { .cambio { transition: none; } .cambio:hover { transform: none; } }
+  .cambio > i { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--verde-vivo), var(--verde)); color: #fff; display: grid; place-items: center; box-shadow: 0 10px 20px -10px rgba(4,120,87,.8); }
+  .cambio .antes { color: #64748b; font-size: .93rem; text-decoration: line-through; text-decoration-color: rgba(100,116,139,.5); margin: 0; }
+  .cambio h3 { margin: 0 0 4px; font-size: 1.2rem; }
+  .cambio p { margin: 0; font-size: .97rem; color: var(--suave); }
 
   /* Roles con pestañas */
-  .pestanas { display: flex; gap: 6px; flex-wrap: wrap; margin: 32px 0 28px; }
-  .pestanas button { font: inherit; font-weight: 700; font-size: .98rem; border: 1px solid var(--linea); background: #fff; color: var(--texto); border-radius: 999px; padding: 10px 18px; cursor: pointer; min-height: 46px; }
-  .pestanas button:hover { border-color: var(--verde); color: var(--verde); }
-  .pestanas button[aria-selected="true"] { background: var(--verde); border-color: var(--verde); color: #fff; }
-  .rol { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-top: 48px; }
+  .pestanas { display: inline-flex; gap: 4px; flex-wrap: wrap; margin: 32px 0 36px; padding: 5px; background: #fff; border: 1px solid var(--linea); border-radius: 16px; }
+  .pestanas button { font: inherit; font-weight: 700; font-size: .98rem; border: 0; background: transparent; color: var(--texto); border-radius: 12px; padding: 10px 18px; cursor: pointer; min-height: 46px; }
+  .pestanas button:hover { color: var(--verde); background: var(--verde-fondo); }
+  .pestanas button[aria-selected="true"] { background: var(--verde); color: #fff; box-shadow: 0 8px 18px -10px rgba(4,120,87,.9); }
+  .rol { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: clamp(28px, 4vw, 60px); align-items: center; margin-top: 56px; }
   .js .rol { margin-top: 0; }
-  .rol h3 { font-size: 1.6rem; margin-bottom: 8px; }
+  .rol h3 { font-size: 1.7rem; margin-bottom: 8px; }
   .rol > div > p { color: var(--suave); }
-  .lista { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+  .lista { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 11px; }
   .lista li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; }
   .lista li::before { content: ""; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; background: var(--menta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23047857' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center / 14px no-repeat; }
   .lista strong { color: var(--tinta); }
   .vista { margin: 0; }
-  .vista img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--linea); box-shadow: 0 18px 40px -18px rgba(15,23,42,.35); background: #fff; }
-  .vista.dos { display: flex; gap: 16px; justify-content: center; align-items: flex-start; }
-  .vista.dos img { width: min(46%, 260px); height: auto; aspect-ratio: 1 / 1.75; object-fit: cover; object-position: top; border-radius: 26px; border: 8px solid var(--tinta); }
-  .vista.dos img + img { margin-top: 40px; }
+  .vista.dos { display: flex; gap: 22px; justify-content: center; align-items: flex-start; }
+  .vista.dos .celular { width: min(46%, 270px); }
+  .vista.dos .celular + .celular { margin-top: 48px; }
 
-  /* Nuevo: directorio de negocios */
-  .nuevo { background: var(--tinta); color: #cbd5e1; }
+  /* Directorio de negocios */
+  .nuevo { position: relative; background: var(--tinta); color: #cbd5e1; overflow: hidden; isolation: isolate; }
+  .nuevo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 55% 70% at 85% 50%, rgba(16,185,129,.22), transparent 70%); }
   .nuevo h2 { color: #fff; }
-  .nuevo-rejilla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+  .nuevo-rejilla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
   .nuevo .lista li::before { background-color: rgba(52,211,153,.18); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E"); }
   .nuevo .lista strong { color: #fff; }
-  .nuevo-fotos { position: relative; padding: 0 0 12% 10%; }
-  .nuevo-fotos .nuevo-pc { border: 0; box-shadow: 0 -10px 60px rgba(4,120,87,.35); }
-  .nuevo-fotos .nuevo-tel { position: absolute; left: 0; bottom: 0; width: 34%; height: auto; aspect-ratio: 1 / 1.75; object-fit: cover; object-position: top; border-radius: 24px; border: 8px solid #0b1220; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+  .nuevo-fotos { position: relative; padding: 0 0 10% 16%; }
+  .nuevo-fotos .celular { position: absolute; left: 0; bottom: 0; width: 32%; max-width: 230px; }
 
   /* Colombia y datos */
-  .dos-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 36px; }
-  .bloque { border-radius: 20px; padding: clamp(24px, 3vw, 36px); }
-  .bloque.verde { background: var(--verde-fondo); }
-  .bloque.oscuro { background: var(--tinta); color: #cbd5e1; }
+  .dos-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+  .bloque { border-radius: 24px; padding: clamp(26px, 3.4vw, 40px); }
+  .bloque > i { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 18px; }
+  .bloque.verde { background: var(--verde-fondo); border: 1px solid var(--menta); }
+  .bloque.verde > i { background: #fff; color: var(--verde); }
+  .bloque.oscuro { background: linear-gradient(160deg, #13213d, var(--tinta)); color: #cbd5e1; }
+  .bloque.oscuro > i { background: rgba(52,211,153,.15); color: var(--verde-claro); }
   .bloque.oscuro h3 { color: #fff; }
-  .bloque h3 { font-size: 1.4rem; }
+  .bloque h3 { font-size: 1.45rem; }
   .bloque.verde .lista li::before { background-color: #fff; }
   .bloque.oscuro .lista li::before { background-color: rgba(52,211,153,.18); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E"); }
   .bloque.oscuro .lista strong { color: #fff; }
 
   /* Pasos */
-  ol.pasos { counter-reset: paso; list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-  ol.pasos li { counter-increment: paso; background: #fff; border: 1px solid var(--linea); border-radius: 18px; padding: 22px; }
-  ol.pasos li::before { content: counter(paso); width: 42px; height: 42px; border-radius: 50%; background: var(--verde); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; font-size: 1.1rem; }
+  ol.pasos { counter-reset: paso; list-style: none; padding: 0; margin: 44px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; position: relative; }
+  ol.pasos::before { content: ""; position: absolute; top: 25px; left: 12%; right: 12%; border-top: 2px dashed #a7f3d0; }
+  ol.pasos li { counter-increment: paso; text-align: center; position: relative; }
+  ol.pasos li::before { content: counter(paso); width: 52px; height: 52px; border-radius: 50%; background: var(--verde); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 1.2rem; box-shadow: 0 0 0 8px var(--gris), 0 12px 20px -8px rgba(4,120,87,.7); }
   ol.pasos h3 { margin-bottom: 6px; }
-  ol.pasos p { margin: 0; color: var(--suave); font-size: .97rem; }
+  ol.pasos p { margin: 0 auto; color: var(--suave); font-size: .97rem; max-width: 16em; }
 
   /* Planes */
-  .planes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 36px; align-items: stretch; }
-  .plan { background: #fff; border: 1px solid var(--linea); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; }
-  .plan.destacado { border: 2px solid var(--verde); }
+  .planes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 44px; align-items: stretch; }
+  .plan { position: relative; background: #fff; border: 1px solid var(--linea); border-radius: 24px; padding: 30px; display: flex; flex-direction: column; }
+  .plan.destacado { border: 0; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, var(--verde-claro), var(--verde)) border-box; border: 2px solid transparent; box-shadow: var(--sombra); }
+  .plan .cinta { position: absolute; top: -13px; left: 30px; background: var(--verde); color: #fff; font-size: .8rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
   .plan .tipo { font-weight: 800; color: var(--verde); font-size: 1rem; }
-  .plan .precio { font-size: 2rem; font-weight: 800; color: var(--tinta); margin: 2px 0 4px; letter-spacing: -0.02em; }
-  .plan .para { color: var(--suave); font-size: .95rem; margin-bottom: 14px; }
+  .plan .precio { font-size: 2.2rem; font-weight: 800; color: var(--tinta); margin: 2px 0 4px; letter-spacing: -0.03em; }
+  .plan .para { color: var(--suave); font-size: .95rem; margin-bottom: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--linea); }
   .plan .lista { margin-top: 4px; font-size: .97rem; }
   .plan .nota { font-size: .9rem; color: var(--suave); margin-top: auto; padding-top: 18px; }
   .plan .boton { margin-top: auto; }
-  .plan .lista + .boton { margin-top: 22px; }
-  .pronto { margin-top: 22px; padding: 16px 20px; border-radius: 14px; border: 1px dashed #94a3b8; color: var(--suave); }
+  .plan .lista + .boton { margin-top: 24px; }
+  .pronto { margin-top: 24px; padding: 16px 20px; border-radius: 16px; background: var(--gris); border: 1px dashed #94a3b8; color: var(--suave); display: flex; gap: 12px; align-items: center; }
+  .pronto .icono { color: var(--verde); }
 
   /* Historia */
-  .historia { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 40px; align-items: center; }
-  .cita { font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 600; color: var(--tinta); line-height: 1.5; border-left: 4px solid var(--verde); padding: 4px 0 4px 24px; margin: 0; }
-  .cita footer { font-size: .95rem; font-weight: 400; color: var(--suave); margin-top: 14px; }
+  .historia { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); gap: 48px; align-items: center; }
+  .cita { margin: 0; background: #fff; border: 1px solid var(--linea); border-radius: 24px; padding: clamp(26px, 3.5vw, 40px); position: relative; }
+  .cita::before { content: "“"; position: absolute; top: -18px; left: 26px; font-size: 5rem; line-height: 1; color: var(--verde-claro); font-weight: 800; }
+  .cita blockquote { margin: 0; font-size: clamp(1.1rem, 1.7vw, 1.3rem); font-weight: 600; color: var(--tinta); line-height: 1.55; }
+  .cita footer { display: flex; align-items: center; gap: 12px; font-size: .95rem; color: var(--suave); margin-top: 20px; }
+  .cita footer b { display: block; color: var(--tinta); }
+  .cita .inicial { width: 46px; height: 46px; border-radius: 50%; background: var(--verde); color: #fff; font-weight: 800; display: grid; place-items: center; flex: none; }
 
   /* Preguntas */
-  .preguntas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin-top: 32px; align-items: start; }
-  details { background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 0 20px; }
-  summary { cursor: pointer; font-weight: 700; color: var(--tinta); padding: 16px 28px 16px 0; list-style: none; position: relative; }
+  .preguntas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin-top: 36px; align-items: start; }
+  details { background: #fff; border: 1px solid var(--linea); border-radius: 16px; padding: 0 20px; transition: border-color .15s; }
+  details[open] { border-color: #a7f3d0; box-shadow: 0 10px 24px -18px rgba(4,120,87,.6); }
+  summary { cursor: pointer; font-weight: 700; color: var(--tinta); padding: 18px 40px 18px 0; list-style: none; position: relative; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; position: absolute; right: 0; top: 12px; font-size: 1.4rem; color: var(--verde); font-weight: 400; }
+  summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; background: var(--verde-fondo); color: var(--verde); display: grid; place-items: center; font-size: 1.2rem; font-weight: 600; line-height: 1; }
   details[open] summary::after { content: "–"; }
-  details p { color: var(--suave); margin: 0 0 16px; }
+  details p { color: var(--suave); margin: 0 0 18px; }
 
   /* Contacto */
-  .contacto { background: var(--verde); color: #ecfdf5; border-radius: 24px; padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+  .contacto { position: relative; overflow: hidden; isolation: isolate; background: linear-gradient(135deg, #059669, var(--verde-oscuro)); color: #ecfdf5; border-radius: 28px; padding: clamp(30px, 5vw, 60px); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .contacto::before { content: ""; position: absolute; z-index: -1; width: 420px; height: 420px; right: -120px; top: -160px; border-radius: 50%; background: rgba(255,255,255,.08); }
   .contacto h2 { color: #fff; }
   .contacto ul { margin: 0; padding-left: 1.1em; }
-  .contacto .caja { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); border-radius: 18px; padding: 24px; }
+  .contacto .caja { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: 20px; padding: 26px; backdrop-filter: blur(4px); }
   .contacto .correo { display: block; color: #fff; font-weight: 800; font-size: clamp(1.05rem, 2vw, 1.25rem); overflow-wrap: anywhere; margin: 4px 0 16px; }
-  .demo { font-size: .88rem; color: var(--suave); margin-top: 22px; }
-  footer.pie { padding: 32px 0 48px; color: var(--suave); font-size: .92rem; }
-  footer.pie .contenedor { display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap; align-items: center; }
-  footer.pie img { height: 30px; width: auto; display: block; }
+  .demo { font-size: .88rem; color: var(--suave); margin-top: 26px; }
 
-  @media (max-width: 980px) {
+  /* Pie */
+  footer.pie { background: var(--tinta); color: #94a3b8; padding: 48px 0 40px; font-size: .92rem; margin-top: clamp(64px, 9vw, 112px); }
+  footer.pie .contenedor { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 28px; }
+  footer.pie img { height: 34px; width: auto; display: block; margin-bottom: 12px; }
+  footer.pie h4 { color: #fff; margin: 4px 0 10px; font-size: .95rem; }
+  footer.pie ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  footer.pie a { color: #cbd5e1; text-decoration: none; overflow-wrap: anywhere; } footer.pie a:hover { color: var(--verde-claro); }
+  footer.pie .derechos { grid-column: 1 / -1; border-top: 1px solid #1e293b; padding-top: 20px; margin: 8px 0 0; }
+
+  @media (max-width: 1020px) {
+    .novedades { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .novedades > b { grid-column: 1 / -1; }
     .cambios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    ol.pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .planes { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+    ol.pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+    ol.pasos::before { display: none; }
+    .planes { grid-template-columns: minmax(0, 1fr); max-width: 580px; }
   }
   @media (max-width: 860px) {
     .portada .contenedor, .rol, .historia, .contacto, .dos-col, .preguntas, .nuevo-rejilla { grid-template-columns: minmax(0, 1fr); }
-    .escena { margin-left: 8%; }
     .barra nav a.ocultable { display: none; }
+    footer.pie .contenedor { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    footer.pie .contenedor > div:first-child { grid-column: 1 / -1; }
   }
   @media (max-width: 600px) {
-    .cambios, ol.pasos, .confianza { grid-template-columns: minmax(0, 1fr); }
+    body { font-size: 16px; }
+    .cambios, .confianza, .novedades { grid-template-columns: minmax(0, 1fr); }
+    ol.pasos { grid-template-columns: minmax(0, 1fr); }
     .barra nav { display: none; }
     .barra .boton { margin-left: auto; }
-    .tel { width: 40%; left: -9%; }
+    .escena { padding-left: 18%; margin-right: 0; }
+    .escena .celular { width: 36%; border-radius: 26px; padding: 6px; }
+    .escena .celular img { border-radius: 21px; }
+    .escena .etiqueta { display: none; }
+    .navegador { padding-top: 22px; border-radius: 12px; }
+    .navegador::before { top: 8px; left: 10px; width: 7px; height: 7px; box-shadow: 11px 0 #fbbf24, 22px 0 #34d399; }
+    .pestanas { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .pestanas button { flex: none; white-space: nowrap; padding: 10px 14px; }
+    .vista.dos { gap: 14px; }
+    .vista.dos .celular { border-radius: 28px; padding: 7px; }
+    .vista.dos .celular img { border-radius: 22px; }
+    .nuevo-fotos .celular { width: 36%; border-radius: 26px; padding: 6px; }
+    .franja .contenedor { margin-top: -32px; }
   }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-paquete" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></symbol>
+  <symbol id="i-pase" viewBox="0 0 24 24"><path d="M4 7a2 2 0 012-2h12a2 2 0 012 2v2a3 3 0 000 6v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2a3 3 0 000-6z"/><path d="M14 5v2M14 11v2M14 17v2"/></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></symbol>
+  <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M8 11h8M8 14.5h5"/></symbol>
+  <symbol id="i-cuenta" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></symbol>
+  <symbol id="i-votos" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0112 0"/><path d="M16 5a3 3 0 010 6M21 20a6 6 0 00-4-5.6"/></symbol>
+  <symbol id="i-rayo" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+  <symbol id="i-huella" viewBox="0 0 24 24"><path d="M6.5 7.5A7 7 0 0119 12v1.5"/><path d="M5 12a7 7 0 01.5-2.6"/><path d="M8.5 19.5A10 10 0 0010 13v-1a2 2 0 014 0v1.5"/><path d="M14 18a14 14 0 00.8-3"/><path d="M7 15.5a9 9 0 00.2-3.5 4.8 4.8 0 019.6 0v2"/><path d="M12 13a17 17 0 01-1.5 7"/></symbol>
+  <symbol id="i-candado" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/><circle cx="12" cy="15.5" r="1.3"/></symbol>
+  <symbol id="i-senal" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M8.5 16.5a5 5 0 016.4-.6"/><path d="M5 12.6a10 10 0 014.6-2.5M14.8 10.2A10 10 0 0119 12.6"/><path d="M2 8.8a15 15 0 014.3-2.6M11 5a15 15 0 0111 3.8"/><circle cx="12" cy="20" r=".6"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-nube" viewBox="0 0 24 24"><path d="M7 18a5 5 0 01-.6-9.96A6 6 0 0118 9a4.5 4.5 0 01-.5 9H7z"/><path d="M12 11v5M9.5 13.5L12 16l2.5-2.5"/></symbol>
+  <symbol id="i-campana" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0112 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 004 0"/></symbol>
+</svg>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
 <header class="barra">
@@ -212,7 +285,7 @@
   <section class="portada" id="inicio" aria-labelledby="titulo-portada">
     <div class="contenedor">
       <div>
-        <span class="sello">En uso en Cojunto Residencial Villas del Portal 3 · Soledad</span>
+        <span class="sello">En uso en el Conjunto Residencial Villas del Portal 3 · Soledad</span>
         <h1 id="titulo-portada">Tu propiedad horizontal, <span>en un solo portal.</span></h1>
         <p class="bajada">Portería, reservas, PQR, cartera y asambleas para conjuntos residenciales. Cada vecino lo tiene en su celular y la administración tiene todo en orden, por escrito y en un mismo lugar.</p>
         <div class="acciones">
@@ -220,15 +293,28 @@
           <a class="boton borde" href="#funciones">Ver lo que incluye</a>
         </div>
         <ul class="confianza">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Plan Básico gratis, hasta 60 inmuebles</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Los datos quedan en la cuenta del conjunto</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Sin descargar apps ni pagar servidores</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Pensado para la Ley 675 y la Ley 1581</li>
+          <li><svg class="icono"><use href="#i-check"/></svg>Plan Básico gratis, hasta 60 inmuebles</li>
+          <li><svg class="icono"><use href="#i-check"/></svg>Los datos quedan en la cuenta del conjunto</li>
+          <li><svg class="icono"><use href="#i-check"/></svg>Sin descargar apps ni pagar servidores</li>
+          <li><svg class="icono"><use href="#i-check"/></svg>Pensado para la Ley 675 y la Ley 1581</li>
         </ul>
       </div>
       <div class="escena" aria-hidden="true">
-        <div class="pc"><div class="puntos"><i></i><i></i><i></i></div><img src="assets/capturas/administracion-pqr.jpg" alt="" width="1920" height="1200"></div>
-        <div class="tel"><img src="assets/capturas/residente-inicio.jpg" alt="" width="780" height="1560"></div>
+        <div class="navegador"><img src="assets/capturas/v2/admin-hoy.jpg" alt="" width="2160" height="1350"></div>
+        <div class="celular"><img src="assets/capturas/v2/residente-inicio.jpg" alt="" width="780" height="1688"></div>
+        <div class="etiqueta"><i><svg class="icono"><use href="#i-paquete"/></svg></i><span>Tienes 2 pedidos en portería<small>Aviso al vecino, al instante</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="franja" aria-labelledby="titulo-novedades">
+    <div class="contenedor">
+      <div class="novedades">
+        <b id="titulo-novedades"><span>Nuevo</span>PortalHoz 2.0</b>
+        <div class="novedad"><i><svg class="icono"><use href="#i-rayo"/></svg></i><span><strong>Más rápida y clara</strong>En la misma app, sin reinstalar</span></div>
+        <div class="novedad"><i><svg class="icono"><use href="#i-huella"/></svg></i><span><strong>Entra con la huella</strong>O con Face ID en iPhone</span></div>
+        <div class="novedad"><i><svg class="icono"><use href="#i-candado"/></svg></i><span><strong>PIN para vigilantes</strong>Entran rápido en el equipo de portería</span></div>
+        <div class="novedad"><i><svg class="icono"><use href="#i-senal"/></svg></i><span><strong>Portería sin señal</strong>Sigue registrando y sube después</span></div>
       </div>
     </div>
   </section>
@@ -238,12 +324,12 @@
       <h2 id="titulo-resuelve">Lo que deja de pasar en tu conjunto</h2>
       <p class="intro">PortalHoz nació para resolver problemas de todos los días en un conjunto real. Estos son los que más se notan desde la primera semana.</p>
       <div class="cambios">
-        <article class="cambio"><div class="antes"><b>Antes</b>Paquetes en portería que nadie avisaba.</div><div class="ahora"><b>Con PortalHoz</b><h3>Aviso de cada pedido</h3><p>Portería lo registra y el vecino lo ve en su celular, con la hora en que lo recibió.</p></div></article>
-        <article class="cambio"><div class="antes"><b>Antes</b>Llamar al apartamento para confirmar cada visita.</div><div class="ahora"><b>Con PortalHoz</b><h3>Código de pase</h3><p>El vecino autoriza la visita y le manda un código por WhatsApp. El guarda lo escribe y listo.</p></div></article>
-        <article class="cambio"><div class="antes"><b>Antes</b>Reservas en un cuaderno y peleas por el salón.</div><div class="ahora"><b>Con PortalHoz</b><h3>Reservas claras</h3><p>Cancha, salón y piscina con horarios libres a la vista, aprobación, comprobante de pago y cierres por mantenimiento.</p></div></article>
-        <article class="cambio"><div class="antes"><b>Antes</b>Quejas que se perdían en el grupo de WhatsApp.</div><div class="ahora"><b>Con PortalHoz</b><h3>PQR con número</h3><p>Cada solicitud queda por escrito, con su fecha, su estado y la respuesta de la administración.</p></div></article>
-        <article class="cambio"><div class="antes"><b>Antes</b>«¿Cuánto debo?» por teléfono y paz y salvo en papel.</div><div class="ahora"><b>Con PortalHoz</b><h3>Mi cuenta</h3><p>Cada vecino ve qué debe mes a mes, sus intereses, su referencia de pago y descarga su paz y salvo.</p></div></article>
-        <article class="cambio"><div class="antes"><b>Antes</b>Asambleas eternas contando votos a mano.</div><div class="ahora"><b>Con PortalHoz</b><h3>Quórum en vivo</h3><p>Asistencia con QR, poderes, votos por coeficiente y acta con código para verificarla.</p></div></article>
+        <article class="cambio"><i><svg class="icono"><use href="#i-paquete"/></svg></i><p class="antes">Paquetes en portería que nadie avisaba.</p><div><h3>Aviso de cada pedido</h3><p>Portería lo registra y el vecino lo ve en su celular, con la hora en que lo recibió.</p></div></article>
+        <article class="cambio"><i><svg class="icono"><use href="#i-pase"/></svg></i><p class="antes">Llamar al apartamento para confirmar cada visita.</p><div><h3>Código de pase</h3><p>El vecino autoriza la visita y le manda un código por WhatsApp. El guarda lo escribe y listo.</p></div></article>
+        <article class="cambio"><i><svg class="icono"><use href="#i-calendario"/></svg></i><p class="antes">Reservas en un cuaderno y peleas por el salón.</p><div><h3>Reservas claras</h3><p>Cancha, salón y piscina con horarios libres a la vista, aprobación, comprobante de pago y cierres por mantenimiento.</p></div></article>
+        <article class="cambio"><i><svg class="icono"><use href="#i-mensaje"/></svg></i><p class="antes">Quejas que se perdían en el grupo de WhatsApp.</p><div><h3>PQR con número</h3><p>Cada solicitud queda por escrito, con su fecha, su estado y la respuesta de la administración.</p></div></article>
+        <article class="cambio"><i><svg class="icono"><use href="#i-cuenta"/></svg></i><p class="antes">«¿Cuánto debo?» por teléfono y paz y salvo en papel.</p><div><h3>Mi cuenta</h3><p>Cada vecino ve qué debe mes a mes, sus intereses, su referencia de pago y descarga su paz y salvo.</p></div></article>
+        <article class="cambio"><i><svg class="icono"><use href="#i-votos"/></svg></i><p class="antes">Asambleas eternas contando votos a mano.</p><div><h3>Quórum en vivo</h3><p>Asistencia con QR, poderes, votos por coeficiente y acta con código para verificarla.</p></div></article>
       </div>
     </div>
   </section>
@@ -262,7 +348,7 @@
       <div class="rol" id="rol-residentes" role="tabpanel" aria-labelledby="pt-residentes">
         <div>
           <h3>Residentes</h3>
-          <p>La app del conjunto con su ícono en el celular, en Android y iPhone.</p>
+          <p>La app del conjunto con su ícono en el celular, en Android y iPhone. Entran con la huella o Face ID.</p>
           <ul class="lista">
             <li><span><strong>Inicio con lo de hoy:</strong> pedidos, visitas, reservas, encuestas y comunicados.</span></li>
             <li><span><strong>Reservas</strong> de cancha, salón social y piscina, con avisos de cierres por mantenimiento.</span></li>
@@ -272,13 +358,16 @@
             <li><span><strong>PQR</strong> con seguimiento, <strong>Mi hogar</strong> (quién vive, mascotas, emergencias), vehículos, inquilino, mudanzas y obras.</span></li>
           </ul>
         </div>
-        <figure class="vista dos"><img src="assets/capturas/residente-cuenta.jpg" alt="Mi estado de cuenta en el celular: al día, descargar paz y salvo, cuota y referencia de pago" width="780" height="1560" loading="lazy"><img src="assets/capturas/residente-salon.jpg" alt="Reserva del salón social: jornadas libres del día escogido" width="780" height="1560" loading="lazy"></figure>
+        <figure class="vista dos">
+          <div class="celular"><img src="assets/capturas/v2/residente-cuenta.jpg" alt="Mi estado de cuenta en el celular: saldo al día, descargar paz y salvo, cuota mensual y referencia de pago" width="780" height="1688" loading="lazy"></div>
+          <div class="celular"><img src="assets/capturas/v2/residente-salon.jpg" alt="Reservas del salón social: pedir el salón por fecha y la solicitud aprobada y pagada" width="780" height="1688" loading="lazy"></div>
+        </figure>
       </div>
 
       <div class="rol" id="rol-porteria" role="tabpanel" aria-labelledby="pt-porteria">
         <div>
           <h3>Portería</h3>
-          <p>Todo lo que el guarda necesita, en el computador o la tableta de la portería.</p>
+          <p>Todo lo que el guarda necesita, en el computador o la tableta de la portería. Entra con su PIN y sigue trabajando aunque se caiga el internet.</p>
           <ul class="lista">
             <li><span><strong>Código de pase:</strong> lo escribe y ve a quién visitan, sin llamar al apartamento.</span></li>
             <li><span><strong>Visitas sin cita:</strong> se llama al apartamento y queda quién autorizó.</span></li>
@@ -287,7 +376,7 @@
             <li><span>Obras y mudanzas aprobadas, vehículos, restricciones y cierres de zonas de la semana.</span></li>
           </ul>
         </div>
-        <figure class="vista"><img src="assets/capturas/porteria-pase.png" alt="Portería: el guarda escribe el código del pase y aparecen el apartamento, la visitante, la placa y el botón Ingresó" width="1280" height="800" loading="lazy"></figure>
+        <figure class="vista navegador claro"><img src="assets/capturas/v2/porteria.jpg" alt="Portería: buscador por apartamento, nombre, placa o código del pase, botones de llegó alguien, un pedido o un vehículo, y las visitas autorizadas de hoy" width="2160" height="1350" loading="lazy"></figure>
       </div>
 
       <div class="rol" id="rol-administracion" role="tabpanel" aria-labelledby="pt-administracion">
@@ -295,14 +384,15 @@
           <h3>Administración</h3>
           <p>Menos llamadas, menos papel y todo con registro.</p>
           <ul class="lista">
+            <li><span><strong>Hoy:</strong> lo urgente y lo que está por revisar, en una sola pantalla.</span></li>
             <li><span><strong>Bandeja de PQR</strong> por importancia, con filtros y búsqueda por apartamento.</span></li>
-            <li><span><strong>Cartera con el reporte del programa contable</strong> tal cual: edades, intereses de mora, saldos a favor, acuerdos de pago y paz y salvo.</span></li>
-            <li><span><strong>Cuota</strong> por tipo de apartamento o por coeficiente, con su historial; traspasos de propietario.</span></li>
+            <li><span><strong>Cartera con el reporte del programa contable</strong> tal cual: edades con sus apartamentos, intereses de mora, saldos a favor, acuerdos de pago y paz y salvo.</span></li>
+            <li><span><strong>Cuota</strong> por tipo de apartamento o por coeficiente, con su historial; traspasos de propietario y censo de vehículos.</span></li>
             <li><span><strong>Zonas comunes:</strong> salón por jornadas con su cuenta de pago y cierres por mantenimiento que avisan a quien tenía reserva.</span></li>
             <li><span><strong>Mantenimiento</strong>, proveedores y pólizas con avisos, comunicados por torre e <strong>informe del mes en PDF</strong>.</span></li>
           </ul>
         </div>
-        <figure class="vista"><img src="assets/capturas/administracion-cartera-edades.jpg" alt="Resumen de cartera: corte, apartamentos al día, total por cobrar y cartera por edades con barras" width="1920" height="1200" loading="lazy"></figure>
+        <figure class="vista navegador claro"><img src="assets/capturas/v2/admin-cartera.jpg" alt="Resumen de cartera: total por cobrar, apartamentos al día, con saldo y en mora, cartera por edades con barras y los que más deben" width="2160" height="1350" loading="lazy"></figure>
       </div>
 
       <div class="rol" id="rol-asambleas" role="tabpanel" aria-labelledby="pt-asambleas">
@@ -317,7 +407,7 @@
             <li><span><strong>Acta</strong> con firmas y código para verificarla; consejo y peticiones con apoyos de los propietarios.</span></li>
           </ul>
         </div>
-        <figure class="vista"><img src="assets/capturas/asambleas-administracion.png" alt="Asamblea en curso: barra de quórum y una votación abierta con el conteo por opción" width="1280" height="800" loading="lazy"></figure>
+        <figure class="vista navegador claro"><img src="assets/capturas/v2/asamblea-mesa.jpg" alt="Asamblea en curso: barra de quórum con 60,37 % de los coeficientes, mesa de registro con código QR y lista de asistentes" width="2160" height="1350" loading="lazy"></figure>
       </div>
       <p class="demo">Capturas con datos de ejemplo de un conjunto ficticio.</p>
     </div>
@@ -326,7 +416,7 @@
   <section class="nuevo" id="negocios" aria-labelledby="titulo-negocios">
     <div class="contenedor nuevo-rejilla">
       <div>
-        <span class="sello">Nuevo</span>
+        <span class="sello">Directorio de negocios</span>
         <h2 id="titulo-negocios">Los negocios de los vecinos, a un toque</h2>
         <p class="bajada">En cada conjunto alguien vende almuerzos, hace tortas, arregla goteras o da clases. Con el directorio, los vecinos los encuentran sin salir del portal.</p>
         <ul class="lista">
@@ -338,8 +428,8 @@
         </ul>
       </div>
       <figure class="vista nuevo-fotos">
-        <img class="nuevo-pc" src="assets/capturas/administracion-negocios.jpg" alt="Directorio de negocios en la administración: un negocio pendiente con el botón Publicar y los ya publicados" width="1920" height="1200" loading="lazy">
-        <img class="nuevo-tel" src="assets/capturas/residente-negocios.jpg" alt="Directorio en el celular: buscador, categorías y negocios con horario, abierto o cerrado, y botones de WhatsApp y llamar" width="780" height="1560" loading="lazy">
+        <div class="navegador"><img src="assets/capturas/v2/admin-negocios.jpg" alt="Directorio de negocios en la administración: negocios publicados con su categoría, dónde están y contacto" width="2160" height="1350" loading="lazy"></div>
+        <div class="celular"><img src="assets/capturas/v2/residente-negocios.jpg" alt="Directorio en el celular: buscador, categorías y negocios con horario, abierto o cerrado, y botones de WhatsApp y llamar" width="780" height="1688" loading="lazy"></div>
       </figure>
     </div>
   </section>
@@ -349,6 +439,7 @@
       <h2 id="titulo-confianza">Hecho para conjuntos en Colombia</h2>
       <div class="dos-col">
         <div class="bloque verde">
+          <i><svg class="icono"><use href="#i-escudo"/></svg></i>
           <h3>Pensado con la ley en mente</h3>
           <ul class="lista">
             <li><span><strong>Ley 675:</strong> asambleas, coeficientes y restricciones según el reglamento; lo esencial nunca se le bloquea a un residente.</span></li>
@@ -357,6 +448,7 @@
           </ul>
         </div>
         <div class="bloque oscuro">
+          <i><svg class="icono"><use href="#i-nube"/></svg></i>
           <h3>Los datos son del conjunto</h3>
           <ul class="lista">
             <li><span><strong>En la cuenta de Google del conjunto,</strong> no en servidores de terceros. La información siempre es suya.</span></li>
@@ -400,6 +492,7 @@
           <p class="nota">Licencia gratis, sin fecha de vencimiento.</p>
         </article>
         <article class="plan destacado">
+          <span class="cinta">El más completo</span>
           <span class="tipo">Profesional</span>
           <p class="precio">Consúltanos</p>
           <p class="para">Para conjuntos más grandes o que lo quieren todo.</p>
@@ -426,7 +519,7 @@
           <p class="nota">Mensual por conjunto. Consúltanos.</p>
         </article>
       </div>
-      <p class="pronto"><strong>Próximamente:</strong> pagos en línea de la administración, multas y cuotas extraordinarias, con recibo.</p>
+      <p class="pronto"><svg class="icono"><use href="#i-campana"/></svg><span><strong>Próximamente:</strong> pagos en línea de la administración, multas y cuotas extraordinarias, con recibo.</span></p>
     </div>
   </section>
 
@@ -434,8 +527,8 @@
     <div class="contenedor historia">
       <h2 id="titulo-historia">Nació en un conjunto de verdad</h2>
       <figure class="cita">
-        <blockquote style="margin: 0">PortalHoz empezó en Villas del Portal 3, el conjunto donde vivo, para resolver lo que vivíamos todos los días: paquetes que nadie avisaba, visitas que había que llamar a confirmar, reservas en un cuaderno y quejas que se perdían en el chat. Hoy lo pueden usar otros conjuntos.</blockquote>
-        <footer>— Elvis Pareja De La Hoz, creador de PortalHoz</footer>
+        <blockquote>PortalHoz empezó en Villas del Portal 3, el conjunto donde vivo, para resolver lo que vivíamos todos los días: paquetes que nadie avisaba, visitas que había que llamar a confirmar, reservas en un cuaderno y quejas que se perdían en el chat. Hoy lo pueden usar otros conjuntos.</blockquote>
+        <footer><span class="inicial" aria-hidden="true">EP</span><span><b>Elvis Pareja De La Hoz</b>Creador de PortalHoz</span></footer>
       </figure>
     </div>
   </section>
@@ -450,13 +543,13 @@
         <details><summary>¿De quién son los datos?</summary><p>Del conjunto. Quedan en una hoja de cálculo de su cuenta de Google, con respaldo diario en su Drive.</p></details>
         <details><summary>¿Podemos traer lo que ya tenemos en Excel?</summary><p>Sí. Los propietarios se cargan desde Excel y la cartera se sube con el reporte del programa contable tal como sale, con sus edades.</p></details>
         <details><summary>¿Cómo pagan los vecinos?</summary><p>El portal muestra la cuota, la referencia de pago y el botón con el enlace de pago del banco del conjunto. El salón puede tener su propia cuenta. Los pagos integrados vienen pronto.</p></details>
-        <details><summary>¿Qué pasa si un vecino olvida la contraseña?</summary><p>La pide desde el ingreso y la administración le entrega una temporal nueva en segundos.</p></details>
+        <details><summary>¿Qué pasa si un vecino olvida la contraseña?</summary><p>La pide desde el ingreso y la administración le entrega una temporal nueva en segundos. Si ya activó la huella, ni la necesita.</p></details>
         <details><summary>¿Lo podemos ver antes?</summary><p>Sí. Escríbenos y te mostramos el portal funcionando con un conjunto de ejemplo, en una llamada o en persona en Barranquilla.</p></details>
       </div>
     </div>
   </section>
 
-  <section id="contacto" aria-labelledby="titulo-contacto" style="padding-top: 0">
+  <section id="contacto" aria-labelledby="titulo-contacto" style="padding: 0">
     <div class="contenedor">
       <div class="contacto">
         <div>
@@ -481,8 +574,27 @@
 
 <footer class="pie">
   <div class="contenedor">
-    <img src="assets/portalhoz-logo.svg" alt="PortalHoz" width="125" height="30">
-    <p style="margin: 0">© 2026 Elvis Junior Pareja De La Hoz · <a href="novedades.html">Novedades</a> · <a href="licencia.html">Licencia de uso</a></p>
+    <div>
+      <img src="assets/portalhoz-logo-oscuro.svg" alt="PortalHoz" width="140" height="34">
+      <p style="margin: 0; max-width: 26em">Tu propiedad horizontal, en un solo portal. Hecho en Barranquilla para conjuntos de toda Colombia.</p>
+    </div>
+    <div>
+      <h4>El portal</h4>
+      <ul>
+        <li><a href="#funciones">Funciones</a></li>
+        <li><a href="#planes">Planes</a></li>
+        <li><a href="novedades.html">Novedades</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="mailto:portalhoz.soporte@gmail.com">portalhoz.soporte@gmail.com</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a href="licencia.html">Licencia de uso</a></li>
+      </ul>
+    </div>
+    <p class="derechos">© 2026 Elvis Junior Pareja De La Hoz</p>
   </div>
 </footer>
 
