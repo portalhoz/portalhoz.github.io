@@ -1,6 +1,6 @@
 {
-  "version": "1.25.0",
-  "fecha": "2026-12-18",
-  "notas": "Llega PortalHoz 2.0: una página más rápida y clara en la misma app, entrar con la huella, PIN para los vigilantes y portería que sigue registrando sin señal.",
-  "url": "https://portalhoz.github.io/novedades.html#v1-25-0"
+  "version": "1.26.1",
+  "fecha": "2026-12-21",
+  "notas": "Zonas propias (gimnasio, BBQ…) con aprobación y pago a elección del conjunto, también en el salón; la deuda dicha con precisión en Inicio y Mi cuenta; reservas que dicen por qué una hora no se puede, y el mismo celular ya no pregunta «¿cerrar la otra sesión?».",
+  "url": "https://portalhoz.github.io/novedades.html#v1-26-1"
 }
