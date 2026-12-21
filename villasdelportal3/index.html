@@ -96,7 +96,7 @@
     url: 'https://script.google.com/macros/s/AKfycbyTLqgqcPMxdetlJuNWBmhr2K_gi4o5GkeJfEx0UEjMiyk-Ssl-esVpSqhUftAByWNHZA/exec',
     // Página del portal servida desde esta carpeta (app.html, armada con herramientas/pagina-estatica.js), fuera del marco
     // de Google: el celular guarda la contraseña y los permisos funcionan. Vacío = el portal de Google, como antes.
-    pagina: 'v2/'
+    pagina: '../app/?c=villasdelportal3'
   };
 
   const $ = id => document.getElementById(id);
@@ -135,7 +135,9 @@
     // El QR de «Recibe tu contraseña» abre la app con ?activar=1: se le pasa al portal (solo ese parámetro)
     const qs = new URLSearchParams(location.search), ver = String(qs.get('verificar') || '').replace(/[^0-9A-Fa-f]/g, '').slice(0, 12);
     if (PORTAL.pagina) pasarEspejo();
-    f.src = (PORTAL.pagina || PORTAL.url) + (qs.get('activar') ? '?activar=1' : ver.length === 12 ? '?verificar=' + ver : '');
+    // La app compartida ya trae su conjunto en la dirección (../app/?c=villasdelportal3): los demás datos van con &
+    const destino = PORTAL.pagina || PORTAL.url, sep = destino.indexOf('?') === -1 ? '?' : '&';
+    f.src = destino + (qs.get('activar') ? sep + 'activar=1' : ver.length === 12 ? sep + 'verificar=' + ver : '');
   }
   window.addEventListener('online', () => { if (!$('sinConexion').hidden) location.reload(); });
 
