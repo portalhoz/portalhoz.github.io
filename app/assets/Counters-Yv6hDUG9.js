@@ -1,0 +1,1 @@
+import{At as e,Dt as t,u as n}from"./index-DiZEG4PM.js";import{r}from"./data-72GPLE8B.js";var i=e(t(),1);function a(){let e=r().data?.pendientes;return(0,i.useEffect)(()=>{e&&n({pqr:e.pqr,reservas:e.reservas})},[e]),null}export{a as default};
