@@ -1,0 +1,1 @@
+import{At as e,Dt as t,u as n}from"./index-7OXnS-x3.js";import{r}from"./data-Gzuhrbem.js";var i=e(t(),1);function a(){let e=r().data?.pendientes;return(0,i.useEffect)(()=>{e&&n({pqr:e.pqr,reservas:e.reservas})},[e]),null}export{a as default};
